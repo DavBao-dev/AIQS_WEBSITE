@@ -106,9 +106,9 @@ Nếu AI chỉ trả mã, sao chép từ `<!doctype html>` đến `</html>` vào
 
 ### Cấp và thu hồi quyền
 
-Chủ sở hữu dùng đúng tài khoản ChatGPT đã tạo cổng AIQS để đăng nhập. Trong **Quản lý thành viên**, nhập email tài khoản ChatGPT của người cần thêm. Chọn **Thành Viên Dự Án** hoặc **Ban Điều Hành**, bấm **Cập nhật quyền** rồi xác nhận. Chỉ cấp quyền Ban Điều Hành cho người cần quản trị toàn bộ nội dung và tài khoản.
+Chọn **Đăng nhập bằng Google** và dùng Gmail hoặc Google Workspace. Chủ sở hữu dùng đúng Gmail đã tạo cổng AIQS. Trong **Quản lý thành viên**, nhập chính xác email Google của người cần thêm. Chọn **Thành Viên Dự Án** hoặc **Ban Điều Hành**, bấm **Cập nhật quyền** rồi xác nhận. Chỉ cấp quyền Ban Điều Hành cho người cần quản trị toàn bộ nội dung và tài khoản.
 
-Gửi đường dẫn Tin nội bộ cho thành viên. Hệ thống không tự gửi thư. Để thu hồi, chọn **Đổi quyền** bên cạnh email, đổi về **Người ngoài** và xác nhận. Người bị thu hồi không tải được tin hoặc ảnh nội bộ mới kể từ lần kiểm tra tiếp theo. Nội dung đã tải xuống hay chụp màn hình trước đó vẫn có thể còn trên thiết bị của họ.
+Gửi đường dẫn Tin nội bộ cho thành viên. Đăng nhập thành công nhưng vẫn thấy **Người ngoài** thì kiểm tra email đang chọn và email được cấp quyền. Khi phiên Google hết hạn, tải lại trang và đăng nhập lại. Chọn **Đăng xuất** sau khi dùng máy chung. Hệ thống không tự gửi thư. Để thu hồi, chọn **Đổi quyền** bên cạnh email, đổi về **Người ngoài** và xác nhận. Người bị thu hồi không tải được tin hoặc ảnh nội bộ mới kể từ lần kiểm tra tiếp theo. Nội dung đã tải xuống hay chụp màn hình trước đó vẫn có thể còn trên thiết bị của họ.
 
 ### Soạn và chỉnh sửa
 

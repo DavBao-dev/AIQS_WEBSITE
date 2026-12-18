@@ -1,0 +1,11 @@
+{
+  "name": "aiqs-portal",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "jose": "6.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import worker from './worker.mjs'
 const db=new DatabaseSync(':memory:')
-for(const path of ['0000_members','0001_entries'])db.exec(readFileSync(new URL('./drizzle/'+path+'.sql',import.meta.url),'utf8'))
+for(const path of ['0000_members','0001_entries','0002_google'])db.exec(readFileSync(new URL('./drizzle/'+path+'.sql',import.meta.url),'utf8'))
 const files=new Map()
 const env={
  AIQS_OWNER:'owner@example.org',
@@ -81,3 +81,48 @@ for(const item of publicData){
 }
 assert.equal((await request('',publicData.find(x=>x.kind==='visual').file)).headers.get('Content-Type'),'text/plain; charset=utf-8')
 console.log('Three roles, publication, private media, revocation and edit tests passed')
+
+import {generateKeyPair,exportJWK,SignJWT} from 'jose'
+const {privateKey,publicKey}=await generateKeyPair('RS256')
+const oldFetch=globalThis.fetch
+globalThis.fetch=async url=>{
+ assert.equal(String(url),'https://www.googleapis.com/oauth2/v3/certs')
+ return Response.json({keys:[{...await exportJWK(publicKey),alg:'RS256',kid:'test'}]})
+}
+env.GOOGLE_CLIENT_ID='test-client'
+const token=(claims={},key=privateKey)=>new SignJWT({
+ iss:'https://accounts.google.com',aud:env.GOOGLE_CLIENT_ID,
+ email:'two@example.org',hd:'example.org',email_verified:true,sub:'2',
+ iat:Math.floor(Date.now()/1000),exp:Math.floor(Date.now()/1000)+3500,...claims
+}).setProtectedHeader({kid:'test',alg:'RS256'}).sign(key)
+const signed=(cookie,path='/api/me',body)=>worker.fetch(new Request('https://example.org'+path,{
+ headers:{cookie,origin:'https://example.org','x-aiqs':'1'},method:body?'POST':'GET',body
+}),env)
+async function login(claims){
+ const res=await request('','/api/google',await token(claims))
+ assert.equal(res.status,200)
+ const cookie=res.headers.get('set-cookie')
+ assert.match(cookie,/Path=\/; Secure; HttpOnly; SameSite=Lax;/)
+ return cookie.split(';')[0]
+}
+await code(request('owner','/api/entries'),403)
+await code(request('','/api/google',await token(),'https://other.example.org'),403)
+for(const payload of [{email_verified:false},{hd:null},{aud:'other'},{azp:'other'},{iss:'other'},{exp:1},{sub:''}]){
+ await code(request('','/api/google',await token(payload)),401)
+}
+await code(request('','/api/google',await token({},(await generateKeyPair('RS256')).privateKey)),401)
+const adminCookie=await login({})
+await code(signed(adminCookie,'/api/entries'),200)
+await code(signed(await login({sub:'3'}),'/api/entries'),403)
+const gmail=await login({email:'visitor@gmail.com',hd:null,sub:'4'})
+const grant=role=>signed(adminCookie,'/api/members',JSON.stringify({email:'visitor@gmail.com',role}))
+await code(signed(gmail,'/api/internal'),403)
+await code(grant('member'),200)
+await code(signed(gmail,'/api/internal'),200)
+await code(signed(gmail,'/api/members'),403)
+await code(signed(gmail,'/api/save',entry(post)),403)
+await code(grant('guest'),200)
+await code(signed(gmail,'/api/internal'),403)
+assert.match((await signed(gmail,'/api/logout','logout')).headers.get('set-cookie'),/Max-Age=0/)
+globalThis.fetch=oldFetch
+console.log('Google signature, issuer, account binding, authorization and logout passed')

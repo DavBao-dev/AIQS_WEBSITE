@@ -1,3 +1,4 @@
+import {fromGoogle,googleCookie} from './google.mjs'
 const defaults=[
   {
     "id": "high-school-phai-cool-2026",
@@ -47,16 +48,22 @@ function validURL(s){
  }catch{return false}
 }
 async function identity(req,env){
- const email=(req.headers.get('oai-authenticated-user-email')||'').trim().toLowerCase()
- const uid=req.headers.get('oai-authenticated-user-id')
+
+ const google=!!env.GOOGLE_CLIENT_ID
+ const {email,uid}=google?(await fromGoogle(req,env.GOOGLE_CLIENT_ID)||{}):{
+   email:(req.headers.get('oai-authenticated-user-email')||'').trim().toLowerCase(),
+   uid:req.headers.get('oai-authenticated-user-id')
+ }
  if(!email||!uid)return {role:'guest',signedIn:false}
  const owner=email===env.AIQS_OWNER
+ // Keep each provider's stable identifier independent when switching providers.
+ const column=google?'google_uid':'uid'
  const sql=env.DB
- const pending=owner?null:await sql.prepare('SELECT uid,role FROM members WHERE email=?').bind(email).first()
+ const pending=owner?null:await sql.prepare('SELECT '+column+' AS uid,role FROM members WHERE email=?').bind(email).first()
  if(pending&&!pending.uid){
-   await sql.prepare('UPDATE members SET uid=? WHERE email=? AND uid IS NULL').bind(uid,email).run()
+   await sql.prepare('UPDATE OR IGNORE members SET '+column+'=? WHERE email=? AND '+column+' IS NULL').bind(uid,email).run()
  }
- const member=owner?null:await sql.prepare('SELECT role FROM members WHERE uid=? AND email=?').bind(uid,email).first()
+ const member=owner?null:await sql.prepare('SELECT role FROM members WHERE '+column+'=? AND email=?').bind(uid,email).first()
  return {email,uid,owner,role:owner?'admin':member?.role||'guest',signedIn:true}
 }
 async function upload(bucket,file,kind,previous){
@@ -160,12 +167,18 @@ async function handler(req,env){
    if(!object)return reply('Not found',404)
    return reply(object.body,200,{...(restricted?{'Cross-Origin-Resource-Policy':'same-origin'}:cors),'Content-Type':mime[path.split('.').pop()],'Content-Security-Policy':"sandbox; default-src 'none'"})
  }
- if(read&&['/','/admin','/admin/','/noi-bo','/noi-bo/'].includes(path))return reply(PORTAL,200,{'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'"})
+ if(read&&['/','/admin','/admin/','/noi-bo','/noi-bo/'].includes(path))return reply(PORTAL,200,{'Content-Type':'text/html; charset=utf-8','Cross-Origin-Opener-Policy':'same-origin-allow-popups','Referrer-Policy':'strict-origin-when-cross-origin','Content-Security-Policy':"default-src 'none'; script-src 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: https://*.googleusercontent.com; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; frame-ancestors 'none'"})
  if(!path.startsWith('/api/'))return reply('Not found',404)
  if(!read)requireThat(req.method==='POST'&&req.headers.get('origin')===origin&&req.headers.get('x-aiqs')==='1',403)
+ if(!read&&env.GOOGLE_CLIENT_ID&&(path==='/api/google'||path==='/api/logout')){
+   requireThat(Number(req.headers.get('content-length')||0)<=4096,413)
+   const cookie=await googleCookie(req,env.GOOGLE_CLIENT_ID,path==='/api/logout')
+   requireThat(cookie,401)
+   return json({ok:true},{'Set-Cookie':cookie})
+ }
  const user=await identity(req,env)
  const admin=user.role==='admin'
- if(read&&path==='/api/me')return json({email:user.email,role:user.role,signedIn:user.signedIn,owner:user.owner})
+ if(read&&path==='/api/me')return json({googleClientId:env.GOOGLE_CLIENT_ID,email:user.email,role:user.role,signedIn:user.signedIn,owner:user.owner})
  if(read&&path==='/api/internal'){
    requireThat(admin||user.role==='member',403)
    return json(await visibleEntries(db,'members'))

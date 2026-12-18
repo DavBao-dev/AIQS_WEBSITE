@@ -33,6 +33,10 @@ small{font-size:14px;font-weight:400;color:#555}input[type=checkbox]{display:inl
 [hidden]{display:none!important}
 #notices{max-width:690px;margin:30px auto}
 #news select{background:#dfffd2;font-weight:bold}
+#googleButton{max-width:100%;width:294px;border-radius:5px}
+#intro{overflow-wrap:anywhere}
+#intro button{font-size:14px}
+#intro p{max-width:640px}
 </style></head>
 <body>
 <header><div><b>✳ AIQS</b><a href="https://davbao-dev.github.io/AIQS_WEBSITE/">Về website</a><span id="who"></span></div></header>
@@ -40,7 +44,7 @@ small{font-size:14px;font-weight:400;color:#555}input[type=checkbox]{display:inl
 <div id="intro">Đang kiểm tra quyền truy cập…</div>
 <p id="links"></p><div id="notices" hidden></div><output id="msg" role="status"></output>
 <details hidden id="people"><summary>Quản lý thành viên</summary>
-<form id="grant"><div class="grid"><label>Email đăng nhập ChatGPT<input type="email" name="email" autocomplete="off" required></label>
+<form id="grant"><div class="grid"><label>Email đăng nhập<input type="email" name="email" autocomplete="off" required></label>
 <label>Quyền truy cập<select name="role"><option value="member">Thành Viên Dự Án</option><option value="admin">Ban Điều Hành</option><option value="guest">Người ngoài · Thu hồi quyền</option></select></label></div>
 <button class="green">Cập nhật quyền</button><p><small>Nhập email rồi gửi đường dẫn trang này cho thành viên. Người ngoài xem nội dung công khai mà không cần tài khoản.</small></p></form>
 <div id="members"></div></details>
@@ -207,7 +211,7 @@ function notify(text){
 }
 async function api(path,data){
  const response=await fetch('/api/'+path,data?{method:'POST',headers:{'X-AIQS':'1'},body:data}:{})
- if(!response.ok)throw Error(({400:'Kiểm tra tiêu đề, liên kết HTTPS, định dạng tệp và tài liệu bắt buộc.',403:'Bạn không có quyền này. Hãy tải lại trang để cập nhật.',409:'Buổi đã tồn tại hoặc nội dung đã thay đổi. Tải lại trước khi tiếp tục.',413:'Tệp quá lớn. Vui lòng giảm dung lượng.'})[response.status]||'Không thể hoàn tất. Tải lại để kiểm tra.')
+ if(!response.ok)throw Error(({401:'Google chưa xác minh được tài khoản. Hãy thử lại bằng Gmail hoặc Google Workspace.',400:'Kiểm tra tiêu đề, liên kết HTTPS, định dạng tệp và tài liệu bắt buộc.',403:'Bạn không có quyền này. Hãy tải lại trang để cập nhật.',409:'Buổi đã tồn tại hoặc nội dung đã thay đổi. Tải lại trước khi tiếp tục.',413:'Tệp quá lớn. Vui lòng giảm dung lượng.'})[response.status]||'Không thể hoàn tất. Tải lại để kiểm tra.')
  return response.json()
 }
 function row(parent,text,actions){
@@ -308,18 +312,71 @@ form.onsubmit=async e=>{
 }
 $('#cancel').onclick=()=>edit(selected)
 document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>edit(b.dataset.kind))
+function signIn(){
+ const intro=$('#intro')
+ intro.innerHTML='<p>Đăng nhập để xem thông báo nội bộ. Học liệu, mô phỏng và tin công khai luôn mở cho mọi người.</p>'
+ if(!user.googleClientId){
+   const link=document.createElement('a')
+   link.className='btn green'
+   link.target='_top'
+   link.href='/signin-with-chatgpt?return_to='+encodeURIComponent(location.pathname)
+   link.textContent='Đăng nhập với ChatGPT'
+   intro.append(link)
+   return
+ }
+ const button=document.createElement('div')
+ button.id='googleButton'
+ const status=document.createElement('p')
+ status.setAttribute('role','status')
+ status.textContent='Đang tải nút đăng nhập Google…'
+ intro.append(button,status)
+ const script=document.createElement('script')
+ script.src='https://accounts.google.com/gsi/client?hl=vi'
+ script.onerror=()=>{status.textContent='Chưa tải được nút Google. Hãy kiểm tra kết nối và tải lại trang.'}
+ script.onload=()=>{
+   if(!window.google?.accounts?.id)return script.onerror()
+   google.accounts.id.initialize({
+     client_id:user.googleClientId,auto_select:false,
+     callback:async({credential})=>{
+       status.textContent='Đang xác minh tài khoản…'
+       try{
+         await api('google',credential)
+         const current=await api('me')
+         if(!current.signedIn)throw Error('Vui lòng cho phép cookie trên trang AIQS rồi thử lại.')
+         location.reload()
+       }catch(error){status.textContent=error.message}
+     }
+   })
+   status.textContent=''
+   google.accounts.id.renderButton(button,{
+     type:'standard',theme:'outline',size:'large',locale:'vi',text:'signin_with',
+     width:Math.min(294,button.clientWidth)
+   })
+ }
+ document.head.append(script)
+}
 async function start(){
  if(internal)$('h1').innerHTML='Tin <mark>nội bộ</mark>'
  user=await api('me')
  $('#who').textContent=roles[user.role]
  if(user.signedIn){
    $('#intro').textContent=user.email+' · '
-   const out=document.createElement('a')
-   out.href='/signout-with-chatgpt?return_to=%2F'
-   out.target='_top';out.textContent='Đăng xuất';$('#intro').append(out)
- }else $('#intro').innerHTML='<p>Đăng nhập để xem tin dành riêng cho thành viên. Học liệu, mô phỏng và tin công khai luôn mở cho mọi người.</p><a class="btn green" target="_top" href="/signin-with-chatgpt?return_to=%2Fadmin">Đăng nhập với ChatGPT</a>'
+   const out=document.createElement(user.googleClientId?'button':'a')
+   if(user.googleClientId){
+     out.onclick=async()=>{
+       out.disabled=true
+       try{
+         await api('logout','logout')
+         location.reload()
+       }catch(error){out.disabled=false;notify(error.message)}
+     }
+   }else{
+     out.href='/signout-with-chatgpt?return_to=%2F'
+     out.target='_top'
+   }
+   out.textContent='Đăng xuất';$('#intro').append(out)
+ }else signIn()
  if(user.role==='guest'){
-   if(internal)$('#intro a').href=user.signedIn?'/signout-with-chatgpt?return_to=%2F':'/signin-with-chatgpt?return_to=%2Fnoi-bo'
    if(user.signedIn)$('#intro').append(document.createElement('p'),'Tài khoản này chưa có quyền xem tin nội bộ. Nếu bạn thuộc dự án, hãy gửi email ở trên cho Ban Điều Hành.')
    return
  }
