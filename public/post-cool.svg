@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 510" fill="#141414">
+<defs><pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#323232" stroke-width="2"/></pattern>
+<pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.9" fill="white"/></pattern></defs>
+<rect width="1080" height="510"/><rect width="1080" height="510" fill="url(#grid)"/>
+<circle cx="858" cy="207" r="218" fill="url(#dots)"/>
+<g transform="translate(557 54) scale(.28)">
+  <path fill="#8af45f" d="M280 202 806 495 657 70 958 433 1016 -104
+    1144 428 1387 -42 1366 494 1972 106 1567 568 1970 567
+    1586 800 1923 965 1540 996 1758 1272 1263 1135 1273 1416
+    1035 1056 836 1094 283 1585 736 844 151 763 749 647Z"/>
+  <g stroke="#8af45f" stroke-width="42" id="spark">
+    <path transform="translate(263 1070) rotate(-5)" d="M-143 0H143 M0 -143V143 M-101 -101 101 101 M-101 101 101 -101"/>
+    <path transform="translate(1649 1448) rotate(5) scale(.65)" d="M-143 0H143 M0 -143V143 M-101 -101 101 101 M-101 101 101 -101"/>
+  </g>
+</g>
+<g transform="translate(560 56) scale(.28)">
+  <path fill="#141414" fill-rule="evenodd" d="
+    M1000.5 424.3 872.9 464.1 499.2 242.5 533.5 641.3 564.8 387.9
+    721.8 530.1 639.6 643.1 624.4 587.4 485.6 857.9 536.6 981.8
+    689.7 1113.5 718 978.8 817.3 1254 892.4 1068.6 869.8 1378.8
+    949.8 1428.7 902.9 1346 1098.1 1346 1051.2 1428.7 1131.2 1378.8
+    1108.6 1068.6 1183.7 1254 1283 978.8 1311.3 1113.5 1464.4 981.8
+    1515.4 857.9 1376.6 587.4 1361.4 643.1 1279.2 530.1 1436.2 387.9
+    1467.5 641.3 1501.8 242.5 1128.1 464.1 Z"/>
+  <path fill="#f0f0f0" d="
+    M716.7 807.9 871 885.1 893.8 984 842.5 939.1 752.5 907.4 Z
+    M1284.3 807.9 1130 885.1 1107.2 984 1158.5 939.1 1248.5 907.4 Z"/>
+</g>
+<g font-family="Arial, sans-serif" font-weight="900">
+<text x="54" y="65" fill="#8af45f" font-size="25" letter-spacing="4">AIQS PROJECT  /  2026</text>
+<g transform="rotate(-4 322 264)">
+<text x="48" y="201" fill="white" font-size="92" letter-spacing="-5" textLength="590" lengthAdjust="spacingAndGlyphs">HIGH SCHOOL</text>
+<rect x="41" y="221" width="602" height="129" fill="#8af45f"/>
+<text x="56" y="323" font-size="93" letter-spacing="-5" textLength="565" lengthAdjust="spacingAndGlyphs">PHẢI “COOL”</text>
+</g>
+<text x="54" y="447" fill="white" font-size="26" letter-spacing="1">VOAI  <tspan fill="#8af45f">✳</tspan>  AP MICROECONOMICS</text>
+</g></svg>

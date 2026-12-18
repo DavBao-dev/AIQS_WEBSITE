@@ -37,7 +37,6 @@ function library(){
     }).join('')
 }
 const cool=()=>intro('High School Phải “Cool”','Think Outside the Prompt · Chương trình ôn thi miễn phí dành cho bạn yêu thích kinh tế vi mô hoặc trí tuệ nhân tạo. Mỗi nhánh gồm 16 buổi, từ 2 đến 2,5 giờ mỗi buổi.',btn(signup,'Đăng ký học')+btn(plan,'Lộ trình học','out','paper'))+`<section class="wrap block"><h2>Chọn nhánh của bạn</h2>${row('#AP','AP Microeconomics','Từ chi phí cơ hội đến cách thị trường vận hành')}${row('#VOAI','VOAI','Ôn luyện Olympic Trí tuệ nhân tạo qua dữ liệu và mô hình')}</section>`
-const news=()=>intro('News & Feeds','Theo dõi thông báo lớp học, buổi thảo luận và học liệu mới từ AIQS.',btn(fb,'Xem Facebook'))+`<section class="wrap block"><h2>Hoạt động & tin tức</h2>${row('#cool','High School Phải “Cool” mở đơn','Đợt đăng ký từ 11/12 đến 31/12/2026')}${row(group,'Cùng ôn thi trong AIQS Community','Đặt câu hỏi và trao đổi bài tập với cộng đồng')}</section>`
 const contact=()=>intro('Liên hệ','Bạn cần hỗ trợ học tập hay muốn hợp tác với AIQS? Gửi email cho chúng mình hoặc tham gia nhóm cộng đồng.',btn('mailto:aiqsproject@gmail.com','aiqsproject@gmail.com'))+`<section class="wrap block">${socials()}</section>`
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)')
 function transitionPage(previous){
@@ -64,12 +63,13 @@ function render(){
  const pages={theory,library,home,news,cool,contact}
  $('main').innerHTML=(Object.hasOwn(pages,page)?pages[page]:home)()
  if(page==='theory') loadVisual()
+ if(page==='news') mountNews()
  transitionPage(previous)
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+(Object.hasOwn(pages,page)?page:'home')))
  document.querySelectorAll('.tools button').forEach((b,i)=>b.onclick=()=>{const rail=b.parentNode.nextElementSibling;if(!rail.firstElementChild)return;rail.scrollBy({left:(rail.firstElementChild.offsetWidth+20)*(i%2?1:-1),behavior:reduceMotion.matches?'instant':'smooth'})})
  document.querySelectorAll('.lesson').forEach(b=>b.onclick=()=>{
  const x=lessons[b.dataset.id]
- $('article').innerHTML=`<small>${x.track} · ${sessionNumber(x.session)}</small><h2>${escapeHtml(x.title)}</h2>`
+ $('dialog article').innerHTML=`<small>${x.track} · ${sessionNumber(x.session)}</small><h2>${escapeHtml(x.title)}</h2>`
  for(const item of x.links){
    if(!/^(https:\/\/|uploads\/[a-f0-9]{64}\.pdf$)/.test(item.url)) continue
    const a=document.createElement('a')
@@ -79,7 +79,7 @@ function render(){
    a.rel='noopener noreferrer'
    a.textContent=item.label
    a.insertAdjacentHTML('beforeend',icon('out'))
-   $('article').append(a)
+   $('dialog article').append(a)
  }
  $('dialog').showModal()})
  if(['about','AP','VOAI'].includes(hash))document.getElementById(hash).scrollIntoView({behavior:reduceMotion.matches?'instant':'smooth'})

@@ -93,3 +93,27 @@ Nếu AI chỉ trả mã, sao chép từ `<!doctype html>` đến `</html>` vào
 **Kiểm tra trước khi đăng**. Nhờ người phụ trách chuyên môn đối chiếu công thức, đơn vị, ít nhất ba bộ giá trị gồm mặc định và hai biên. Nhờ người biết mã kiểm tra file trước khi chạy. Loại bỏ yêu cầu mạng, đoạn mã bị làm rối hoặc yêu cầu quyền truy cập. Thử kéo nhanh, đặt lại và xem trên điện thoại. Nếu có lỗi, dùng mẫu sau.
 
 > Sửa file HTML đính kèm. Khi [thao tác] với [giá trị], hiện tại [kết quả sai]. Kết quả mong đợi là [kết quả đúng và lý do]. Giữ nguyên các phần đã hoạt động và giới hạn chạy ngoại tuyến. Trả lại toàn bộ file HTML.
+
+## Đăng tin trên News & Feeds
+
+Mỗi bài là một phần tử trong danh sách `window.newsPosts` ở [public/posts.js](public/posts.js). Bài mới nhất hiện trước. Với hai bài cùng ngày, bài đặt trước trong file sẽ hiện trước. Mục **Đã lưu** chỉ lưu trên trình duyệt của người đọc. Feed không tự lấy tin từ Facebook.
+
+Khi muốn đăng tin, gửi cho AI nội dung đã duyệt, ngày đăng, ảnh và liên kết kèm prompt sau.
+
+```text
+Trong fork AIQS_WEBSITE của tôi, tạo nhánh mới từ main đã đồng bộ.
+Thêm một bài vào đầu danh sách trong public/posts.js. Giữ các bài cũ.
+Dùng id tiếng Việt không dấu, chữ thường, gạch nối, duy nhất và khác saved.
+date là ngày đăng YYYY-MM-DD, title là tiêu đề, body là nội dung văn bản
+thuần, dùng \n\n để ngắt đoạn. Dùng cú pháp JSON với dấu ngoặc kép và
+không thêm dấu phẩy cuối mảng hoặc dấu chấm phẩy sau mảng.
+Nếu có ảnh, lưu ở public/post-<id>.webp hoặc .jpg hoặc .png dưới 5 MB.
+image là tên file không có đường dẫn thư mục. alt mô tả ảnh.
+Nếu có nút, link là URL HTTPS hoặc #cool, #library, #theory, #contact.
+label là chữ trên nút. Bỏ cặp trường tương ứng khi không có ảnh hoặc nút.
+Ngày đăng, nội dung và link [điền thông tin đã duyệt].
+Chạy node build.mjs và node test.mjs rồi mở pull request về
+DavBao-dev/AIQS_WEBSITE:main. Gửi lại link PR cho tôi.
+```
+
+Bấm ngày trên bài để mở liên kết riêng dạng `#news/<id>`. Giữ nguyên id khi sửa bài để liên kết đã chia sẻ và mục đã lưu tiếp tục hoạt động. Ngày chỉ dùng để hiển thị và sắp xếp. Bài lên web ngay sau khi merge và triển khai thành công.

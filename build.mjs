@@ -92,3 +92,29 @@ for(const dir of await readdir(materials,{withFileTypes:true})){
 }
 await writeFile(join(out,'content.js'),'window.lessons = '+JSON.stringify(records,null,2)+'\n')
 console.log('AIQS Pages: '+records.length+' mục đã kiểm tra')
+
+// Validate editor-authored news without executing the posts file.
+const posts=JSON.parse((await readFile(join(src,'posts.js'),'utf8')).replace(/^window\.newsPosts\s*=\s*/,''))
+const slugs=new Set(['saved'])
+assert(Array.isArray(posts),'Danh sách bản tin không hợp lệ')
+for(const post of posts){
+  assert(typeof post.id==='string' && /^[a-z0-9-]+$/.test(post.id) && !slugs.has(post.id),'Mã bài viết trùng hoặc không hợp lệ: '+post.id)
+  slugs.add(post.id)
+  title(post.title)
+  assert(typeof post.body==='string' && post.body.trim(),'Thiếu nội dung: '+post.id)
+  assert(/^\d{4}-\d{2}-\d{2}$/.test(post.date) && new Date(post.date).toISOString().slice(0,10)===post.date,'Ngày không hợp lệ: '+post.id)
+  if(post.link){
+    title(post.label)
+    assert(/^#(home|about|contact|library|AP|VOAI|cool|theory)(\/[-A-Za-z0-9]+)*$/.test(post.link) ||
+      (post.link.startsWith('https://') && new URL(post.link).protocol==='https:'),'Liên kết không hợp lệ: '+post.id)
+  }
+  if(post.image){
+    assert(/^post-[a-z0-9-]+\.(png|jpe?g|webp|svg)$/.test(post.image) && (await lstat(join(src,post.image))).isFile(),'Thiếu ảnh: '+post.id)
+    assert(typeof post.alt==='string' && post.alt.trim(),'Thiếu mô tả ảnh: '+post.id)
+    const bytes=await readFile(join(src,post.image))
+    const ext=post.image.split('.').pop().replace('jpeg','jpg')
+    assert(bytes.length<=5*1024*1024 && (ext==='svg'||checks[ext](bytes)),'Ảnh sai định dạng hoặc lớn hơn 5 MB: '+post.id)
+    await writeFile(join(out,post.image),bytes)
+  }
+}
+console.log('News & Feeds: '+posts.length+' bài viết')
