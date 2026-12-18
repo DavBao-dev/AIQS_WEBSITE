@@ -2,7 +2,7 @@
 
 [Bộ tạo Interactive Theory](interactive-kit/README.md) · [HTML mẫu](interactive-kit/templates/interactive-template.html) · [6 prompt cho AI](interactive-kit/PROMPTS.md) · [Phiếu duyệt](interactive-kit/CHECKLIST.md)
 
-[Website](https://davbao-dev.github.io/AIQS_WEBSITE/) · [Hướng dẫn đóng góp bằng AI](HUONG-DAN.md) · [Đội ngũ](CONTRIBUTORS.md)
+[Website](https://aiqs-portal.davidtuber710.workers.dev/) · [Hướng dẫn đóng góp bằng AI](HUONG-DAN.md) · [Đội ngũ](CONTRIBUTORS.md)
 
 [Tin nội bộ](https://aiqs-portal.davidtuber710.workers.dev/noi-bo) · [Quản trị cho Ban Điều Hành](https://aiqs-portal.davidtuber710.workers.dev/admin)
 
@@ -20,6 +20,28 @@ Logo AIQS ở `public/aiqs-wolf.svg`, nền tia ở `public/burst.svg`. Font Spa
 
 ## Cổng nội dung trực tuyến
 
-Mã máy chủ ở `cloud/worker.mjs`, giao diện ở `cloud/portal.html`. Chạy `npm ci --prefix cloud`, `node cloud/test.mjs` và `node cloud/bundle.mjs cloud/dist/worker.js` để kiểm tra và đóng gói Worker ESM kèm giao diện và thư viện jose. Cloudflare Workers dùng cloud/independent.mjs với D1 (DB), KV (FILES) và mã OAuth Web GOOGLE_CLIENT_ID cấu hình trong cloud/wrangler.jsonc. Giữ AIQS_OWNER trong Workers Secrets. Thêm nguồn JavaScript https://aiqs-portal.davidtuber710.workers.dev trong Google Cloud. Khi thiếu cấu hình, cổng sẽ từ chối truy cập. Sau khi đóng gói, vào thư mục cloud, chạy `wrangler d1 migrations apply DB --remote` nếu có migration mới, sau đó chạy `wrangler deploy`.
+Mã máy chủ ở `cloud/worker.mjs`, giao diện ở `cloud/portal.html`. Chạy `npm ci --prefix cloud`, `node cloud/test.mjs` và `node cloud/bundle.mjs cloud/dist/worker.js` để kiểm tra và đóng gói Worker ESM kèm giao diện và thư viện jose. Cloudflare Workers dùng cloud/independent.mjs với D1 (DB), KV (FILES) và mã OAuth Web GOOGLE_CLIENT_ID cấu hình trong cloud/wrangler.jsonc. Giữ AIQS_OWNER trong Workers Secrets. Thêm nguồn JavaScript https://aiqs-portal.davidtuber710.workers.dev trong Google Cloud. Khi thiếu cấu hình, cổng sẽ từ chối truy cập.
 
-Chạy `node cloud/test.mjs` bằng Node.js 22.13+ để kiểm tra bằng SQLite tạm. Site quản trị được triển khai riêng. GitHub Actions chỉ cập nhật trang công khai. API chỉ cho phép trang GitHub Pages đọc dữ liệu công khai qua CORS. Bản thử ở localhost chỉ để kiểm tra dữ liệu tĩnh và giao diện.
+### Triển khai Cloudflare
+
+Dùng Node.js 22.13+ tại thư mục gốc. Chạy lệnh build sau khi lấy mã đã duyệt từ main.
+
+~~~sh
+npm ci --prefix cloud && node cloud/build.mjs
+~~~
+
+Lệnh này chạy kiểm thử, đóng gói backend và tạo lại cloud/dist/static chỉ chứa tài sản công khai. Không lưu tệp cá nhân ở đó. Nếu có migration mới, sao lưu trước rồi chạy lệnh đầu bên dưới. Lệnh thứ hai triển khai cả website lẫn API.
+
+~~~sh
+npx wrangler@4.176.0 d1 migrations apply DB --remote --config cloud/wrangler.jsonc
+npx wrangler@4.176.0 deploy --config cloud/wrangler.jsonc
+~~~
+
+Để tự động hóa, vào Settings → Builds của Worker aiqs-portal, kết nối đúng repo AIQS_WEBSITE, chọn main và thư mục gốc. Dùng lệnh build phía trên và lệnh deploy thứ hai. Tắt triển khai các nhánh khác. Khi chưa kết nối, người quản trị chạy thủ công. Kiểm tra phiên bản trong Deployments sau mỗi lần phát hành. GitHub Actions vẫn cập nhật [bản dự phòng giao diện](https://davbao-dev.github.io/AIQS_WEBSITE/) độc lập. Bản này lấy tin công khai từ cùng API.
+
+### Sao lưu và khôi phục
+
+- Mỗi ngày lúc 02:15 giờ Việt Nam, Worker sao chép hai bảng members và entries vào vùng KV riêng BACKUPS, khóa db/YYYY-MM-DD.json theo ngày UTC. Bản sao bao gồm dữ liệu nội bộ. Không đưa lên GitHub hoặc đặt trong thư mục web.
+- Mỗi tệp mới tải lên FILES được sao chép sang BACKUPS tại files/<tên tệp> khi tải lên. Bản sao tệp và từng bản JSON tự hết hạn sau 30 ngày kể từ khi tạo. Tệp gốc trong FILES không có thời hạn này. Bản sao cùng tài khoản Cloudflare, vẫn dùng chung hạn mức KV. Mỗi lần tải tệp cần hai lượt ghi. Theo dõi lỗi Cron và dung lượng trong dashboard.
+- Để kiểm tra, vào thư mục cloud và chạy `wrangler kv key list --binding BACKUPS --remote --prefix db/`. Dùng Wrangler KV key get với binding BACKUPS để lưu bản cần khôi phục vào nơi riêng tư.
+- Khi cần khôi phục, tạm dừng chỉnh sửa và xuất D1 hiện tại trước. Ưu tiên [D1 Time Travel](https://developers.cloudflare.com/d1/reference/time-travel/) để quay lại trước sự cố. Nếu dùng JSON, tạo D1 thử với cùng migrations, nạp từng dòng của hai bảng bằng câu lệnh có tham số, giữ nguyên id, revision và quyền. Đối chiếu danh sách quản trị và tệp trước khi chuyển sang bản phục hồi. Với tệp bị mất, chép dữ liệu nhị phân từ BACKUPS sang FILES, bỏ tiền tố files/ và giữ nguyên tên. Kiểm tra khách không xem được tin nội bộ.

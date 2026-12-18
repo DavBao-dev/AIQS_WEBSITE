@@ -23,7 +23,7 @@ jobs:
       - run: node --check public/feed.js && node --check public/online.js
       - run: node test.mjs
       - run: npm ci --prefix cloud
-      - run: node cloud/test.mjs && node cloud/bundle.mjs cloud/dist/worker.js
+      - run: node cloud/build.mjs
       - run: node build.mjs
       - uses: actions/upload-pages-artifact@v4
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

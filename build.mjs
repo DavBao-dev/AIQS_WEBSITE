@@ -5,7 +5,14 @@ import { fileURLToPath } from 'node:url'
 import assert from 'node:assert/strict'
 
 const root = dirname(fileURLToPath(import.meta.url))
-const out = join(root,'dist')
+const workerBuild = process.argv.includes('--worker')
+const out = join(root,workerBuild?'cloud/dist/static':'dist')
+if(workerBuild){
+  const {realpath,rm}=await import('node:fs/promises')
+  await mkdir(out,{recursive:true})
+  assert.equal(await realpath(out),join(await realpath(root),'cloud/dist/static'))
+  await rm(out,{recursive:true})
+}
 const src = join(root,'public')
 const materials = join(root,'materials')
 const records = []

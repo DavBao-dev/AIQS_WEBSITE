@@ -1,6 +1,6 @@
 # VOAI · Đọc bản mẫu Kernel trong SVM
 
-[Chạy Buổi 01](https://davbao-dev.github.io/AIQS_WEBSITE/#theory/VOAI/1) · [HTML gốc](../../materials/VOAI/01/svm-kernel.html) · [Rubric](../CHECKLIST.md)
+[Chạy Buổi 01](https://aiqs-portal.davidtuber710.workers.dev/#theory/VOAI/1) · [HTML gốc](../../materials/VOAI/01/svm-kernel.html) · [Rubric](../CHECKLIST.md)
 
 **Mục tiêu** · Quan sát vì sao hai vòng điểm không thể tách hoàn toàn bằng đường thẳng, nhưng ranh giới cong có thể tách được bộ mẫu này.
 

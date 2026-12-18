@@ -23,7 +23,7 @@ Trên GitHub, mở từng liên kết và chọn **Download raw file**. Nếu tr
 
 | Muốn xem | Tài liệu |
 |---|---|
-| Cách dùng 3D và chuyển về 2D | [Phân tích Kernel SVM](examples/voai-svm.md) · [Bản đang chạy](https://davbao-dev.github.io/AIQS_WEBSITE/#theory/VOAI/1) |
+| Cách dùng 3D và chuyển về 2D | [Phân tích Kernel SVM](examples/voai-svm.md) · [Bản đang chạy](https://aiqs-portal.davidtuber710.workers.dev/#theory/VOAI/1) |
 | Cách đổi template sang môn khác | [Phiếu cung cầu](examples/ap-supply-demand.md) · [Tải mã bài AP](examples/ap-supply-demand.html) |
 
 ## Nộp đúng một bản cho mỗi buổi
@@ -43,7 +43,7 @@ Nếu đã có `library`, giữ nguyên. Nếu đã có `visual`, trao đổi v�
 
 **Qua cổng quản trị.** Gửi HTML kèm phiếu duyệt cho BĐH. BĐH vào [quản trị](https://aiqs-portal.davidtuber710.workers.dev/admin) → Interactive Theory → chọn nhánh, buổi → điền tiêu đề → chọn HTML → đăng công khai. Bản trên cổng được ưu tiên nếu trùng GitHub. Gỡ nó sẽ hiện lại bản GitHub nếu có. Tránh duy trì hai phiên bản cùng lúc.
 
-**Sau khi đăng**, mở [Interactive Theory](https://davbao-dev.github.io/AIQS_WEBSITE/#theory) trong cửa sổ chưa đăng nhập, chọn đúng nhánh và buổi, thử slider và reset. Nếu sai, BĐH khôi phục bản đã duyệt qua cùng kênh. Thư mục này chỉ chứa ví dụ, không tự tạo buổi học.
+**Sau khi đăng**, mở [Interactive Theory](https://aiqs-portal.davidtuber710.workers.dev/#theory) trong cửa sổ chưa đăng nhập, chọn đúng nhánh và buổi, thử slider và reset. Nếu sai, BĐH khôi phục bản đã duyệt qua cùng kênh. Thư mục này chỉ chứa ví dụ, không tự tạo buổi học.
 
 ## Khi không biết bắt đầu từ đâu
 

@@ -5,9 +5,9 @@ const defaults=[
     "date": "2026-12-18",
     "title": "High School Phải “Cool” đang mở đơn!",
     "body": "Bạn muốn thử sức với VOAI hay tìm hiểu kinh tế vi mô qua AP Microeconomics? Chọn một trong hai nhánh để cùng AIQS học miễn phí trong 16 buổi.\n\nHạn đăng ký 31/12/2026. Mỗi buổi kéo dài từ 2 đến 2,5 giờ.",
-    "image": "https://davbao-dev.github.io/AIQS_WEBSITE/post-cool.svg",
+    "image": "https://aiqs-portal.davidtuber710.workers.dev/post-cool.svg",
     "alt": "High School Phải Cool · VOAI và AP Microeconomics",
-    "link": "https://davbao-dev.github.io/AIQS_WEBSITE/#cool",
+    "link": "https://aiqs-portal.davidtuber710.workers.dev/#cool",
     "label": "Xem chương trình",
     "kind": "news",
     "audience": "public"
@@ -167,7 +167,7 @@ async function handler(req,env){
    if(!object)return reply('Not found',404)
    return reply(object.body,200,{...(restricted?{'Cross-Origin-Resource-Policy':'same-origin'}:cors),'Content-Type':mime[path.split('.').pop()],'Content-Security-Policy':"sandbox; default-src 'none'"})
  }
- if(read&&['/','/admin','/admin/','/noi-bo','/noi-bo/'].includes(path))return reply(PORTAL,200,{'Content-Type':'text/html; charset=utf-8','Cross-Origin-Opener-Policy':'same-origin-allow-popups','Referrer-Policy':'strict-origin-when-cross-origin','Content-Security-Policy':"default-src 'none'; script-src 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: https://*.googleusercontent.com; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; frame-ancestors 'none'"})
+ if(read&&['/admin','/admin/','/noi-bo','/noi-bo/'].includes(path))return reply(PORTAL,200,{'Content-Type':'text/html; charset=utf-8','Cross-Origin-Opener-Policy':'same-origin-allow-popups','Referrer-Policy':'strict-origin-when-cross-origin','Content-Security-Policy':"default-src 'none'; script-src 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: https://*.googleusercontent.com; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; frame-ancestors 'none'"})
  if(!path.startsWith('/api/'))return reply('Not found',404)
  if(!read)requireThat(req.method==='POST'&&req.headers.get('origin')===origin&&req.headers.get('x-aiqs')==='1',403)
  if(!read&&env.GOOGLE_CLIENT_ID&&(path==='/api/google'||path==='/api/logout')){

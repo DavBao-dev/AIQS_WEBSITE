@@ -1,4 +1,4 @@
-// Public data only. Authentication and all mutations stay on the separate portal.
+// Public data only. Authentication and all mutations stay on the portal routes.
 const portalURL='https://aiqs-portal.davidtuber710.workers.dev'
 const originalPosts=[...newsPosts]
 const originalLessons=[...lessons]

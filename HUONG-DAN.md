@@ -50,7 +50,7 @@ Ví dụ cấu trúc của `materials/VOAI/05/session.json` khi đăng cả hai 
 - **Kho học liệu** cần một ảnh riêng 16∶9, JPG, PNG hoặc WebP tối đa 5 MB. Thêm một hoặc nhiều phần tử vào `links`. Mỗi `url` là tên PDF tối đa 20 MB hoặc đường dẫn HTTPS đã kiểm tra quyền xem ở cửa sổ ẩn danh.
 - **Interactive Theory** nhận một file HTML độc lập tối đa 2 MB. Gộp các khái niệm trong cùng buổi vào một file nếu cần. Dùng JavaScript và CSS nội tuyến, không dùng mạng, tài khoản, thư viện ngoài hoặc lưu trữ. Không có quiz hay chấm điểm.
 - **Kiểm tra** bằng Node.js 22 trở lên với `node build.mjs` và `node test.mjs`. Xem cách mở bản thử trong [README](README.md). Kiểm tra nội dung và mã HTML trước khi merge. Nếu lần đầu gửi từ fork, người phụ trách có thể cần cho phép GitHub chạy kiểm thử.
-- **Sau khi merge**, xem [trạng thái triển khai](https://github.com/DavBao-dev/AIQS_WEBSITE/actions/workflows/pages.yml). Mở [Kho học liệu](https://davbao-dev.github.io/AIQS_WEBSITE/#library) hoặc [Interactive Theory](https://davbao-dev.github.io/AIQS_WEBSITE/#theory) khi deploy thành công.
+- **Sau khi merge**, xem [kiểm thử và bản dự phòng GitHub Pages](https://github.com/DavBao-dev/AIQS_WEBSITE/actions/workflows/pages.yml). Mở [Kho học liệu](https://aiqs-portal.davidtuber710.workers.dev/#library) hoặc [Interactive Theory](https://aiqs-portal.davidtuber710.workers.dev/#theory) sau khi Ban Điều Hành xác nhận Cloudflare đã triển khai đúng commit.
 
 ## Prompt tạo nội dung
 
@@ -70,7 +70,7 @@ Chọn **một quan hệ cần quan sát**. Ví dụ, khi thay đổi hệ số 
 
 ## Đăng và sửa tin trên News & Feeds
 
-[Trang công khai](https://davbao-dev.github.io/AIQS_WEBSITE/#news) · [Tin nội bộ](https://aiqs-portal.davidtuber710.workers.dev/noi-bo) · [Cổng quản trị](https://aiqs-portal.davidtuber710.workers.dev/admin)
+[Trang công khai](https://aiqs-portal.davidtuber710.workers.dev/#news) · [Tin nội bộ](https://aiqs-portal.davidtuber710.workers.dev/noi-bo) · [Cổng quản trị](https://aiqs-portal.davidtuber710.workers.dev/admin)
 
 | Người dùng | Quyền |
 | --- | --- |

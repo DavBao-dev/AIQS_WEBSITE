@@ -2,10 +2,12 @@
   "name": "aiqs-portal",
   "main": "independent.mjs",
   "compatibility_date": "2026-01-01",
+  "assets": {"directory":"./dist/static"},
+  "triggers": {"crons":["15 19 * * *"]},
   "workers_dev": true,
   "preview_urls": false,
   "d1_databases": [{"binding":"DB","database_name":"aiqs-portal","database_id":"2d0b8879-81e2-4bed-bc7f-513a636ab652","migrations_dir":"drizzle"}],
-  "kv_namespaces": [{"binding":"FILES","id":"ed55ec65f6b346ce8d38e26adfb18df5"}],
+  "kv_namespaces": [{"binding":"FILES","id":"ed55ec65f6b346ce8d38e26adfb18df5"},{"binding":"BACKUPS","id":"dc648a32c67a47bb9eca6ae7dee55440"}],
   "vars":{"GOOGLE_CLIENT_ID":"701524325593-dv6ok2qmlhuhb34mfa4m5ho54kkfjuaf.apps.googleusercontent.com"}
 }
 
