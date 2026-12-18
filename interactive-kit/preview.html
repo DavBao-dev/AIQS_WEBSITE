@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIQS · Thử khung Interactive</title>
+<style>*{box-sizing:border-box}body{margin:14px;font:16px/1.5 Arial;color:#141414;background:#f0f0f0}header{display:flex;flex-wrap:wrap;gap:14px;align-items:center}select,button{background:white;border:2px solid;border-radius:6px;padding:6px;font:inherit}button{background:#8af45f}iframe{border:0;display:block;background:white;height:75vh;min-height:480px}section{overflow:auto;border:2px solid;margin-top:12px;background:#ddd}input{max-width:100%}output{font-weight:bold}</style>
+<header><b>AIQS / Thử khung</b>
+<label>Chọn HTML <input type="file" accept=".html" id="pick"></label>
+<label>Chiều rộng <select id="size"><option value="100%">Tự co</option><option>320px</option><option>390px</option><option>768px</option><option>1024px</option><option>1440px</option></select></label>
+<button id="run">Mở lại</button></header>
+<p>Chỉ chọn tệp đã kiểm tra. Tệp được đọc trên máy. Dùng thanh cuộn bên ngoài nếu khung rộng hơn màn hình.</p>
+<output id="report">Chưa chọn tệp.</output>
+<section><iframe title="Bài thử" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></section>
+<script>
+const frame=document.querySelector('iframe'),pick=document.querySelector('#pick'),size=document.querySelector('#size'),report=document.querySelector('#report')
+const policy="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'"
+size.onchange=()=>frame.style.width=size.value
+size.onchange()
+pick.onchange=document.querySelector('#run').onclick=async()=>{
+ frame.removeAttribute('srcdoc')
+ const file=pick.files[0]
+ if(!file)return report.textContent='Chọn một file HTML trước.'
+ if(file.size>2097152||!file.name.toLowerCase().endsWith('.html'))return report.textContent='Cần file .html tối đa 2 MB.'
+ const text=await file.text()
+ if(!/<html[\s>]/i.test(text)||!/<\/html>/i.test(text))return report.textContent='Thiếu thẻ html mở hoặc đóng.'
+ report.textContent=file.name+' · '+file.size+' byte · Kiểm tra hình và thao tác bên dưới.'
+ frame.srcdoc='<!doctype html><meta http-equiv="Content-Security-Policy" content="'+policy+'">'+text
+}
+</script></html>

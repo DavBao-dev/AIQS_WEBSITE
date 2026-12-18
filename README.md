@@ -1,5 +1,7 @@
 # The High School AIQS Project
 
+[Bộ tạo Interactive Theory](interactive-kit/README.md) · [HTML mẫu](interactive-kit/templates/interactive-template.html) · [6 prompt cho AI](interactive-kit/PROMPTS.md) · [Phiếu duyệt](interactive-kit/CHECKLIST.md)
+
 [Website](https://davbao-dev.github.io/AIQS_WEBSITE/) · [Hướng dẫn đóng góp bằng AI](HUONG-DAN.md) · [Đội ngũ](CONTRIBUTORS.md)
 
 [Tin nội bộ](https://aiqs-portal.davidtuber710.workers.dev/noi-bo) · [Quản trị cho Ban Điều Hành](https://aiqs-portal.davidtuber710.workers.dev/admin)

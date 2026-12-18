@@ -1,5 +1,7 @@
 # Gửi tài liệu cho AIQS bằng AI
 
+[Bộ tạo Interactive Theory](interactive-kit/README.md) · [HTML mẫu](interactive-kit/templates/interactive-template.html) · [6 prompt cho AI](interactive-kit/PROMPTS.md) · [Phiếu duyệt](interactive-kit/CHECKLIST.md)
+
 **Fork → nhờ AI thêm nội dung → gửi pull request.** Bạn dùng tài khoản GitHub của mình. Khi người phụ trách hợp nhất thay đổi, website sẽ tự cập nhật. Mọi tệp trong fork công khai và pull request đều có thể được người khác đọc.
 
 1. [Tạo fork](https://github.com/DavBao-dev/AIQS_WEBSITE/fork). Nếu đã có fork, chọn **Sync fork** trước khi bắt đầu.
@@ -64,35 +66,7 @@ Chọn **một quan hệ cần quan sát**. Ví dụ, khi thay đổi hệ số 
 
 ### Prompt tạo mô phỏng
 
-Sao chép cả khối sau, điền những chỗ trong ngoặc vuông.
-
-```text
-Bạn viết mô phỏng tương tác bằng tiếng Việt cho AIQS.
-Nhánh [AP hoặc VOAI], Buổi [số], tên [khái niệm].
-Điều cần nhìn ra sau khi thao tác là [một quan hệ cụ thể].
-Lý thuyết đã duyệt, công thức, giả định và đơn vị [dán nội dung].
-Biến được điều chỉnh [tên, min, max, bước, giá trị mặc định].
-Kết quả phải đúng với các trường hợp [đầu vào và đầu ra đã kiểm tra].
-
-Tạo một file HTML hoàn chỉnh có <!doctype html>, <html>, <head>,
-<meta charset="utf-8">, meta viewport, <body> và </html>.
-Đặt CSS trong <style>, JavaScript trong <script> của cùng file.
-Dùng SVG hoặc Canvas thuần. Không CDN, thư viện ngoài, import, API,
-fetch, iframe lồng, đăng nhập, lưu trữ, theo dõi hay truy cập trang cha.
-File phải chạy trong iframe sandbox="allow-scripts" khi mất mạng.
-Dùng nhãn và đơn vị rõ ràng, hỗ trợ chuột, bàn phím và cảm ứng.
-Điều chỉnh biến phải cập nhật hình và số ngay. Có nút Đặt lại.
-Thêm một câu ngắn giải thích điều đang thay đổi, xử lý giá trị biên.
-Không tạo quiz, câu hỏi kiểm tra, đáp án, chấm điểm hoặc tiến độ.
-Màu #141414, #F0F0F0, #8AF45F. Hình dễ đọc từ chiều rộng 320 px.
-Xuất một file .html dưới 2 MB. Nếu không đính kèm được, chỉ trả mã HTML.
-```
-
-Nếu AI chỉ trả mã, sao chép từ `<!doctype html>` đến `</html>` vào VS Code hoặc Notepad, bỏ dấu rào Markdown. Lưu UTF-8, chọn **All files** và đặt tên như `voai-05.html`. Kiểm tra không có đuôi `.txt`.
-
-**Kiểm tra trước khi đăng**. Nhờ người phụ trách chuyên môn đối chiếu công thức, đơn vị, ít nhất ba bộ giá trị gồm mặc định và hai biên. Nhờ người biết mã kiểm tra file trước khi chạy. Loại bỏ yêu cầu mạng, đoạn mã bị làm rối hoặc yêu cầu quyền truy cập. Thử kéo nhanh, đặt lại và xem trên điện thoại. Nếu có lỗi, dùng mẫu sau.
-
-> Sửa file HTML đính kèm. Khi [thao tác] với [giá trị], hiện tại [kết quả sai]. Kết quả mong đợi là [kết quả đúng và lý do]. Giữ nguyên các phần đã hoạt động và giới hạn chạy ngoại tuyến. Trả lại toàn bộ file HTML.
+Điền [phiếu nội dung](interactive-kit/ACADEMIC-STANDARDS.md), tải [template](interactive-kit/templates/interactive-template.html) và gửi AI cùng [quy chuẩn giao diện](interactive-kit/DESIGN-SYSTEM.md). Làm theo [sáu prompt](interactive-kit/PROMPTS.md), kiểm tra trong [khung thử](interactive-kit/preview.html) rồi nộp [phiếu duyệt](interactive-kit/CHECKLIST.md). Xem [ví dụ AP](interactive-kit/examples/ap-supply-demand.md) và [ví dụ VOAI](interactive-kit/examples/voai-svm.md).
 
 ## Đăng và sửa tin trên News & Feeds
 

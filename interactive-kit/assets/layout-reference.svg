@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 464" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#141414">
+<title>Bố cục mẫu với đồ thị cung cầu, thanh trượt và giải thích</title>
+<rect width="920" height="464" rx="18" fill="#f0f0f0"/>
+<text x="24" y="30" font-size="13" letter-spacing="2">AIQS / AP · INTERACTIVE THEORY</text><text x="22" y="68" font-size="33">Cân bằng cung cầu</text>
+<g stroke="#141414" stroke-width="2" fill="white"><rect x="783" y="24" width="110" height="40" rx="8"/><rect x="25" y="95" width="578" height="272" rx="15" fill="#151516"/><rect x="625" y="95" width="268" height="272" rx="15"/><rect x="25" y="387" width="868" height="57" rx="10"/></g>
+<text x="808" y="50">Đặt lại</text>
+<path d="M100 135V312H550" fill="none" stroke="#eee" stroke-width="2"/>
+<path d="M100 158L510 293" stroke="#8af45f" stroke-width="4"/>
+<path d="M100 284L510 194" stroke="#b199ff" stroke-width="4" stroke-dasharray="10 5"/>
+<g fill="white"><circle cx="330" cy="234" r="7"/><text x="323" y="213">E</text><text x="78" y="144">P</text><text x="559" y="318">Q</text><text x="220" y="345" fill="#8af45f">━ Cầu</text><text x="324" y="345" fill="#b199ff">┄ Cung</text></g>
+<text x="649" y="133">Mức cầu a</text><text x="849" y="133">80</text><text x="649" y="208">Giá cung tại Q = 0</text><text x="849" y="208">20</text>
+<path d="M649 162H867M649 237H867" stroke="#141414" stroke-width="5"/>
+<g fill="#8af45f" stroke="#141414" stroke-width="2"><circle cx="774" cy="162" r="10"/><circle cx="758" cy="237" r="10"/></g>
+<text x="649" y="296">Lượng Q*</text><text x="797" y="296">Giá P*</text><text x="649" y="339" font-size="31">48</text><text x="797" y="339" font-size="31">44</text>
+<rect x="40" y="398" width="184" height="34" rx="4" fill="#8af45f"/><text x="55" y="421">Công thức chính</text><text x="245" y="421" font-weight="normal">Giữ b cố định và tăng a. Giao điểm E dịch lên trên, sang phải.</text></svg>
