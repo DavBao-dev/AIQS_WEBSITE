@@ -60,7 +60,7 @@ function render(){
  const previous=$('.tracks [aria-current]')?.hash
  if(document.querySelector("dialog").open) document.querySelector("dialog").close()
  const hash=location.hash.slice(1),page=['AP','VOAI'].includes(hash)?'library':hash.split('/')[0]
- const pages={theory,library,home,news,cool,contact}
+ const pages={theory,library,home,news:renderNewsFeed,cool,contact}
  $('main').innerHTML=(Object.hasOwn(pages,page)?pages[page]:home)()
  if(page==='theory') loadVisual()
  if(page==='news') mountNews()

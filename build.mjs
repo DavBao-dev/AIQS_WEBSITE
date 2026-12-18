@@ -118,3 +118,12 @@ for(const post of posts){
   }
 }
 console.log('News & Feeds: '+posts.length+' bài viết')
+
+// Keep each deployment's markup, scripts and data together across cached visits.
+const indexFile=join(out,'index.html')
+let html=await readFile(indexFile,'utf8')
+for(const [,attr,name] of html.matchAll(/(src|href)="([a-z0-9-]+\.(?:js|css|svg))"/g)){
+  const digest=createHash('sha256').update(await readFile(join(out,name))).digest('hex').slice(0,12)
+  html=html.replaceAll(attr+'="'+name+'"',attr+'="'+name+'?v='+digest+'"')
+}
+await writeFile(indexFile,html)

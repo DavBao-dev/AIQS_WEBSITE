@@ -32,7 +32,7 @@ function postCard(post,saved){
     <div class="feedback" role="status"></div>
   </article>`
 }
-function news(){
+function renderNewsFeed(){
   const id=location.hash.split('/')[1]
   const onlySaved=id==='saved'
   const saved=bookmarks()
