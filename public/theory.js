@@ -6,7 +6,8 @@ const theoryLink = (track,n) => '#theory/' + track + (n ? '/' + n : '')
 
 function theory(){
   const [,slug,number] = location.hash.split('/')
-  const track = slug === 'VOAI' ? 'VOAI' : 'AP'
+  const defaultTrack = published('visual','AP').length ? 'AP' : 'VOAI'
+  const track = Object.hasOwn(tracks,slug) ? slug : defaultTrack
   const entries = published('visual',track)
   const current = number ? entries.find(x=>x.session===Number(number)) : entries[0]
   const tabs = Object.entries(tracks).map(([id,label]) =>
