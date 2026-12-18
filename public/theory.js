@@ -17,7 +17,22 @@ function theory(){
     <div class="theory-top"><h1>Interactive <mark>Theory</mark></h1><div class="tracks">${tabs}</div></div>
     ${choices?`<div class="sessions">${choices}</div>`:''}
     ${current?`<h2>${sessionNumber(current.session)} · ${escapeHtml(current.title)}</h2>
-      <iframe sandbox="allow-scripts" referrerpolicy="no-referrer" title="${escapeHtml(current.title)}" src="${escapeHtml(current.file)}"></iframe>`
+      <iframe sandbox="allow-scripts" referrerpolicy="no-referrer" title="${escapeHtml(current.title)}" ${current.file.endsWith(".txt")?"data-source":"src"}="${escapeHtml(current.file)}"></iframe>`
       :`<p class="empty">${number?'Buổi này chưa có mô phỏng.':'Chưa có mô phỏng cho '+tracks[track]+'.'}</p>`}
   </section>`
+}
+
+async function loadVisual(){
+  const frame=document.querySelector('.theory iframe[data-source]')
+  if(!frame)return
+  try{
+    const response=await fetch(frame.dataset.source)
+    if(!response.ok)throw Error('Missing file')
+    const policy="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'"
+    frame.srcdoc='<!doctype html><meta http-equiv="Content-Security-Policy" content="'+policy+'">'+await response.text()
+  }catch{
+    const message=document.createElement('p')
+    message.textContent='Không tải được mô phỏng. Vui lòng tải lại trang.'
+    frame.replaceWith(message)
+  }
 }

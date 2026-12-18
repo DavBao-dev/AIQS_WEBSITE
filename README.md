@@ -1,11 +1,13 @@
 # The High School AIQS Project
 
-Website tĩnh trong `public/`, kèm trình quản trị nội dung chạy trên máy bằng Node.js 22 trở lên. Không cần cài gói phụ thuộc.
+[Website](https://davbao-dev.github.io/AIQS_WEBSITE/) · [Hướng dẫn đóng góp bằng AI](HUONG-DAN.md) · [Đội ngũ](CONTRIBUTORS.md)
 
-- [Hướng dẫn cho đội nội dung và người phụ trách xuất bản](HUONG-DAN.md)
-- Chạy `node server.mjs` và mở [website](http://127.0.0.1:4278/) hoặc [trang quản trị](http://127.0.0.1:4278/admin).
-- Chạy `node test.mjs` để kiểm tra trên thư mục tạm.
+Fork repo, thêm tài liệu vào thư mục của buổi học rồi gửi pull request về `main`. Khi pull request được hợp nhất, GitHub Actions kiểm tra và triển khai thư mục `dist/` lên GitHub Pages. Không cần quyền ghi vào repo gốc hoặc tài khoản quản trị website.
 
-Mỗi nhánh có 16 buổi. Kho học liệu và Interactive Theory chỉ hiển thị nội dung được thêm vào. Chỉ triển khai thư mục `public/` lên hosting tĩnh. Giữ máy chủ quản trị trên localhost.
+## Chạy thử
 
-Thông tin chương trình ở `public/app.js`. Logo sói và nền tia trong `public/aiqs-wolf.svg` và `public/burst.svg`. Font Space Grotesk có giấy phép OFL tại `public/LICENSE`.
+Dùng Node.js 22 trở lên. Chạy `node test.mjs`, `node build.mjs` rồi `python -m http.server 8080 --bind 127.0.0.1 --directory dist`. Mở http://127.0.0.1:8080/ để kiểm tra bản sẽ triển khai. Mỗi lần sửa học liệu, chạy lại lệnh build. GitHub Actions sử dụng thư mục sạch cho mỗi lần triển khai.
+
+`node server.mjs` chỉ dùng cho trình biên tập cũ ở máy cá nhân. Máy chủ này đọc `public/`, không tổng hợp thư mục `materials/`. Không có trang quản trị công khai.
+
+Logo AIQS ở `public/aiqs-wolf.svg`, nền tia ở `public/burst.svg`. Font Space Grotesk kèm giấy phép OFL trong `public/LICENSE`.

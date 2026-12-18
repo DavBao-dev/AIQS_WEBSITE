@@ -63,6 +63,7 @@ function render(){
  const hash=location.hash.slice(1),page=['AP','VOAI'].includes(hash)?'library':hash.split('/')[0]
  const pages={theory,library,home,news,cool,contact}
  $('main').innerHTML=(Object.hasOwn(pages,page)?pages[page]:home)()
+ if(page==='theory') loadVisual()
  transitionPage(previous)
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+(Object.hasOwn(pages,page)?page:'home')))
  document.querySelectorAll('.tools button').forEach((b,i)=>b.onclick=()=>{const rail=b.parentNode.nextElementSibling;if(!rail.firstElementChild)return;rail.scrollBy({left:(rail.firstElementChild.offsetWidth+20)*(i%2?1:-1),behavior:reduceMotion.matches?'instant':'smooth'})})

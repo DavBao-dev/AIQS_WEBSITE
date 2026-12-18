@@ -1,35 +1,56 @@
-# Hướng dẫn đăng học liệu và tạo Interactive Theory bằng AI
+# Gửi tài liệu cho AIQS bằng AI
 
-**Một nhánh, một số buổi, hai mục độc lập.** Ví dụ, AP Buổi 03 có thể có một ảnh bìa với ba tài liệu trong Kho học liệu và một mô phỏng trong Interactive Theory. Đăng trước một trong hai mục cũng được. Buổi chưa có nội dung sẽ ẩn.
+**Fork → nhờ AI thêm nội dung → gửi pull request.** Bạn dùng tài khoản GitHub của mình. Khi người phụ trách hợp nhất thay đổi, website sẽ tự cập nhật. Mọi tệp trong fork công khai và pull request đều có thể được người khác đọc.
 
-| Mục | Cần chuẩn bị | Người học sẽ thấy |
-| --- | --- | --- |
-| Kho học liệu | Một ảnh bìa riêng và ít nhất một PDF hoặc link HTTPS | Một thẻ ảnh trong gallery. Bấm vào thẻ để chọn tài liệu. |
-| Interactive Theory | Một file HTML chạy độc lập | Mô phỏng để thay đổi tham số và quan sát khái niệm. Không có quiz, đáp án hay điểm số. |
+1. [Tạo fork](https://github.com/DavBao-dev/AIQS_WEBSITE/fork). Nếu đã có fork, chọn **Sync fork** trước khi bắt đầu.
+2. Mở fork bằng công cụ AI có quyền sửa mã. Đính kèm tài liệu, ảnh và yêu cầu. Sao chép prompt dưới đây rồi thay nội dung trong ngoặc vuông.
+3. Kiểm tra phần thay đổi. Nếu AI chưa mở pull request, chọn **Contribute → Open pull request** trên GitHub, đích là `DavBao-dev/AIQS_WEBSITE` nhánh `main`. Ghi rõ nhánh học, số buổi và nội dung bạn đã kiểm tra.
 
-## 1. Mở trang quản trị
+## Prompt gửi cho AI
 
-Nếu bạn chỉ soạn nội dung, hãy chuẩn bị file theo mục 2 hoặc 3 và gửi cho người phụ trách đăng. Ghi rõ nhánh, số buổi, tiêu đề và tên từng tài liệu.
-
-Người đăng cần Node.js 22 trở lên. Lần đầu, tải mã nguồn từ [GitHub AIQS](https://github.com/DavBao-dev/AIQS_WEBSITE) hoặc chạy lệnh sau trong PowerShell nếu đã có Git.
-
-```powershell
-git clone https://github.com/DavBao-dev/AIQS_WEBSITE.git
-Set-Location AIQS_WEBSITE
-node server.mjs
+```text
+Hãy đóng góp học liệu cho The High School AIQS Project trên fork của tôi.
+Đọc HUONG-DAN.md và CONTRIBUTORS.md trước khi thực hiện.
+GitHub của tôi là [@username]. Nhánh học [AP hoặc VOAI], Buổi [01–16].
+Tên buổi [tên]. Nội dung tôi gửi [ảnh bìa, PDF, URL công khai, HTML hoặc mô tả mô phỏng].
+Tạo nhánh mới từ main đã đồng bộ. Chỉ sửa thư mục materials/<nhánh>/<buổi>/
+và thêm tài khoản của tôi vào CONTRIBUTORS.md nếu chưa có.
+Đọc session.json hiện có, bảo toàn các phần và tài liệu khác.
+Dùng đúng mẫu dưới đây. Nếu thiếu ảnh hoặc tài liệu thì hỏi tôi, không tự bịa.
+Không thêm quiz, không sửa workflow, không đưa thông tin riêng tư vào repo.
+Chạy node build.mjs và node test.mjs. Kiểm tra ảnh, link và mô phỏng có liên quan.
+Commit và push nhánh lên fork của tôi. Mở pull request về
+DavBao-dev/AIQS_WEBSITE:main và gửi lại link cho tôi. Không tự merge.
 ```
 
-Những lần sau, mở PowerShell tại thư mục có `server.mjs`. Với bản clone, chạy `git pull --ff-only` khi thư mục làm việc sạch rồi chạy `node server.mjs`. Giữ cửa sổ mở. Truy cập [Quản trị theo buổi](http://127.0.0.1:4278/admin). Dừng máy chủ bằng Ctrl+C khi xong.
+## Quy ước tệp
 
-Đối chiếu **nhánh và số buổi từ 01 đến 16** trong [đề cương AP Microeconomics](https://drive.google.com/file/d/1YMy0BhcqdX8GGnTp5TpvAHf_9yCcvqOm/view) hoặc [đề cương VOAI](https://drive.google.com/file/d/1Cmp2C1IvGIKElDR9DM7_5jSC8gYtOl2S/view). Mỗi mục chỉ có một bản ghi cho cùng nhánh và buổi. Nếu đã có, bấm **Sửa** ở danh sách **Đã lưu**.
+Dùng đúng `materials/AP/01/` đến `materials/AP/16/` hoặc `materials/VOAI/01/` đến `materials/VOAI/16/`. Tên tệp chỉ gồm chữ Latin không dấu, số, dấu gạch dưới hoặc gạch ngang và phần mở rộng. Đặt tệp cạnh `session.json` của buổi đó. Không cần sửa `public/content.js`, `dist/` hay đăng nhập CMS.
 
-## 2. Đăng một buổi trong Kho học liệu
+Ví dụ cấu trúc của `materials/VOAI/05/session.json` khi đăng cả hai mục. Nếu chỉ đăng tài liệu, bỏ khối `visual`. Nếu chỉ đăng mô phỏng, bỏ khối `library`. Luôn giữ phần đã có do thành viên khác đóng góp.
 
-1. Chuẩn bị một ảnh ngang 16∶9 riêng cho buổi, gợi ý 1600 × 900 px. Dùng JPG, PNG hoặc WebP tối đa 5 MB. Đặt chi tiết quan trọng gần giữa để tránh bị cắt khi hiển thị.
-2. Chọn **Kho học liệu**, nhánh, số buổi và nhập tên buổi. Chọn ảnh ở **Ảnh bìa riêng cho buổi học**. Kiểm tra khung xem trước.
-3. Nhập tên hiện cho người học, chẳng hạn “Slide bài giảng”. Chọn **Tải PDF lên** với PDF tối đa 20 MB hoặc **Đường dẫn HTTPS** với link Google Drive, video, notebook hoặc tài liệu khác. Thử mở link ở cửa sổ ẩn danh để kiểm tra quyền xem.
-4. Bấm **+ Thêm tài liệu** cho mỗi file tiếp theo của cùng buổi. Đặt tên rõ ràng để người học phân biệt các file.
-5. Bấm **Lưu buổi**. Tải lại [Kho học liệu](http://127.0.0.1:4278/#library), tìm đúng nhánh và kiểm tra ảnh bìa, thứ tự buổi, từng tệp và từng link.
+```json
+{
+  "library": {
+    "title": "Hồi quy tuyến tính",
+    "cover": "bia.webp",
+    "links": [
+      {"label": "Slide bài giảng", "url": "slide.pdf"}
+    ]
+  },
+  "visual": {
+    "title": "Độ dốc của đường hồi quy",
+    "file": "hoi-quy.html"
+  }
+}
+```
+
+- **Kho học liệu** cần một ảnh riêng 16∶9, JPG, PNG hoặc WebP tối đa 5 MB. Thêm một hoặc nhiều phần tử vào `links`. Mỗi `url` là tên PDF tối đa 20 MB hoặc đường dẫn HTTPS đã kiểm tra quyền xem ở cửa sổ ẩn danh.
+- **Interactive Theory** nhận một file HTML độc lập tối đa 2 MB. Gộp các khái niệm trong cùng buổi vào một file nếu cần. Dùng JavaScript và CSS nội tuyến, không dùng mạng, tài khoản, thư viện ngoài hoặc lưu trữ. Không có quiz hay chấm điểm.
+- **Kiểm tra** bằng Node.js 22 trở lên với `node build.mjs` và `node test.mjs`. Xem cách mở bản thử trong [README](README.md). Kiểm tra nội dung và mã HTML trước khi merge. Nếu lần đầu gửi từ fork, người phụ trách có thể cần cho phép GitHub chạy kiểm thử.
+- **Sau khi merge**, xem [trạng thái triển khai](https://github.com/DavBao-dev/AIQS_WEBSITE/actions/workflows/pages.yml). Mở [Kho học liệu](https://davbao-dev.github.io/AIQS_WEBSITE/#library) hoặc [Interactive Theory](https://davbao-dev.github.io/AIQS_WEBSITE/#theory) khi deploy thành công.
+
+## Prompt tạo nội dung
 
 ### Prompt nhờ AI chuẩn bị ảnh bìa
 
@@ -37,7 +58,7 @@ Thay phần trong ngoặc vuông và gửi kèm logo AIQS nếu muốn sử dụ
 
 > Thiết kế một ảnh bìa ngang 16∶9 cho [nhánh], Buổi [số], chủ đề [tên]. Dùng một hình ảnh chính thể hiện [khái niệm cụ thể]. Phong cách poster hình học, nền #F0F0F0, nét đen #141414, điểm nhấn xanh #8AF45F. Giữ chủ thể trong vùng giữa 80% khung. Không thêm chữ hoặc logo tự chế. Xuất PNG hoặc WebP dưới 5 MB. Tránh dùng hình, số liệu hoặc công thức chưa kiểm chứng.
 
-## 3. Tạo Interactive Theory với AI
+### Tạo Interactive Theory với AI
 
 Chọn **một quan hệ cần quan sát**. Ví dụ, khi thay đổi hệ số góc thì đường thẳng xoay thế nào. Gửi cho AI phần lý thuyết đã duyệt, định nghĩa biến, miền giá trị và vài trường hợp đã tính tay. Chỉ gửi tài liệu được phép chia sẻ.
 
@@ -72,25 +93,3 @@ Nếu AI chỉ trả mã, sao chép từ `<!doctype html>` đến `</html>` vào
 **Kiểm tra trước khi đăng**. Nhờ người phụ trách chuyên môn đối chiếu công thức, đơn vị, ít nhất ba bộ giá trị gồm mặc định và hai biên. Nhờ người biết mã kiểm tra file trước khi chạy. Loại bỏ yêu cầu mạng, đoạn mã bị làm rối hoặc yêu cầu quyền truy cập. Thử kéo nhanh, đặt lại và xem trên điện thoại. Nếu có lỗi, dùng mẫu sau.
 
 > Sửa file HTML đính kèm. Khi [thao tác] với [giá trị], hiện tại [kết quả sai]. Kết quả mong đợi là [kết quả đúng và lý do]. Giữ nguyên các phần đã hoạt động và giới hạn chạy ngoại tuyến. Trả lại toàn bộ file HTML.
-
-Trong **Quản trị theo buổi**, chọn **Interactive Theory**, nhánh, buổi và tên khái niệm. Chọn file HTML rồi bấm **Lưu buổi**. Tải lại [Interactive Theory](http://127.0.0.1:4278/#theory), chọn nhánh và buổi. Kiểm tra thao tác ngay trong trang. Link riêng có dạng `/#theory/VOAI/5` với số buổi không có số 0 ở đầu. Chỉ chia sẻ link dùng tên miền thật khi trang đã triển khai.
-
-## 4. Sửa, gỡ và đưa thay đổi lên website
-
-- **Sửa** giữ lại tệp hiện có nếu bạn để trống ô chọn file. **Bỏ tài liệu** loại một tài liệu khỏi buổi sau khi lưu. **Gỡ** loại cả buổi khỏi chuyên mục đã chọn.
-- **Lưu buổi chỉ cập nhật máy đang chạy CMS**. Nếu cùng biên tập, nên giao một người tổng hợp mỗi đợt. Các thành viên sửa trên bản sao riêng cần kiểm tra xung đột trong `public/content.js`.
-- Ảnh, PDF và HTML tải lên nằm trong `public/uploads/` với tên theo nội dung. Khi gỡ hoặc thay file, file cũ vẫn nằm trên đĩa. Chỉ đưa lên Git những tệp được duyệt. Không tải tài liệu riêng tư, khóa API hoặc danh sách học viên lên website.
-- Người phụ trách Git chạy các lệnh sau tại thư mục repo. Kiểm tra từng đường dẫn mới trong `public/content.js` và chỉ thêm đúng tệp liên quan. Thay đường dẫn mẫu trong lệnh bằng tên thật, lặp lại cho từng file. Với thay đổi chỉ gỡ bài, bỏ qua dòng thêm tệp.
-
-```powershell
-node test.mjs
-git status --short --untracked-files=all
-git diff -- public/content.js
-git add public/content.js
-git add -- public/uploads/TEN-TEP-THAT
-git diff --cached --stat
-git commit -m "Cap nhat hoc lieu va mo phong theo buoi"
-git push
-```
-
-Nếu Git báo xung đột, giữ lại bản đang sửa và nhờ người phụ trách hợp nhất trước khi đẩy tiếp. Khi triển khai, chỉ xuất bản thư mục `public/`. Kiểm tra lại ảnh, tài liệu và mô phỏng trên tên miền thật. Không công khai máy chủ quản trị cục bộ.
