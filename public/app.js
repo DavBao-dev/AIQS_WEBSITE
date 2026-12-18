@@ -1,5 +1,5 @@
 const $ = s => document.querySelector(s)
-const fb='https://www.facebook.com/the.high.school.aiqs.project', group='https://www.facebook.com/groups/2253096655262174', ig='https://www.instagram.com/aiqsproject/', signup='https://forms.gle/2aZ8xq91dMDbBVwQ7', plan='https://tinyurl.com/2vv76utk'
+const fb='https://www.facebook.com/the.high.school.aiqs.project', group='https://www.facebook.com/groups/2253096655262174', ig='https://www.instagram.com/aiqsproject/', signup='https://docs.google.com/forms/d/e/1FAIpQLSfRc9cryTH-opwA-8id-1BT3tXcfFdZ_PmUBhYFfKmYMBFbDg/viewform', plan='https://tinyurl.com/2vv76utk'
 const icons={out:'M5 19 19 5M5 5H19V19',down:'M12 3V21M4 13L12 21L20 13',book:'M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21',right:'M3 12H21M13 4L21 12L13 20',left:'M21 12H3M11 4L3 12L11 20'}
 const icon=k=>`<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${icons[k]}"/></svg>`
 const ext=u=>u.startsWith('https:')?'target="_blank" rel="noopener"':''
@@ -19,7 +19,7 @@ const home=()=>`<section class="hero"><div class="wrap heroGrid">
 </div></section>
 <div class="tape" aria-hidden="true"><div>${Array(4).fill(['AP Microeconomics','VOAI','High School Phải “Cool”','AIQS Community','Think Outside the Prompts!'].map(x=>'<span>'+x+'</span>').join('')).join('')}</div></div>
 <section class="wrap block"><h2>Khám phá AIQS <em>✳</em></h2><div class="features">${[['library','Kho học liệu','book'],['theory','Interactive Theory','plot'],['cool','Tham gia lớp học','class'],['news','Hoạt động đang diễn ra','news']].map(([href,name,pic],i)=>`<a href="#${href}"><small>[ 0${i+1} ]</small>${icon('out')}<div class="pic ${pic}">${pic==="plot"?clickSymbol:""}</div>${name}</a>`).join('')}</div></section>
-<section class="dark"><div class="wrap block"><h2>High School Phải “Cool”</h2><div class="stats"><div><strong>02</strong>nhánh học tập</div><div><strong>16</strong>buổi mỗi nhánh</div><div><strong>100%</strong>miễn học phí</div></div></div></section>
+<section class="dark"><div class="wrap block"><h2>High School Phải “Cool”</h2><a class="btn lime" href="#cool">Xem chương trình ↗</a><div class="stats"><div><strong>02</strong>nhánh học tập</div><div><strong>16</strong>buổi mỗi nhánh</div><div><strong>100%</strong>miễn học phí</div></div></div></section>${registration()}
 <section class="wrap block split"><h2>Nền tảng<br>hoạt động <em>✳</em></h2><div>${socials()}</div></section>
 <section id="about"><div class="wrap block split"><h2>AIQS Project là gì?</h2><div><p>The High School AIQS Project là cộng đồng nơi học sinh và sinh viên cùng học AI, kinh tế và tài chính qua seminar, thảo luận và dự án.</p><h3>Câu chuyện ra đời</h3><p>AIQS ra đời vào tháng 6/2026 từ mong muốn có một nhóm bạn cùng học. Khi gặp một bài toán khó, chúng mình có thể mang lời giải ra bàn, hỏi lại từng giả định và thử cách làm khác.</p><h3>Sứ mệnh phát triển</h3><p>Chúng mình muốn các bạn học sinh có thể tiếp cận học liệu miễn phí, tự kiểm chứng câu trả lời và dùng những gì đã học để giải quyết vấn đề quanh mình.</p></div></div></section>`
 const intro=(title,desc,links)=>`<section class="intro"><div class="wrap"><h1>${title}</h1><p>${desc}</p><div class="actions">${links}</div></div></section>`
@@ -36,7 +36,50 @@ function library(){
         ${cards?`<div class="rail">${cards}</div>`:'<p class="empty">Chưa có tài liệu cho nhánh này.</p>'}</section>`
     }).join('')
 }
-const cool=()=>intro('High School Phải “Cool”','Think Outside the Prompt · Chương trình ôn thi miễn phí dành cho bạn yêu thích kinh tế vi mô hoặc trí tuệ nhân tạo. Mỗi nhánh gồm 16 buổi, từ 2 đến 2,5 giờ mỗi buổi.',btn(signup,'Đăng ký học')+btn(plan,'Lộ trình học','out','paper'))+`<section class="wrap block"><h2>Chọn nhánh của bạn</h2>${row('#AP','AP Microeconomics','Từ chi phí cơ hội đến cách thị trường vận hành')}${row('#VOAI','VOAI','Ôn luyện Olympic Trí tuệ nhân tạo qua dữ liệu và mô hình')}</section>`
+const coolEnd=Date.parse('2027-01-01T00:00:00+07:00')
+const registration=()=>`<section class="registration" aria-label="Đăng ký High School Phải Cool"><div class="wrap reg-grid">
+<div><strong class="reg-heading">Thời gian đăng ký còn lại</strong><span>Đến hết 31/12/2026 · Giờ Việt Nam</span></div>
+<div class="reg-time" role="timer">${['Ngày','Giờ','Phút','Giây'].map(unit=>`<div><b>00</b>${unit}</div>`).join('')}</div>
+<div class="reg-total"><strong><b>—</b> lượt đăng ký</strong><span>Đang cập nhật…</span></div>
+</div></section>`
+let clockTimer,countTimer
+function mountRegistration(){
+ clearInterval(clockTimer)
+ clearInterval(countTimer)
+ const box=$('.registration')
+ if(!box)return
+ const digits=box.querySelectorAll('.reg-time b')
+ const tick=()=>{
+   const seconds=Math.max(0,Math.ceil((coolEnd-Date.now())/1000))
+   ;[Math.floor(seconds/86400),Math.floor(seconds/3600)%24,Math.floor(seconds/60)%60,seconds%60].forEach((v,i)=>{
+     const str=String(v).padStart(2,'0')
+     if(digits[i].textContent!==str) digits[i].textContent=str
+   })
+   if(!seconds){
+     clearInterval(clockTimer)
+     box.querySelector('.reg-heading').textContent='Đã hết hạn đăng ký'
+     document.querySelectorAll('main a').forEach(a=>{if(a.href===signup)a.remove()})
+   }
+ }
+ const stamp=box.querySelector('.reg-total span')
+ const refresh=async()=>{
+   try{
+     const response=await fetch(portalURL+'/api/cool-count',{credentials:'omit',signal:AbortSignal.timeout(12000)})
+     if(!response.ok)throw Error()
+     const data=await response.json()
+     if(!Number.isSafeInteger(data?.count)||!Number.isFinite(data.updated))throw Error()
+     box.querySelector('.reg-total b').textContent=data.count.toLocaleString('vi-VN')
+     stamp.textContent='Cập nhật '+new Date(data.updated).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',timeZone:'Asia/Ho_Chi_Minh'})
+   }catch{
+     if(box.querySelector('.reg-total b').textContent==='—')stamp.textContent='Chưa tải được số lượt'
+   }
+ }
+ clockTimer=setInterval(tick,1000)
+ tick()
+ refresh()
+ countTimer=setInterval(refresh,300000)
+}
+const cool=()=>intro('High School Phải “Cool”','Think Outside the Prompt · Chương trình ôn thi miễn phí dành cho bạn yêu thích kinh tế vi mô hoặc trí tuệ nhân tạo. Mỗi nhánh gồm 16 buổi, từ 2 đến 2,5 giờ mỗi buổi.',btn(signup,'Đăng ký học')+btn(plan,'Lộ trình học','out','paper'))+registration()+`<section class="wrap block"><h2>Chọn nhánh của bạn</h2>${row('#AP','AP Microeconomics','Từ chi phí cơ hội đến cách thị trường vận hành')}${row('#VOAI','VOAI','Ôn luyện Olympic Trí tuệ nhân tạo qua dữ liệu và mô hình')}</section>`
 const contact=()=>intro('Liên hệ','Bạn cần hỗ trợ học tập hay muốn hợp tác với AIQS? Gửi email cho chúng mình hoặc tham gia nhóm cộng đồng.',btn('mailto:aiqsproject@gmail.com','aiqsproject@gmail.com'))+`<section class="wrap block">${socials()}</section>`
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)')
 function transitionPage(previous){
@@ -62,6 +105,7 @@ function render(){
  const hash=location.hash.slice(1),page=['AP','VOAI'].includes(hash)?'library':hash.split('/')[0]
  const pages={theory,library,home,news:renderNewsFeed,cool,contact}
  $('main').innerHTML=(Object.hasOwn(pages,page)?pages[page]:home)()
+ mountRegistration()
  if(page==='theory') loadVisual()
  if(page==='news') mountNews()
  transitionPage(previous)

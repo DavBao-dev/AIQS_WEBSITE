@@ -26,6 +26,6 @@ export default {
         return body ? {body} : null
       }
     }
-    return portal.fetch(req, {DB:env.DB, BUCKET, AIQS_OWNER:env.AIQS_OWNER, GOOGLE_CLIENT_ID:env.GOOGLE_CLIENT_ID})
+    return portal.fetch(req, {COUNTS:env.FILES,DB:env.DB, BUCKET, AIQS_OWNER:env.AIQS_OWNER, GOOGLE_CLIENT_ID:env.GOOGLE_CLIENT_ID})
   }
 }

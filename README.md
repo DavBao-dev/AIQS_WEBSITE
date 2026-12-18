@@ -45,3 +45,9 @@ npx wrangler@4.176.0 deploy --config cloud/wrangler.jsonc
 - Mỗi tệp mới tải lên FILES được sao chép sang BACKUPS tại files/<tên tệp> khi tải lên. Bản sao tệp và từng bản JSON tự hết hạn sau 30 ngày kể từ khi tạo. Tệp gốc trong FILES không có thời hạn này. Bản sao cùng tài khoản Cloudflare, vẫn dùng chung hạn mức KV. Mỗi lần tải tệp cần hai lượt ghi. Theo dõi lỗi Cron và dung lượng trong dashboard.
 - Để kiểm tra, vào thư mục cloud và chạy `wrangler kv key list --binding BACKUPS --remote --prefix db/`. Dùng Wrangler KV key get với binding BACKUPS để lưu bản cần khôi phục vào nơi riêng tư.
 - Khi cần khôi phục, tạm dừng chỉnh sửa và xuất D1 hiện tại trước. Ưu tiên [D1 Time Travel](https://developers.cloudflare.com/d1/reference/time-travel/) để quay lại trước sự cố. Nếu dùng JSON, tạo D1 thử với cùng migrations, nạp từng dòng của hai bảng bằng câu lệnh có tham số, giữ nguyên id, revision và quyền. Đối chiếu danh sách quản trị và tệp trước khi chuyển sang bản phục hồi. Với tệp bị mất, chép dữ liệu nhị phân từ BACKUPS sang FILES, bỏ tiền tố files/ và giữ nguyên tên. Kiểm tra khách không xem được tin nội bộ.
+
+### High School Phải Cool 2026
+
+Trang chủ và #cool đếm ngược đến 00:00 ngày 01/01/2027 giờ Việt Nam. Khi hết hạn, nút đăng ký trên trang chương trình được ẩn. Việc đóng nhận phản hồi trên Google Forms do Ban Điều Hành thực hiện riêng.
+
+Mở biểu mẫu đăng ký → Thêm → Apps Script → Kích hoạt để kiểm tra lịch syncAIQS mỗi 15 phút. Hàm này gửi tổng số lượt, kể cả các lượt trùng, đến /api/cool-count. Trang đọc lại mỗi 5 phút và hiển thị giờ máy chủ nhận dữ liệu. Khi có lỗi, xem mục Thực thi của Apps Script. Để dừng đồng bộ sau chiến dịch, xóa lịch syncAIQS. Khóa gửi dữ liệu nằm trong User Properties của người tạo lịch. Khi đổi tài khoản chạy, chạy pairAIQS trên tài khoản mới, thay dấu vân tay SHA-256 trong cloud/worker.mjs, triển khai lại rồi chạy startAIQS. Không đưa khóa gốc vào Git.
