@@ -24,25 +24,77 @@ const home=()=>`<section class="hero"><div class="wrap heroGrid">
 <section id="about"><div class="wrap block split"><h2>AIQS Project là gì?</h2><div><p>The High School AIQS Project là cộng đồng nơi học sinh và sinh viên cùng học AI, kinh tế và tài chính qua seminar, thảo luận và dự án.</p><h3>Câu chuyện ra đời</h3><p>AIQS ra đời vào tháng 6/2026 từ mong muốn có một nhóm bạn cùng học. Khi gặp một bài toán khó, chúng mình có thể mang lời giải ra bàn, hỏi lại từng giả định và thử cách làm khác.</p><h3>Sứ mệnh phát triển</h3><p>Chúng mình muốn các bạn học sinh có thể tiếp cận học liệu miễn phí, tự kiểm chứng câu trả lời và dùng những gì đã học để giải quyết vấn đề quanh mình.</p></div></div></section>`
 const intro=(title,desc,links)=>`<section class="intro"><div class="wrap"><h1>${title}</h1><p>${desc}</p><div class="actions">${links}</div></div></section>`
 const escapeHtml=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const library=()=>intro('Kho học liệu','Chọn một chủ đề để đọc nhanh, làm bài tập và đối chiếu lời giải. Có câu hỏi khó? Mang vào nhóm cùng thảo luận nhé!',btn(group,'Nhóm hỗ trợ'))+
-['AP','VOAI'].map((t,n)=>`<section class="wrap shelf" id="${t}"><div class="tools"><h2>${n?t:'AP Microeconomics'}</h2><button aria-label="Trước">${icon('left')}</button><button aria-label="Sau">${icon('right')}</button></div>
-<div class="rail">${lessons.map((item,i)=>({...item,i})).filter(x=>x.track===t).map((x,j)=>`<button class="lesson" data-id="${x.i}"><span class="cover"><small>${t} / ${String(j+1).padStart(2,'0')}</small><b>${(n?['{ }','ŷ','%','⌘']:['$','⇅','%','∆'])[j%4]}</b></span><span>${escapeHtml(x.title)}${icon('out')}</span></button>`).join('')||'Chưa có bài học.'}</div></section>`).join('')
+function library(){
+  return intro('Kho học liệu','Tài liệu theo từng buổi của AP Microeconomics và VOAI.',btn(group,'Nhóm hỗ trợ')) +
+    Object.entries(tracks).map(([track,label])=>{
+      const entries=published('library',track)
+      const cards=entries.map(x=>`<button class="lesson" data-id="${lessons.indexOf(x)}">
+        <img class="cover" loading="lazy" alt="" src="${escapeHtml(x.cover)}">
+        <small>${sessionNumber(x.session)}</small><span>${escapeHtml(x.title)}${icon('out')}</span></button>`).join('')
+      return `<section class="wrap shelf" id="${track}"><div class="tools"><h2>${label}</h2>
+        ${entries.length>1?`<button aria-label="Trước">${icon('left')}</button><button aria-label="Sau">${icon('right')}</button>`:''}</div>
+        ${cards?`<div class="rail">${cards}</div>`:'<p class="empty">Chưa có tài liệu cho nhánh này.</p>'}</section>`
+    }).join('')
+}
 const cool=()=>intro('High School Phải “Cool”','Think Outside the Prompt · Chương trình ôn thi miễn phí dành cho bạn yêu thích kinh tế vi mô hoặc trí tuệ nhân tạo. Mỗi nhánh gồm 16 buổi, từ 2 đến 2,5 giờ mỗi buổi.',btn(signup,'Đăng ký học')+btn(plan,'Lộ trình học','out','paper'))+`<section class="wrap block"><h2>Chọn nhánh của bạn</h2>${row('#AP','AP Microeconomics','Từ chi phí cơ hội đến cách thị trường vận hành')}${row('#VOAI','VOAI','Ôn luyện Olympic Trí tuệ nhân tạo qua dữ liệu và mô hình')}</section>`
-const news=()=>intro('News & Feeds','Theo dõi thông báo lớp học, buổi thảo luận và học liệu mới từ AIQS.',btn(fb,'Xem Facebook'))+`<section class="wrap block"><h2>Hoạt động & tin tức</h2>${row('#cool','High School Phải “Cool” mở đơn','Đợt đăng ký từ 11/12 đến 31/12/2026')}${row(group,'Cùng ôn thi trong AIQS Community','Đặt câu hỏi và trao đổi bài tập với cộng đồng')}${row('#library','Bộ bài đọc AP Microeconomics và VOAI','Học liệu nhập môn kèm bài tập ngắn')}</section>`
+const news=()=>intro('News & Feeds','Theo dõi thông báo lớp học, buổi thảo luận và học liệu mới từ AIQS.',btn(fb,'Xem Facebook'))+`<section class="wrap block"><h2>Hoạt động & tin tức</h2>${row('#cool','High School Phải “Cool” mở đơn','Đợt đăng ký từ 11/12 đến 31/12/2026')}${row(group,'Cùng ôn thi trong AIQS Community','Đặt câu hỏi và trao đổi bài tập với cộng đồng')}</section>`
 const contact=()=>intro('Liên hệ','Bạn cần hỗ trợ học tập hay muốn hợp tác với AIQS? Gửi email cho chúng mình hoặc tham gia nhóm cộng đồng.',btn('mailto:aiqsproject@gmail.com','aiqsproject@gmail.com'))+`<section class="wrap block">${socials()}</section>`
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)')
+function transitionPage(previous){
+ if(reduceMotion.matches)return
+ const active=$('.tracks [aria-current]')
+ if(previous&&active){
+   const buttons=[...document.querySelectorAll('.tracks a')]
+   const from=buttons.find(a=>a.hash===previous)
+   if(from&&from!==active){
+     active.style.setProperty('--from-x',from.offsetLeft-active.offsetLeft+'px')
+     active.style.setProperty('--from-w',from.offsetWidth/active.offsetWidth)
+     active.classList.add('sliding')
+   }
+   $('.theory').classList.add('switching')
+ }else if(location.hash!=='#about'){
+   $('main').animate([{opacity:.3,transform:'translateY(10px)'},{opacity:1,transform:'none'}],
+     {duration:240,easing:'cubic-bezier(.2,.75,.25,1)'})
+ }
+}
 function render(){
+ const previous=$('.tracks [aria-current]')?.hash
+ if(document.querySelector("dialog").open) document.querySelector("dialog").close()
  const hash=location.hash.slice(1),page=['AP','VOAI'].includes(hash)?'library':hash.split('/')[0]
  const pages={theory,library,home,news,cool,contact}
  $('main').innerHTML=(Object.hasOwn(pages,page)?pages[page]:home)()
- if(page==='theory')mountTheory()
+ transitionPage(previous)
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+(Object.hasOwn(pages,page)?page:'home')))
- document.querySelectorAll('.tools button').forEach((b,i)=>b.onclick=()=>{const rail=b.parentNode.nextElementSibling;if(!rail.firstElementChild)return;rail.scrollBy({left:(rail.firstElementChild.offsetWidth+20)*(i%2?1:-1),behavior:'smooth'})})
+ document.querySelectorAll('.tools button').forEach((b,i)=>b.onclick=()=>{const rail=b.parentNode.nextElementSibling;if(!rail.firstElementChild)return;rail.scrollBy({left:(rail.firstElementChild.offsetWidth+20)*(i%2?1:-1),behavior:reduceMotion.matches?'instant':'smooth'})})
  document.querySelectorAll('.lesson').forEach(b=>b.onclick=()=>{
- const x=lessons[b.dataset.id];$('article').innerHTML=`<small>${x.track}</small><h2>${escapeHtml(x.title)}</h2><p>${escapeHtml(x.body)}</p>`+(/^https:\/\//.test(x.url)?btn(escapeHtml(x.url),'Mở tài liệu'):'');$('dialog').showModal()})
- if(['about','AP','VOAI'].includes(hash))document.getElementById(hash).scrollIntoView({behavior:'smooth'})
+ const x=lessons[b.dataset.id]
+ $('article').innerHTML=`<small>${x.track} · ${sessionNumber(x.session)}</small><h2>${escapeHtml(x.title)}</h2>`
+ for(const item of x.links){
+   if(!/^(https:\/\/|uploads\/[a-f0-9]{64}\.pdf$)/.test(item.url)) continue
+   const a=document.createElement('a')
+   a.className='row'
+   a.href=item.url
+   a.target='_blank'
+   a.rel='noopener noreferrer'
+   a.textContent=item.label
+   a.insertAdjacentHTML('beforeend',icon('out'))
+   $('article').append(a)
+ }
+ $('dialog').showModal()})
+ if(['about','AP','VOAI'].includes(hash))document.getElementById(hash).scrollIntoView({behavior:reduceMotion.matches?'instant':'smooth'})
  else scrollTo(0,0)
 }
-$('.menu').onclick=()=>$('.menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'))
+$('.menu').onclick=()=>{
+ const open=$('nav').classList.toggle('open')
+ $('.menu').setAttribute('aria-expanded',open)
+ $('.menu').textContent=open?'×':'☰'
+}
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&$('nav').classList.contains('open')){
+   $('.menu').click()
+   $('.menu').focus()
+ }
+})
 $('header').onclick=e=>{if(e.target.closest('a')&&$('nav').classList.contains('open'))$('.menu').click()}
 $('i').outerHTML=icon('out')
 window.onhashchange=render

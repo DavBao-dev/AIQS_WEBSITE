@@ -1,29 +1,192 @@
-<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AIQS · Quản trị</title><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css">
-<style>main{max-width:860px;padding:40px 0}input,textarea,select{font:inherit;width:100%;padding:10px;margin:4px 0 14px}h2{margin:28px 0}form{margin-bottom:32px}.row{font-size:17px}.row button{font-weight:bold}output{display:block;margin-top:18px}</style>
-<main class="wrap"><a href="/#library">← Kho học liệu</a><h2>Quản trị học liệu</h2>
-<form><label>Phân nhánh<select name="track"><option value="AP">AP Microeconomics</option><option>VOAI</option></select></label><label>Tên tài liệu<input name="title" required maxlength="150"></label><label>Nội dung<textarea rows="6" name="body"></textarea></label><label>Đường dẫn tài liệu (HTTPS)<input type="url" name="url" pattern="https://.+"></label><button class="btn lime">Thêm bài</button> <button type="reset" class="btn paper">Hủy</button><output role="status"></output></form><section></section></main>
-<script src="content.js"></script><script>
-const form=document.querySelector('form'),section=document.querySelector('section'),msg=document.querySelector('output')
-let index=-1
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIQS · Quản trị</title>
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css">
+<style>[hidden]{display:none!important}
+main{max-width:890px;padding:40px 0}
+input,select{font:inherit;width:100%;padding:10px;margin:5px 0 16px;display:block;border:1px solid;border-radius:5px;background:white}
+label{font-weight:700;display:block;min-width:0}
+h2{margin:22px 0}
+form{background:white;border:var(--line);border-radius:12px;padding:clamp(14px,3vw,32px)}
+fieldset{border:0;padding:0;min-width:0;margin:0}
+select,input{font-weight:400}
+.row{font-size:16px;overflow-wrap:anywhere}
+button:not(.btn){text-decoration:underline;font-weight:bold}
+output{display:block;font-weight:bold;margin:16px 0}
+.grid{display:grid;grid-template-columns:2fr 2fr 1fr;gap:15px}
+.resource{border-top:1px solid #999;padding:14px 0;margin:14px 0}
+#preview{width:min(100%,350px);aspect-ratio:16/9;object-fit:cover;border:var(--line);margin-bottom:18px}
+.btn{font-size:16px;padding:10px 16px}
+small{font:normal 14px 'Space Grotesk Variable';display:block}
+@media(max-width:650px){.grid{grid-template-columns:1fr;gap:0}.row{flex-wrap:wrap}}
+</style>
+<main class="wrap">
+<a href="/#library" target="_blank">Kho học liệu ↗</a>　<a href="/#theory" target="_blank">Interactive Theory ↗</a>
+<h2>Quản trị theo buổi</h2>
+<form><fieldset id="fields">
+<div class="grid">
+<label>Chuyên mục<select name="kind"><option value="library">Kho học liệu</option><option value="visual">Interactive Theory</option></select></label>
+<label>Nhánh<select name="track"><option value="AP">AP Microeconomics</option><option>VOAI</option></select></label>
+<label>Buổi<select name="session"></select></label>
+</div>
+<label>Tên buổi hoặc khái niệm<input name="title" required maxlength="150"></label>
+<fieldset id="gallery">
+<label>Ảnh bìa riêng cho buổi học<small>Ảnh ngang 16∶9 · JPG, PNG hoặc WebP · tối đa 5 MB</small>
+<input type="file" id="cover" accept=".png,.jpg,.jpeg,.webp"></label>
+<img id="preview" hidden alt="Xem trước ảnh bìa">
+<strong>Tài liệu trong buổi</strong>
+<div id="resources"></div>
+<button id="add" type="button">+ Thêm tài liệu</button>
+</fieldset>
+<fieldset id="visual" hidden disabled>
+<label>File HTML trực quan hóa khái niệm<small>HTML độc lập có CSS và JavaScript bên trong · tối đa 2 MB</small>
+<input type="file" id="simulation" accept=".html"></label>
+<small id="existing"></small>
+</fieldset>
+<div class="actions"><button class="btn lime" id="submit">Lưu buổi</button><button type="button" id="cancel" class="btn paper">Hủy</button></div>
+</fieldset></form>
+<output role="status"></output>
+<h3>Đã lưu</h3><section></section>
+</main>
+<template id="resource"><div class="resource">
+<label>Tên tài liệu<input class="label" required maxlength="150"></label>
+<label>Nguồn<select><option value="url">Đường dẫn HTTPS</option><option value="pdf">Tải PDF lên (tối đa 20 MB)</option></select></label>
+<input class="url" aria-label="Đường dẫn HTTPS" placeholder="https://" type="url" pattern="https://.+">
+<input class="pdf" aria-label="Tệp PDF" type="file" accept=".pdf">
+<small></small><button type="button">Bỏ tài liệu</button>
+</div></template>
+<script src="content.js"></script>
+<script>
+const $=s=>document.querySelector(s)
+const form=$('form'),f=form.elements,msg=$('output')
+const number=n=>'Buổi '+String(n).padStart(2,'0')
+for(let n=1;n<=16;n++)f.session.add(new Option(number(n),n))
+let current=null
+function resource(item={}){
+ const div=$('#resource').content.firstElementChild.cloneNode(true)
+ const source=div.querySelector('select'),url=div.querySelector('.url'),pdf=div.querySelector('.pdf')
+ div.querySelector('.label').value=item.label||''
+ if(item.url?.startsWith('uploads/')){
+   source.value='pdf'
+   div.dataset.saved=item.url
+ }else url.value=item.url||''
+ source.onchange=()=>{
+   const local=source.value==='pdf'
+   pdf.disabled=pdf.hidden=!local
+   pdf.required=local&&!div.dataset.saved
+   url.disabled=url.hidden=local
+   url.required=!local
+   div.querySelector('small').textContent=local&&div.dataset.saved?'Đã có PDF. Để trống để giữ tệp cũ.':''
+ }
+ source.onchange()
+ div.querySelector('button').onclick=()=>div.remove()
+ $('#resources').append(div)
+}
+$('#add').onclick=()=>resource()
+function mode(){
+ const library=f.kind.value==='library'
+ $('#gallery').disabled=$('#gallery').hidden=!library
+ $('#visual').disabled=$('#visual').hidden=library
+ $('#cover').required=!current?.cover
+ $('#simulation').required=!current?.file
+ $('#existing').textContent=current?.file?'Đã có mô phỏng. Để trống để giữ tệp cũ.':''
+}
+f.kind.onchange=()=>{
+ mode()
+ msg.textContent=''
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   $(f.kind.value==='library'?'#gallery':'#visual').animate(
+     [{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:200})
+ }
+}
+function preview(src){
+ const img=$('#preview')
+ if(img.src.startsWith('blob:'))URL.revokeObjectURL(img.src)
+ img.hidden=!src
+ if(src)img.src=src
+ else img.removeAttribute('src')
+}
+$('#cover').onchange=e=>preview(e.target.files[0]?URL.createObjectURL(e.target.files[0]):current?.cover)
+function edit(item=null){
+ current=item
+ form.reset()
+ if(item)for(const k of ['kind','track','session','title'])f[k].value=item[k]
+ $('#resources').replaceChildren()
+ if(item?.links)item.links.forEach(resource)
+ else resource()
+ mode()
+ preview(item?.cover)
+ $('#submit').textContent=item?'Lưu thay đổi':'Lưu buổi'
+ msg.textContent=''
+ scrollTo(0,0)
+}
+$('#cancel').onclick=()=>edit()
 function show(){
- section.replaceChildren()
- lessons.forEach((item,i)=>{
- const row=document.createElement('div');row.className='row'
- const label=document.createElement('span');label.textContent=item.track+' · '+item.title
- const edit=document.createElement('button');edit.textContent='Sửa'
- edit.onclick=()=>{index=i;for(const k of ['title','body','url','track'])form.elements[k].value=item[k];form.querySelector('button').textContent='Lưu thay đổi';msg.textContent='';form.elements.title.focus();scrollTo(0,0)}
- const del=document.createElement('button');del.textContent='Xóa';del.onclick=()=>{if(confirm('Xóa bài “'+item.title+'”?'))save(lessons.filter((_,j)=>i!==j))}
- row.append(label,edit,del);section.append(row)
- })
+ const list=$('section')
+ list.textContent=lessons.length?'':'Chưa có buổi nào.'
+ for(const item of lessons){
+   const row=document.createElement('div'),label=document.createElement('a')
+   const modify=document.createElement('button'),del=document.createElement('button')
+   row.className='row'
+   label.textContent=[item.kind==='library'?'Kho học liệu':'Interactive Theory',item.track,number(item.session),item.title].join(' · ')
+   label.href=item.kind==='visual'?'/#theory/'+item.track+'/'+item.session:'/#'+item.track
+   label.target='_blank'
+   modify.textContent='Sửa'
+   modify.onclick=()=>edit(item)
+   del.textContent='Gỡ'
+   del.onclick=()=>{if(confirm('Gỡ khỏi website: '+label.textContent+'?'))run(()=>save(lessons.filter(x=>x!==item)))}
+   row.append(label,modify,del)
+   list.append(row)
+ }
+}
+async function upload(file,old){
+ if(!file)return old
+ const ext=file.name.split('.').pop().toLowerCase().replace(/^jpeg$/,'jpg')
+ if(!['jpg','png','webp','html','pdf'].includes(ext))throw Error('Định dạng tệp chưa hỗ trợ.')
+ const res=await fetch('/upload/'+ext,{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:file})
+ if(!res.ok)throw Error(file.name+(res.status===413?' vượt giới hạn dung lượng.':' không đúng định dạng hoặc chưa tải được.'))
+ return res.text()
 }
 async function save(items){
- try{
+ items.sort((a,b)=>a.kind.localeCompare(b.kind)||a.track.localeCompare(b.track)||a.session-b.session)
  const res=await fetch('/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items,base:JSON.stringify(lessons)})})
- if(!res.ok)throw Error(res.status===409?'Dữ liệu đã thay đổi. Hãy tải lại trang.':'Chưa lưu được. Kiểm tra nội dung và đường dẫn HTTPS.')
- window.lessons=items;form.reset();show();msg.textContent='Đã lưu vào kho học liệu.'
- }catch(e){msg.textContent=e.message}
+ if(!res.ok)throw Error(res.status===409?'Dữ liệu đã thay đổi. Tải lại trang trước khi sửa tiếp.':'Chưa lưu được. Kiểm tra tên, loại tệp và URL HTTPS.')
+ window.lessons=items
+ edit()
+ show()
+ msg.textContent='Đã lưu trên máy. Tải lại website để xem.'
 }
-form.onreset=()=>{index=-1;msg.textContent='';form.querySelector('button').textContent='Thêm bài'}
-form.onsubmit=e=>{e.preventDefault();const item=Object.fromEntries(new FormData(form));if(!item.body.trim()&&!item.url){msg.textContent='Nhập nội dung hoặc đường dẫn.';return}const items=lessons.slice();if(index<0)items.unshift(item);else items[index]=item;save(items)}
+async function run(action){
+ $('#fields').disabled=true
+ $('section').inert=true
+ msg.textContent='Đang lưu…'
+ try{await action()}catch(e){msg.textContent=e.message}
+ finally{$('#fields').disabled=false;$('section').inert=false}
+}
+form.onsubmit=e=>{
+ e.preventDefault()
+ run(async()=>{
+   const item={kind:f.kind.value,track:f.track.value,session:Number(f.session.value),title:f.title.value.trim()}
+   const items=lessons.filter(x=>x!==current)
+   if(!item.title)throw Error('Cần nhập tên buổi.')
+   if(items.some(x=>x.kind===item.kind&&x.track===item.track&&x.session===item.session))throw Error('Buổi đã có trong mục này. Chọn Sửa ở danh sách dưới.')
+   if(item.kind==='visual')item.file=await upload($('#simulation').files[0],current?.file)
+   else{
+     const rows=[...document.querySelectorAll('.resource')]
+     if(!rows.length)throw Error('Cần ít nhất một tài liệu.')
+     item.cover=await upload($('#cover').files[0],current?.cover)
+     item.links=[]
+     for(const row of rows){
+       const label=row.querySelector('.label').value.trim()
+       const url=row.querySelector('select').value==='url'?row.querySelector('.url').value.trim():await upload(row.querySelector('.pdf').files[0],row.dataset.saved)
+       item.links.push({label,url})
+     }
+   }
+   await save([...items,item])
+ })
+}
+edit()
 show()
 </script></html>

@@ -61,7 +61,7 @@ em{font-style:normal;color:var(--green);-webkit-text-stroke:1px #111}
 .features a>svg{float:right;width:30px;height:30px}
 small{font:500 15px monospace;letter-spacing:0}
 .pic{height:160px;display:grid;place-items:center}
-.pic:before,.cover b{font:bold 96px/1 'Space Grotesk Variable';transform:rotate(-12deg);text-shadow:2px 3px white,5px 7px #141414;-webkit-text-stroke:2px #141414;color:var(--green);content:'{ }'}
+.pic:before{font:bold 96px/1 'Space Grotesk Variable';transform:rotate(-12deg);text-shadow:2px 3px white,5px 7px #141414;-webkit-text-stroke:2px #141414;color:var(--green);content:'{ }'}
 .class:before{content:'✎';font-size:132px;color:white}
 .news:before{content:'✳';font-size:138px}
 .stats{margin-top:48px;text-align:center}
@@ -86,11 +86,12 @@ footer img{filter:invert(1)!important}
 .rail{display:flex;gap:20px;overflow:auto;scroll-snap-type:x mandatory;padding:20px 8px 23px 0;scrollbar-color:#141414 #ccc;scrollbar-width:thin}
 .lesson{flex:0 0 29%;scroll-snap-align:start;padding:0;overflow:hidden;text-align:left;display:flex;flex-direction:column}
 .lesson span{padding:17px;width:100%;gap:10px}
-.cover{height:175px;position:relative;background:var(--green);border-bottom:var(--line)}
-.cover b{margin:auto;color:white}
-.cover small{position:absolute;top:12px;left:12px}
-.lesson:nth-child(even) .cover{background:#141414;color:white}
-.lesson:nth-child(even) b{color:var(--green)}
+.cover{aspect-ratio:16/9;width:100%;object-fit:cover;border-bottom:var(--line)}
+.lesson small{padding:18px 17px 0}
+.lesson span{padding-top:8px;overflow-wrap:anywhere}
+article .row{font-size:19px;overflow-wrap:anywhere}
+article h2{margin-bottom:24px}
+.empty{border-top:var(--line);padding:24px 0;margin:24px 0;color:#505050}
 dialog{width:min(92%,640px);padding:32px;border:var(--line);box-shadow:7px 7px;border-radius:10px}
 dialog::backdrop{background:#14141499}
 dialog button{float:right;line-height:1;font-size:22px}
@@ -117,63 +118,62 @@ footer .bar{height:auto;padding:26px 0;gap:18px;flex-wrap:wrap}.lesson{flex-basi
 
 
 /* Interactive Theory */
-.theory{padding:42px 0 72px}
-.theory-top,.tracks,.session-meta,.syllabus,.pager{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.theory-top{flex-wrap:wrap;margin-bottom:34px}
-.theory h1{font-size:clamp(39px,4.5vw,66px);margin:0}
+.theory{padding:48px 0 72px;min-height:calc(100vh - 172px)}
+.theory-top,.tracks,.sessions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.theory-top{justify-content:space-between;margin-bottom:38px;gap:24px}
+.theory h1{font-size:clamp(37px,4.5vw,66px);margin:0}
 .theory mark{font-size:inherit}
-.tracks{background:white;border:var(--line);border-radius:7px;overflow:hidden;gap:0;font-size:16px;font-weight:700}
-.tracks a{padding:11px 20px}
+.tracks{background:white;border:var(--line);border-radius:7px;overflow:hidden;gap:0;font-size:clamp(14px,2vw,16px);font-weight:700}
+.tracks a,.sessions a{padding:11px clamp(10px,2vw,20px)}
 .tracks a+a{border-left:var(--line)}
-.tracks [aria-current],.sessions a[aria-current],.answer.right,.answer:hover b{background:var(--green)}
-.study{display:grid;grid-template-columns:minmax(238px,25%) minmax(0,1fr);gap:clamp(26px,4vw,66px);align-items:start}
-.study aside,.quiz,.lab{border:var(--line);border-radius:12px;background:white;overflow:hidden;box-shadow:4px 4px}
-.study aside{position:sticky;top:20px}
-.syllabus{padding:14px 16px;background:var(--ink);color:white}
-.syllabus small{color:var(--green);font-size:13px}
-.sessions{max-height:min(68vh,680px);overflow:auto;position:relative;scrollbar-width:thin}
-.sessions a{display:block;padding:13px 16px;line-height:1.3;font-size:16px;font-weight:700}
-.sessions a+a{border-top:1px solid #ccc}
-.sessions a:hover{background:#ddffcc}
-.sessions small{display:block;margin-bottom:5px;font-size:13px}
-.done small:after{content:' ✓';float:right;font-weight:bold}
-.study select{display:none}
-.session-meta{font-size:15px;font-weight:700}
-.session-meta small{background:var(--ink);color:var(--green);padding:4px 10px}
-.session-meta a,.reset{text-decoration:underline;text-underline-offset:4px}
-.activity h2{font-size:clamp(30px,3vw,46px);margin:14px 0 24px}
-.lab{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;padding:22px;gap:24px}
-figure{margin:0;min-width:0}
-figcaption{font-size:13px;text-align:center}
-.chart{width:100%;height:auto;display:block;stroke-width:3.2}
-.chart text{stroke:none;fill:var(--ink);font:13px monospace;text-anchor:middle}
-.chart .grid{stroke:#ddd;stroke-width:1}
-.chart .axis{stroke-width:1.7}
-.chart .supply,.chart .fit{stroke:#338518}
-.chart .supply{stroke-dasharray:8 4}
-.chart .guide{stroke:#777;stroke-width:1.7;stroke-dasharray:3 3}
-.chart circle{fill:var(--green);stroke-width:2}
-.controls{font-size:15px}
-.controls label,.controls input{display:block;width:100%;margin:12px 0;font-weight:600}
-.controls input{accent-color:#368011;cursor:pointer;margin:6px 0}
-.controls output{float:right;font:700 16px monospace}
-.equation{font-family:monospace}
-.result{margin:8px 0;background:var(--green);font-weight:700;padding:6px 10px}
-.reset{font-size:14px}
-.quiz{padding:clamp(17px,2vw,32px);margin:26px 0}
-.quiz small{letter-spacing:2px}
-.quiz h3{font-size:clamp(20px,1.75vw,26px);margin:8px 0 18px;line-height:1.35}
-.answer{display:flex;gap:14px;align-items:center;width:100%;border:var(--line);border-radius:7px;padding:11px;text-align:left;margin-top:11px}
-.answer b{flex:none;background:#eee;width:32px;text-align:center;line-height:32px;border-radius:4px}
-.answer.wrong{background:#ffd9d1}
-#explain:not(:empty){margin-top:20px}
-.pager .btn:last-child{margin-left:auto}
-@media(max-width:1050px){.lab{grid-template-columns:1fr}.chart{max-height:265px}}
-@media(max-width:780px){
-.theory{padding:26px 0 48px}.theory-top{gap:22px;margin-bottom:20px}
-.study{grid-template-columns:minmax(0,1fr)}.study aside{position:static}
-.sessions{display:none}.study select{display:block;width:100%;border:0;padding:12px 8px;color:inherit;font:600 16px 'Space Grotesk Variable';background:white}
-.syllabus{padding:7px 13px}.activity h2{margin-bottom:18px}
-.lab{padding:14px;gap:16px}.pager .btn{padding:11px 12px;font-size:14px;gap:6px}
-.tracks{font-size:15px}.tracks a{padding:10px 16px}.answer{font-size:16px}
+.sessions a{border:var(--line);border-radius:6px;background:white}
+.theory a[aria-current]{background:var(--green)}
+.theory h2{font-size:clamp(24px,3vw,38px);margin:32px 0 18px;overflow-wrap:anywhere}
+.theory iframe{width:100%;height:75vh;min-height:480px;border:var(--line);background:white;border-radius:10px}
+
+/* Short transitions between views and controls */
+.tracks{position:relative;isolation:isolate}
+.tracks a{position:relative}
+.tracks a[aria-current]{background:transparent}
+.tracks a[aria-current]::before{
+  content:'';position:absolute;inset:0;background:var(--green);z-index:-1;transform-origin:left center
+}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes slide-tab{
+    from{transform:translateX(var(--from-x)) scaleX(var(--from-w))}
+    to{transform:translateX(0) scaleX(1)}
+  }
+  @keyframes reveal{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+  .tracks .sliding::before{animation:slide-tab .25s cubic-bezier(.2,.75,.25,1)}
+  .switching>:not(.theory-top),.resource{animation:reveal .22s ease-out}
+  .sessions a,.row,.row svg,.btn svg,.features a>svg,.cover{transition:transform .2s,background-color .18s}
+  .sessions a:not([aria-current]):hover{background:#d5ffc5}
+  .row:hover svg,.features a:hover>svg{transform:translate(2px,-2px)}
+  .btn:hover svg{transform:translateY(-2px)}
+  .lesson:hover .cover{transform:scale(1.025)}
+  .btn:active,.tools button:active,.features a:active,.lesson:active{
+    transform:translate(2px,2px);box-shadow:1px 1px var(--ink);transition-duration:70ms
+  }
+  dialog{
+    opacity:0;transform:translateY(12px) scale(.97);
+    transition:opacity .18s,transform .2s,display .2s allow-discrete,overlay .2s allow-discrete
+  }
+  dialog[open]{opacity:1;transform:none}
+  dialog::backdrop{opacity:0;transition:opacity .2s,display .2s allow-discrete,overlay .2s allow-discrete}
+  dialog[open]::backdrop{opacity:1}
+  @starting-style{
+    dialog[open]{opacity:0;transform:translateY(12px) scale(.97)}
+    dialog[open]::backdrop{opacity:0}
+  }
+}
+@media(max-width:980px) and (prefers-reduced-motion:no-preference){
+  header{position:relative;z-index:5}
+  nav,nav.open{
+    display:flex;position:absolute;top:100%;left:0;width:100%;padding:22px;
+    border-block:var(--line);background:var(--paper);flex-direction:column;font-size:18px;
+    transition:transform .2s,opacity .17s,visibility .2s
+  }
+  nav:not(.open){transform:translateY(-10px);opacity:0;visibility:hidden;pointer-events:none}
+  .menu{transition:transform .2s;width:32px}
+  .menu[aria-expanded=true]{transform:rotate(90deg)}
 }
