@@ -2,7 +2,7 @@
 
 [Website](https://davbao-dev.github.io/AIQS_WEBSITE/) · [Hướng dẫn đóng góp bằng AI](HUONG-DAN.md) · [Đội ngũ](CONTRIBUTORS.md)
 
-[Tin nội bộ](https://aiqs-high-school.equalsaffron64.chatgpt.site/noi-bo) · [Quản trị cho Ban Điều Hành](https://aiqs-high-school.equalsaffron64.chatgpt.site/admin)
+[Tin nội bộ](https://aiqs-portal.davidtuber710.workers.dev/noi-bo) · [Quản trị cho Ban Điều Hành](https://aiqs-portal.davidtuber710.workers.dev/admin)
 
 Chỉ đưa nội dung công khai lên GitHub. Ban Điều Hành quản lý thông báo nội bộ, bài đăng và quyền thành viên trong cổng riêng.
 
@@ -18,6 +18,6 @@ Logo AIQS ở `public/aiqs-wolf.svg`, nền tia ở `public/burst.svg`. Font Spa
 
 ## Cổng nội dung trực tuyến
 
-Mã máy chủ ở `cloud/worker.mjs`, giao diện ở `cloud/portal.html`. Chạy `npm ci --prefix cloud`, `node cloud/test.mjs` và `node cloud/bundle.mjs cloud/dist/worker.js` để kiểm tra và đóng gói Worker ESM kèm giao diện và thư viện jose. Đưa file kết quả vào `worker/index.js` của Sites cùng các migration. D1 dùng binding `DB` và migrations trong `cloud/drizzle/`. R2 dùng binding `BUCKET`. Email chủ sở hữu cấu hình qua biến bí mật `AIQS_OWNER` trong Sites. Đặt GOOGLE_CLIENT_ID trong Sites bằng mã OAuth Web của AIQS, khai báo đúng nguồn JavaScript `https://aiqs-high-school.equalsaffron64.chatgpt.site` trên Google Cloud. Không cần Client Secret. Khi có cấu hình này, chỉ Google cấp danh tính cho cổng. Máy chủ xác minh chữ ký và thời hạn của mã Google trong cookie HttpOnly, sau đó tra quyền theo email và mã người dùng ổn định. Khi chưa cấu hình Google, cổng dùng xác thực gốc của Sites. Chỉ triển khai sau lớp xác thực Sites để tránh tin vào tiêu đề do người dùng tự gửi.
+Mã máy chủ ở `cloud/worker.mjs`, giao diện ở `cloud/portal.html`. Chạy `npm ci --prefix cloud`, `node cloud/test.mjs` và `node cloud/bundle.mjs cloud/dist/worker.js` để kiểm tra và đóng gói Worker ESM kèm giao diện và thư viện jose. Cloudflare Workers dùng cloud/independent.mjs với D1 (DB), KV (FILES) và mã OAuth Web GOOGLE_CLIENT_ID cấu hình trong cloud/wrangler.jsonc. Giữ AIQS_OWNER trong Workers Secrets. Thêm nguồn JavaScript https://aiqs-portal.davidtuber710.workers.dev trong Google Cloud. Khi thiếu cấu hình, cổng sẽ từ chối truy cập. Sau khi đóng gói, vào thư mục cloud, chạy `wrangler d1 migrations apply DB --remote` nếu có migration mới, sau đó chạy `wrangler deploy`.
 
 Chạy `node cloud/test.mjs` bằng Node.js 22.13+ để kiểm tra bằng SQLite tạm. Site quản trị được triển khai riêng. GitHub Actions chỉ cập nhật trang công khai. API chỉ cho phép trang GitHub Pages đọc dữ liệu công khai qua CORS. Bản thử ở localhost chỉ để kiểm tra dữ liệu tĩnh và giao diện.

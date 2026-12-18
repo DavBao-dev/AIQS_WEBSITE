@@ -96,7 +96,7 @@ Nếu AI chỉ trả mã, sao chép từ `<!doctype html>` đến `</html>` vào
 
 ## Đăng và sửa tin trên News & Feeds
 
-[Trang công khai](https://davbao-dev.github.io/AIQS_WEBSITE/#news) · [Tin nội bộ](https://aiqs-high-school.equalsaffron64.chatgpt.site/noi-bo) · [Cổng quản trị](https://aiqs-high-school.equalsaffron64.chatgpt.site/admin)
+[Trang công khai](https://davbao-dev.github.io/AIQS_WEBSITE/#news) · [Tin nội bộ](https://aiqs-portal.davidtuber710.workers.dev/noi-bo) · [Cổng quản trị](https://aiqs-portal.davidtuber710.workers.dev/admin)
 
 | Người dùng | Quyền |
 | --- | --- |

@@ -1,5 +1,5 @@
 // Public data only. Authentication and all mutations stay on the separate portal.
-const portalURL='https://aiqs-high-school.equalsaffron64.chatgpt.site'
+const portalURL='https://aiqs-portal.davidtuber710.workers.dev'
 const originalPosts=[...newsPosts]
 const originalLessons=[...lessons]
 const fileURL=path=>path?.startsWith('/files/')?portalURL+path:path
