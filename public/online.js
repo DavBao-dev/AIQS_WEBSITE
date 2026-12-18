@@ -1,0 +1,44 @@
+// Public data only. Authentication and all mutations stay on the separate portal.
+const portalURL='https://aiqs-high-school.equalsaffron64.chatgpt.site'
+const originalPosts=[...newsPosts]
+const originalLessons=[...lessons]
+const fileURL=path=>path?.startsWith('/files/')?portalURL+path:path
+let previousFeed=null
+let syncNotice='Đang tải bảng tin…'
+let syncing=false
+async function syncPublicContent(){
+ if(syncing)return
+ syncing=true
+ try{
+   const res=await fetch(portalURL+'/api/feed',{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(22000)})
+   if(!res.ok)throw Error()
+   const published=await res.json()
+   if(!Array.isArray(published))throw Error()
+   const revision=JSON.stringify(published)
+   if(revision===previousFeed&&!syncNotice)return
+   if(document.querySelector('dialog[open]')){
+     document.querySelector('dialog').addEventListener('close',syncPublicContent,{once:true})
+     return
+   }
+   syncNotice=''
+   const articles=[],sessions=[]
+   for(const item of published){
+     if(item.kind==='news'&&item.audience==='public')articles.push({...item,image:fileURL(item.image),photos:item.photos?.map(photo=>({...photo,src:fileURL(photo.src)}))})
+     else if(item.kind==='library')sessions.push({...item,cover:fileURL(item.cover),links:item.links.map(x=>({...x,url:fileURL(x.url)}))})
+     else if(item.kind==='visual')sessions.push({...item,file:fileURL(item.file)})
+   }
+   // Online edits take precedence for the same track and session.
+   window.lessons=sessions.concat(originalLessons.filter(x=>!sessions.some(y=>x.kind===y.kind&&x.track===y.track&&x.session===y.session)))
+   window.newsPosts=articles.concat(originalPosts)
+   const unchanged=!previousFeed&&!sessions.length&&!location.hash.startsWith('#news')
+   previousFeed=revision
+   if(!unchanged&&/^#(news|theory|library|AP|VOAI)(\/|$)/.test(location.hash)&&!document.querySelector('dialog[open]'))render()
+ }catch{
+   syncNotice='Không tải được bảng tin. Hãy tải lại trang để thử lại.'
+   if(location.hash.startsWith('#news')&&!newsPosts.length)render()
+   console.warn('Chưa đồng bộ được nội dung trực tuyến. Đang dùng bản có sẵn.')
+ }finally{syncing=false}
+}
+window.addEventListener('pageshow',syncPublicContent)
+window.addEventListener('online',syncPublicContent)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncPublicContent()})

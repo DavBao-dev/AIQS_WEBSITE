@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIQS · Không gian dự án</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f0f0;color:#141414;font:16px/1.5 Arial,sans-serif}a{color:inherit}header{border-bottom:2px solid;background:white}main,header div{width:min(94%,930px);margin:auto}header div,.line,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header div{padding:18px 0}header b{font-size:26px;letter-spacing:-2px}header span{font-size:14px}main{padding:35px 0 70px}h1{font-size:clamp(31px,5vw,54px);line-height:1.14;letter-spacing:-.06em;margin:0 0 18px}h2{margin:0 0 18px;letter-spacing:-.04em}
+section,details{background:white;border:2px solid;border-radius:12px;padding:clamp(16px,3vw,30px);box-shadow:4px 4px;margin:24px 0}
+button,.btn,input,textarea,select{color:inherit;border:2px solid #141414;border-radius:7px;background:white;padding:10px 12px;font:inherit}
+input,textarea,select{display:block;margin:4px 0 14px;width:100%;min-width:0;font-weight:400}textarea{resize:vertical}
+label,summary{display:block;font-weight:bold}summary{cursor:pointer}summary:after{content:'   +';float:right}details[open] summary:after{content:'−'}details[open] summary{margin-bottom:16px}
+button,.btn{font-weight:bold;cursor:pointer;box-shadow:2px 2px #141414;text-decoration:none;display:inline-block}
+button:hover,.btn:hover,button[aria-pressed=true],.green,mark{background:#8af45f}
+button:active{box-shadow:none;transform:translate(2px,2px)}nav{justify-content:start;margin:25px 0}
+.line{border-top:1px solid #ccc;padding:12px 0;overflow-wrap:anywhere}
+.line span{flex:1;min-width:140px}.line button{font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+small{font-size:14px;font-weight:400;color:#555}input[type=checkbox]{display:inline;width:auto}
+#msg:not(:empty){position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#141414;color:white;width:max-content;max-width:92vw;padding:12px 18px;border-radius:9px;z-index:4}
+[hidden]{display:none!important}fieldset{border:0;margin:0;padding:0;min-width:0}
+@media(max-width:520px){.grid{display:block}header span{width:100%}nav button{font-size:14px}}
+@media(prefers-reduced-motion:no-preference){section,details[open] form{animation:pop .2s ease-out}button{transition:.15s}@keyframes pop{from{opacity:.2;transform:translateY(7px)}}}
+
+.story{white-space:normal;overflow-wrap:anywhere;margin:16px 0}
+.story h2{margin:12px 0;line-height:1.15;letter-spacing:-.03em}
+.story p{white-space:pre-line}
+.story img{display:block;max-width:100%;max-height:650px;margin:16px auto;object-fit:contain;border-radius:6px}
+.story .btn{margin-bottom:12px}
+.photo{display:flex;gap:12px;align-items:center;margin:14px 0;flex-wrap:wrap}
+.photo label{flex:1;min-width:140px;font-size:14px}
+.photo img{width:72px;height:72px;border-radius:4px;object-fit:cover}
+.photo input{margin:0}
+[hidden]{display:none!important}
+#notices{max-width:690px;margin:30px auto}
+#news select{background:#dfffd2;font-weight:bold}
+</style></head>
+<body>
+<header><div><b>✳ AIQS</b><a href="https://davbao-dev.github.io/AIQS_WEBSITE/">Về website</a><span id="who"></span></div></header>
+<main><h1>Không gian <mark>AIQS</mark></h1>
+<div id="intro">Đang kiểm tra quyền truy cập…</div>
+<p id="links"></p><div id="notices" hidden></div><output id="msg" role="status"></output>
+<details hidden id="people"><summary>Quản lý thành viên</summary>
+<form id="grant"><div class="grid"><label>Email đăng nhập ChatGPT<input type="email" name="email" autocomplete="off" required></label>
+<label>Quyền truy cập<select name="role"><option value="member">Thành Viên Dự Án</option><option value="admin">Ban Điều Hành</option><option value="guest">Người ngoài · Thu hồi quyền</option></select></label></div>
+<button class="green">Cập nhật quyền</button><p><small>Nhập email rồi gửi đường dẫn trang này cho thành viên. Người ngoài xem nội dung công khai mà không cần tài khoản.</small></p></form>
+<div id="members"></div></details>
+<div hidden id="workspace"><nav><button data-kind="news">News &amp; Feeds</button><button data-kind="library">Kho học liệu</button><button data-kind="visual">Interactive Theory</button></nav>
+<section id="compose"><h2 id="heading">Đăng bản tin</h2>
+<form id="editor">
+<fieldset id="lesson"><div class="grid"><label>Nhánh<select name="track"><option value="AP">AP Microeconomics</option><option>VOAI</option></select></label><label>Buổi<select name="session"></select></label></div></fieldset>
+<label>Tiêu đề<input required maxlength="150" name="title"></label>
+<fieldset id="news"><label>Ai có thể xem?<select name="audience"><option value="members">Chỉ thành viên</option><option value="public">Công khai</option></select></label>
+<label>Nội dung<textarea name="body" required rows="6" maxlength="12000"></textarea></label>
+<label>Chèn ảnh tại con trỏ <small>· chọn nhiều ảnh hoặc dán vào nội dung</small><input id="insert" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
+<small>Di chuyển dòng [[anh-1]] để đổi vị trí ảnh. Tối đa 8 ảnh, 5 MB mỗi ảnh và 24 MB mỗi lần đăng.</small>
+<div id="photos"></div>
+<details id="showPreview"><summary>Xem trước bài đăng</summary><div class="story" id="sample"></div></details>
+<div class="grid"><label>Liên kết HTTPS <small>· tùy chọn</small><input name="url" type="url" pattern="https://.+" placeholder="https://"></label>
+<label>Tên nút<input name="label" maxlength="90" placeholder="Xem chi tiết"></label></div></fieldset>
+<fieldset id="image">
+<label id="coverInput">Ảnh <small>· JPG, PNG hoặc WebP đến 5 MB. Bắt buộc với học liệu.</small><input type="file" name="image" accept=".jpg,.jpeg,.png,.webp"></label>
+<label id="clearImage"><input type="checkbox" name="removeImage"> Gỡ ảnh cũ</label>
+<label id="alt">Mô tả ảnh<input name="alt" maxlength="250"></label></fieldset>
+<fieldset id="library">
+<label>Tài liệu <small>· mỗi dòng ghi tên | đường dẫn HTTPS</small><textarea name="links" rows="3" placeholder="Slide | https://..."></textarea></label>
+<label>PDF <small>· tối đa 20 MB. Cần có PDF hoặc liên kết.</small><input type="file" name="pdf" accept=".pdf"></label>
+<label id="clearPdf"><input type="checkbox" name="removePdf"> Gỡ PDF cũ</label>
+<label>Tên PDF<input name="pdfLabel" maxlength="120" placeholder="Tải PDF"></label></fieldset>
+<fieldset id="visual"><label>Mô phỏng HTML <small>· file độc lập, không gọi mạng, tối đa 2 MB</small><input name="html" type="file" accept=".html"></label></fieldset>
+<p id="hint" hidden><small>Để trống ô chọn tệp để giữ tệp hiện tại.</small></p>
+<button class="green" id="publish">Đăng công khai</button> <button type="button" id="cancel">Hủy</button>
+</form></section>
+<section><h2 id="listTitle">Bài của tôi</h2><div id="items"></div></section></div></main>
+<script>
+const $=s=>document.querySelector(s)
+const roles={admin:'Ban Điều Hành',member:'Thành Viên Dự Án',guest:'Người ngoài'}
+const kinds={news:'Bản tin',library:'Học liệu',visual:'Mô phỏng'}
+const form=$('#editor'), fields=form.elements
+let selected='news',record=null,user,timer
+for(let i=1;i<=16;i++)fields.session.add(new Option('Buổi '+String(i).padStart(2,'0'),i))
+const internal=location.pathname.startsWith('/noi-bo')
+const files=new Map()
+const body=fields.body
+function picture(parent,src,alt){
+ const img=document.createElement('img')
+ img.src=src
+ img.alt=alt
+ img.loading='lazy'
+ parent.append(img)
+}
+function paint(parent,item){
+ parent.replaceChildren()
+ const tag=document.createElement('small')
+ tag.textContent=(item.audience==='members'?'🔒 Chỉ thành viên':'Công khai')+' · '+(item.date||'Bản xem trước')
+ const title=document.createElement('h2')
+ title.textContent=item.title
+ parent.append(tag,title)
+ for(const part of item.body.split(/(\[\[anh-[a-z0-9-]+\]\])/g)){
+   const pic=item.photos?.find(x=>x.marker===part)
+   if(pic)picture(parent,pic.src,pic.alt)
+   else if(part.trim()){
+     const p=document.createElement('p')
+     p.textContent=part.trim()
+     parent.append(p)
+   }
+ }
+ if(item.image)picture(parent,item.image,item.alt)
+ if(item.link?.startsWith('https://')){
+   const a=document.createElement('a')
+   a.className='btn';a.textContent=item.label||'Xem chi tiết'
+   a.href=item.link;a.target='_blank';a.rel='noopener noreferrer'
+   parent.append(a)
+ }
+}
+function preview(){
+ if(selected!=='news')return
+ paint($('#sample'),{
+  audience:fields.audience.value,title:fields.title.value||'Tiêu đề',body:body.value,
+  link:fields.url.value,label:fields.label.value,photos:[...files.values()],
+  image:fields.removeImage.checked?null:record?.image,alt:record?.alt||''
+ })
+ $('#publish').textContent=fields.audience.value==='members'?'Đăng cho thành viên':'Đăng công khai'
+}
+function resetImages(item){
+ for(const p of files.values())if(p.file)URL.revokeObjectURL(p.src)
+ files.clear()
+ for(const pic of item?.photos||[])files.set(pic.marker,{...pic})
+ refreshImages()
+}
+function refreshImages(){
+ $('#photos').replaceChildren()
+ for(const [marker,pic] of files){
+   const el=document.createElement('div')
+   el.className='photo'
+   picture(el,pic.src,pic.alt)
+   const label=document.createElement('label')
+   label.textContent=marker+' · Mô tả ảnh'
+   const input=document.createElement('input')
+   input.maxLength=250
+   input.value=pic.alt
+   input.oninput=()=>{pic.alt=input.value;preview()}
+   label.append(input)
+   const remove=document.createElement('button')
+   remove.type='button';remove.textContent='Gỡ ảnh'
+   remove.onclick=()=>{
+     if(pic.file)URL.revokeObjectURL(pic.src)
+     files.delete(marker)
+     body.value=body.value.replaceAll(marker,'').replace(/\n{3,}/g,'\n\n')
+     refreshImages()
+   }
+   el.append(label,remove);$('#photos').append(el)
+ }
+ preview()
+}
+function insertImages(chosen){
+ if(selected!=='news')return
+ const incoming=Array.from(chosen)
+ if(!incoming.length)return
+ if(files.size+incoming.length>8)return notify('Tối đa 8 ảnh trong bài.')
+ if(incoming.some(f=>!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>5*1024*1024))return notify('Chọn JPG, PNG hoặc WebP, tối đa 5 MB mỗi ảnh.')
+ if([...files.values()].reduce((s,x)=>s+(x.file?.size||0),0)+incoming.reduce((s,f)=>s+f.size,0)>24*1024*1024)return notify('Tổng ảnh mới tối đa 24 MB.')
+ const tags=[]
+ for(const file of incoming){
+   let i=1
+   while(files.has('[[anh-'+i+']]'))i++
+   const marker='[[anh-'+i+']]'
+   files.set(marker,{file,marker,src:URL.createObjectURL(file),alt:''})
+   tags.push(marker)
+ }
+ const pos=body.selectionStart
+ body.setRangeText('\n'+tags.join('\n')+'\n',pos,pos,'end')
+ body.focus()
+ refreshImages()
+ $('#showPreview').open=true
+}
+$('#insert').onchange=e=>{insertImages(e.target.files);e.target.value=''}
+body.onpaste=e=>{
+ if(e.clipboardData.files.length){e.preventDefault();insertImages(e.clipboardData.files)}
+}
+form.addEventListener('input',preview)
+function appendImages(data){
+ for(const [marker,pic] of files){
+   if(!body.value.includes(marker))continue
+   if(pic.file)data.set(marker,pic.file)
+   data.set('alt'+marker,pic.alt)
+ }
+}
+async function showNotices(){
+ const notices=await api('internal')
+ const feed=$('#notices')
+ feed.replaceChildren()
+ if(!notices.length)feed.textContent='Chưa có thông báo nội bộ.'
+ for(const item of notices){
+   const article=document.createElement('section')
+   article.className='story'
+   paint(article,item)
+   feed.append(article)
+ }
+}
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+
+
+function notify(text){
+ clearTimeout(timer)
+ $('#msg').textContent=text
+ timer=setTimeout(()=>$('#msg').textContent='',5500)
+}
+async function api(path,data){
+ const response=await fetch('/api/'+path,data?{method:'POST',headers:{'X-AIQS':'1'},body:data}:{})
+ if(!response.ok)throw Error(({400:'Kiểm tra tiêu đề, liên kết HTTPS, định dạng tệp và tài liệu bắt buộc.',403:'Bạn không có quyền này. Hãy tải lại trang để cập nhật.',409:'Buổi đã tồn tại hoặc nội dung đã thay đổi. Tải lại trước khi tiếp tục.',413:'Tệp quá lớn. Vui lòng giảm dung lượng.'})[response.status]||'Không thể hoàn tất. Tải lại để kiểm tra.')
+ return response.json()
+}
+function row(parent,text,actions){
+ const div=document.createElement('div'),label=document.createElement('span')
+ div.className='line'
+ label.textContent=text
+ div.append(label)
+ for(const [caption,handler] of actions){
+   const button=document.createElement('button')
+   button.type='button'
+   button.textContent=caption
+   button.onclick=handler
+   div.append(button)
+ }
+ $(parent).append(div)
+}
+async function members(){
+ const entries=await api('members')
+ $('#members').replaceChildren()
+ for(const member of entries)row('#members',member.email+' · '+roles[member.role],member.email===user.email?[]:[['Đổi quyền',()=>{
+   const f=$('#grant').elements
+   f.email.value=member.email
+   f.role.value=member.role
+   f.role.focus()
+ }]])
+}
+$('#grant').onsubmit=async e=>{
+ e.preventDefault()
+ const info=Object.fromEntries(new FormData(e.target))
+ if(!confirm('Đặt quyền '+roles[info.role]+' cho '+info.email+'?'))return
+ try{await api('members',JSON.stringify(info));e.target.reset();await members();notify('Đã cập nhật quyền.')}catch(err){notify(err.message)}
+}
+function edit(kind,item=null){
+ selected=kind
+ record=item
+ form.reset()
+ document.querySelectorAll('[data-kind]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.kind===kind)))
+ for(const key of ['news','library','visual','lesson','image']){
+   const pane=$('#'+key)
+   pane.disabled=pane.hidden=key==='image'?kind==='visual'||(kind==='news'&&!item?.image):key==='lesson'?kind==='news':key!==kind
+ }
+ $('#coverInput').hidden=kind==='news'
+ $('#alt').hidden=kind!=='news'
+ fields.audience.value=item?.audience||'members'
+ $('#clearImage').hidden=!item?.image
+ $('#clearPdf').hidden=!item?.links?.some(x=>x.url.startsWith('/files/'))
+ $('#hint').hidden=!item
+ $('#heading').textContent=(item?'Sửa ':'Đăng ')+kinds[kind].toLowerCase()
+ $('#publish').textContent=item?'Lưu thay đổi':'Đăng công khai'
+ fields.image.required=kind==='library'&&!item
+ fields.html.required=kind==='visual'&&!item
+ fields.track.disabled=fields.session.disabled=!!item
+ if(item){
+   for(const k of ['track','session','title','body','url','label','alt'])if(item[k])fields[k].value=item[k]
+   fields.links.value=(item.links||[]).filter(x=>x.url.startsWith('https://')).map(x=>x.label+' | '+x.url).join('\n')
+   fields.pdfLabel.value=item.links?.find(x=>x.url.startsWith('/files/'))?.label||''
+   $('#compose').scrollIntoView()
+ }
+ resetImages(item)
+}
+async function list(){
+ const entries=await api('entries')
+ $('#items').textContent=entries.length?'':'Chưa có bài đăng trực tuyến.'
+ for(const item of entries){
+   const info=item.track?item.track+' · Buổi '+item.session:item.audience==='members'?'Nội bộ':'Công khai'
+   row('#items',info+' · '+item.title,[['Sửa',()=>edit(item.kind,item)],['Gỡ',async()=>{
+     if(!confirm('Gỡ bài “'+item.title+'” khỏi website?'))return
+     try{
+       const data=new FormData()
+       data.set('id',item.id);data.set('revision',item.revision)
+       await api('delete',data)
+       if(record?.id===item.id)edit(selected)
+       await list();notify('Đã gỡ bài.')
+     }catch(e){notify(e.message)}
+   }]])
+ }
+}
+form.onsubmit=async e=>{
+ e.preventDefault()
+ const data=new FormData(form)
+ data.set('kind',selected)
+ if(selected==='news'){
+   if(fields.audience.value==='public'&&record?.audience!=='public'&&!confirm('Đăng bài và ảnh công khai cho tất cả mọi người?'))return
+   appendImages(data)
+ }
+ if(record){
+   data.set('id',record.id);data.set('revision',record.revision)
+   if(record.track){data.set('track',record.track);data.set('session',record.session)}
+ }
+ $('#publish').disabled=true
+ try{
+   await api('save',data)
+   edit(selected)
+   notify('Đã đăng. Mở lại trang công khai để xem.')
+   await list()
+ }catch(error){notify(error.message)}
+ finally{$('#publish').disabled=false}
+}
+$('#cancel').onclick=()=>edit(selected)
+document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>edit(b.dataset.kind))
+async function start(){
+ if(internal)$('h1').innerHTML='Tin <mark>nội bộ</mark>'
+ user=await api('me')
+ $('#who').textContent=roles[user.role]
+ if(user.signedIn){
+   $('#intro').textContent=user.email+' · '
+   const out=document.createElement('a')
+   out.href='/signout-with-chatgpt?return_to=%2F'
+   out.target='_top';out.textContent='Đăng xuất';$('#intro').append(out)
+ }else $('#intro').innerHTML='<p>Đăng nhập để xem tin dành riêng cho thành viên. Học liệu, mô phỏng và tin công khai luôn mở cho mọi người.</p><a class="btn green" target="_top" href="/signin-with-chatgpt?return_to=%2Fadmin">Đăng nhập với ChatGPT</a>'
+ if(user.role==='guest'){
+   if(internal)$('#intro a').href=user.signedIn?'/signout-with-chatgpt?return_to=%2F':'/signin-with-chatgpt?return_to=%2Fnoi-bo'
+   if(user.signedIn)$('#intro').append(document.createElement('p'),'Tài khoản này chưa có quyền xem tin nội bộ. Nếu bạn thuộc dự án, hãy gửi email ở trên cho Ban Điều Hành.')
+   return
+ }
+ if(internal||user.role!=='admin'){
+   $('h1').innerHTML='Tin <mark>nội bộ</mark>'
+   $('#notices').hidden=false
+   if(user.role==='admin')$('#links').innerHTML='<a href="/admin">Quản trị nội dung</a>'
+   await showNotices()
+   return
+ }
+ $('#links').innerHTML='<a href="/noi-bo">Xem tin nội bộ</a>'
+ $('#workspace').hidden=false
+ edit('news')
+ if(user.role==='admin'){
+   $('#listTitle').textContent='Quản lý bài đã đăng'
+   $('#people').hidden=false
+   await members()
+ }
+ await list()
+}
+start().catch(e=>$('#intro').textContent=e.message)
+</script></body></html>

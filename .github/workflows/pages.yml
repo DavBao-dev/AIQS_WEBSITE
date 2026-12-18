@@ -20,7 +20,9 @@ jobs:
         with:
           node-version: 22
       - run: node --check public/app.js && node --check public/theory.js
+      - run: node --check public/feed.js && node --check public/online.js
       - run: node test.mjs
+      - run: node cloud/test.mjs
       - run: node build.mjs
       - uses: actions/upload-pages-artifact@v4
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

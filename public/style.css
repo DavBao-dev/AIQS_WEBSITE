@@ -243,3 +243,13 @@ footer .bar{height:auto;padding:26px 0;gap:18px;flex-wrap:wrap}.lesson{flex-basi
  .post-actions button{padding:10px 4px}
  .post-actions svg{width:16px}
 }
+.inline-photo{display:block;width:calc(100% + 48px);height:auto;margin:15px -24px}
+.inline-photo:last-child{margin-bottom:-19px}
+.feed-links{flex-wrap:wrap}
+@media(max-width:550px){
+ .inline-photo{width:calc(100% + 30px);margin:13px -15px}
+ .inline-photo:last-child{margin-bottom:-15px}
+ .feed-links{gap:5px}
+ .feed-links a{font-size:14px;gap:5px;padding:7px 6px}
+ .feed-links a svg{width:16px}
+}

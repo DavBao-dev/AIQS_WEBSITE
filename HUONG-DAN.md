@@ -94,26 +94,28 @@ Nếu AI chỉ trả mã, sao chép từ `<!doctype html>` đến `</html>` vào
 
 > Sửa file HTML đính kèm. Khi [thao tác] với [giá trị], hiện tại [kết quả sai]. Kết quả mong đợi là [kết quả đúng và lý do]. Giữ nguyên các phần đã hoạt động và giới hạn chạy ngoại tuyến. Trả lại toàn bộ file HTML.
 
-## Đăng tin trên News & Feeds
+## Đăng và sửa tin trên News & Feeds
 
-Mỗi bài là một phần tử trong danh sách `window.newsPosts` ở [public/posts.js](public/posts.js). Bài mới nhất hiện trước. Với hai bài cùng ngày, bài đặt trước trong file sẽ hiện trước. Mục **Đã lưu** chỉ lưu trên trình duyệt của người đọc. Feed không tự lấy tin từ Facebook.
+[Trang công khai](https://davbao-dev.github.io/AIQS_WEBSITE/#news) · [Tin nội bộ](https://aiqs-high-school.equalsaffron64.chatgpt.site/noi-bo) · [Cổng quản trị](https://aiqs-high-school.equalsaffron64.chatgpt.site/admin)
 
-Khi muốn đăng tin, gửi cho AI nội dung đã duyệt, ngày đăng, ảnh và liên kết kèm prompt sau.
+| Người dùng | Quyền |
+| --- | --- |
+| Người ngoài | Xem tin công khai, học liệu và mô phỏng miễn phí, không cần đăng nhập |
+| Thành viên dự án | Như người ngoài, được đọc thêm tin nội bộ sau khi đăng nhập |
+| Ban Điều Hành | Đăng, sửa, gỡ bài và tài liệu trực tuyến, quản lý quyền, đọc tin nội bộ |
 
-```text
-Trong fork AIQS_WEBSITE của tôi, tạo nhánh mới từ main đã đồng bộ.
-Thêm một bài vào đầu danh sách trong public/posts.js. Giữ các bài cũ.
-Dùng id tiếng Việt không dấu, chữ thường, gạch nối, duy nhất và khác saved.
-date là ngày đăng YYYY-MM-DD, title là tiêu đề, body là nội dung văn bản
-thuần, dùng \n\n để ngắt đoạn. Dùng cú pháp JSON với dấu ngoặc kép và
-không thêm dấu phẩy cuối mảng hoặc dấu chấm phẩy sau mảng.
-Nếu có ảnh, lưu ở public/post-<id>.webp hoặc .jpg hoặc .png dưới 5 MB.
-image là tên file không có đường dẫn thư mục. alt mô tả ảnh.
-Nếu có nút, link là URL HTTPS hoặc #cool, #library, #theory, #contact.
-label là chữ trên nút. Bỏ cặp trường tương ứng khi không có ảnh hoặc nút.
-Ngày đăng, nội dung và link [điền thông tin đã duyệt].
-Chạy node build.mjs và node test.mjs rồi mở pull request về
-DavBao-dev/AIQS_WEBSITE:main. Gửi lại link PR cho tôi.
-```
+### Cấp và thu hồi quyền
 
-Bấm ngày trên bài để mở liên kết riêng dạng `#news/<id>`. Giữ nguyên id khi sửa bài để liên kết đã chia sẻ và mục đã lưu tiếp tục hoạt động. Ngày chỉ dùng để hiển thị và sắp xếp. Bài lên web ngay sau khi merge và triển khai thành công.
+Chủ sở hữu dùng đúng tài khoản ChatGPT đã tạo cổng AIQS để đăng nhập. Trong **Quản lý thành viên**, nhập email tài khoản ChatGPT của người cần thêm. Chọn **Thành Viên Dự Án** hoặc **Ban Điều Hành**, bấm **Cập nhật quyền** rồi xác nhận. Chỉ cấp quyền Ban Điều Hành cho người cần quản trị toàn bộ nội dung và tài khoản.
+
+Gửi đường dẫn Tin nội bộ cho thành viên. Hệ thống không tự gửi thư. Để thu hồi, chọn **Đổi quyền** bên cạnh email, đổi về **Người ngoài** và xác nhận. Người bị thu hồi không tải được tin hoặc ảnh nội bộ mới kể từ lần kiểm tra tiếp theo. Nội dung đã tải xuống hay chụp màn hình trước đó vẫn có thể còn trên thiết bị của họ.
+
+### Soạn và chỉnh sửa
+
+1. Mở cổng quản trị, chọn **News & Feeds** và điền tiêu đề. Mặc định **Chỉ thành viên**. Chọn **Công khai** nếu bài dành cho tất cả học viên.
+2. Nhập lời dẫn. Đặt con trỏ ở vị trí muốn chèn ảnh rồi chọn một hoặc nhiều ảnh, hoặc dán ảnh trực tiếp. Dùng JPG, PNG hoặc WebP. Tối đa 8 ảnh, 5 MB mỗi ảnh và 24 MB mỗi lần đăng.
+3. Di chuyển ký hiệu như `[[anh-1]]` sang dòng khác để đổi vị trí ảnh. Viết mô tả ngắn cho từng ảnh, thêm liên kết HTTPS nếu cần và mở **Xem trước bài đăng**. Bấm nút đăng theo phạm vi đã chọn.
+4. Trong **Quản lý bài đã đăng**, bấm **Sửa** để thay đổi nội dung, ảnh và phạm vi. Không chọn tệp mới nếu muốn giữ tệp cũ. Dùng **Gỡ ảnh** để bỏ ảnh. Dùng **Gỡ** ở danh sách để gỡ cả bài. Tải lại trang người đọc để kiểm tra.
+5. Để đăng học liệu hoặc mô phỏng trực tiếp, chọn **Kho học liệu** hoặc **Interactive Theory**, chọn nhánh và buổi rồi làm theo biểu mẫu. Các mục này luôn công khai. Nếu trùng một buổi đã có trong GitHub, bản trực tuyến được ưu tiên. Gỡ bản trực tuyến sẽ hiện lại bản từ GitHub.
+
+**Không đưa tin, danh sách email hoặc ảnh nội bộ vào GitHub.** Bảng tin nội bộ chỉ dùng cổng trực tuyến. Chuyển tin từng công khai sang nội bộ không thể thu hồi bản sao mà người đọc đã có. Tài liệu liên kết từ dịch vụ khác như Google Drive vẫn dùng thiết lập chia sẻ ở dịch vụ đó.

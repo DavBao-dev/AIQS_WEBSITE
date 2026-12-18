@@ -1,0 +1,7 @@
+CREATE TABLE entries (
+ id TEXT PRIMARY KEY,
+ author TEXT NOT NULL,
+ payload TEXT NOT NULL,
+ revision INTEGER NOT NULL DEFAULT 1,
+ created INTEGER NOT NULL
+);

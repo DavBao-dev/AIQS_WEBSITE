@@ -1,8 +1,10 @@
 const feedIcons = {
+  lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3',
   bookmark:'M6 3h12v18l-6-4-6 4z',
   share:'M12 15V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2',
   posts:'M3 3h18v18H3zM7 7h4v4H7zM15 7h2m-2 4h2M7 16h10',
   globe:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M2 12h20M12 2c-6 6-6 14 0 20 6-6 6-14 0-20Z',
+  edit:'M4 16L16 4l4 4L8 20H4zM13 7l4 4',
   group:'M2 20v-2c0-6 13-6 13 0v2M12 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M16 4c4 0 4 7 0 7m2 3q4 1 4 6',
   fb:'M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0M11 21V9q0-4 5-3M8 12h8'
 }
@@ -11,6 +13,13 @@ const savedKey = 'aiqs.post-bookmarks'
 function bookmarks(){
   try { return new Set(JSON.parse(localStorage.getItem(savedKey)||'[]')) }
   catch { return new Set() }
+}
+function postBody(post){
+  return post.body.split(/(\[\[anh-[a-z0-9-]+\]\])/g).map(part=>{
+    const photo=post.photos?.find(x=>x.marker===part)
+    if(photo)return `<img class="inline-photo" src="${escapeHtml(photo.src)}" alt="${escapeHtml(photo.alt)}" loading="lazy">`
+    return part.trim()?'<p>'+escapeHtml(part.trim())+'</p>':''
+  }).join('')
 }
 function postCard(post,saved){
   const e=escapeHtml
@@ -23,7 +32,7 @@ function postCard(post,saved){
       <a href="#news/${e(post.id)}" class="published"><time datetime="${post.date}">${date}</time> · ${feedIcon('globe')}</a></div>
       <button class="save" aria-label="Lưu bài viết" aria-pressed="${saved}" title="${saved?'Bỏ lưu':'Lưu bài viết'}">${feedIcon('bookmark')}</button>
     </div>
-    <div class="caption"><h2>${e(post.title)}</h2><p>${e(post.body)}</p></div>
+    <div class="caption"><h2>${e(post.title)}</h2>${postBody(post)}</div>
     ${post.image?`<img class="post-media" src="${e(post.image)}" loading="lazy" alt="${e(post.alt)}">`:''}
     <div class="post-actions">
       ${hasLink?`<a href="${e(post.link)}" ${ext(post.link)}>${e(post.label)} ${icon('out')}</a>`:''}
@@ -38,15 +47,17 @@ function renderNewsFeed(){
   const saved=bookmarks()
   const posts=[...newsPosts].sort((a,b)=>b.date.localeCompare(a.date))
     .filter(p=>!id||(onlySaved?saved.has(p.id):id===p.id))
-  const empty=onlySaved?'Bạn chưa lưu bài nào trên thiết bị này.':id?'Không tìm thấy bài viết.':'Chưa có bài đăng.'
+  const empty=syncNotice || (onlySaved?'Bạn chưa lưu bài nào trên thiết bị này.':id?'Không tìm thấy bài viết.':'Chưa có bài đăng.')
   return `<section class="feed-page wrap">
     <aside class="feed-sidebar">
       <h1>News &amp; <mark>Feeds</mark></h1>
       <div class="feed-links">
         <a href="#news" ${!onlySaved?'aria-current="page"':''}>${feedIcon('posts')}Bảng tin</a>
         <a href="#news/saved" ${onlySaved?'aria-current="page"':''}>${feedIcon('bookmark')}Đã lưu</a>
+        <a href="${portalURL}/noi-bo">${feedIcon('lock')}Tin nội bộ</a>
       </div>
       <div class="feed-social">
+        <a href="${portalURL}/admin">${feedIcon('edit')}Quản trị bài đăng ${icon('out')}</a>
         <a href="${fb}" ${ext(fb)}>${feedIcon('fb')}Facebook AIQS ${icon('out')}</a>
         <a href="${group}" ${ext(group)}>${feedIcon('group')}AIQS Community ${icon('out')}</a>
       </div>
@@ -92,7 +103,7 @@ function mountNews(){
       }
     }
     const p=card.querySelector('.caption p')
-    if(p.textContent.length>300 && location.hash!=='#news/'+id){
+    if(p && !card.querySelector(".inline-photo") && p.textContent.length>300 && location.hash!=='#news/'+id){
       const full=p.textContent
       const short=full.slice(0,270).replace(/\s+\S*$/,'')+'…'
       const toggle=document.createElement('button')
