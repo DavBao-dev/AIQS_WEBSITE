@@ -1,0 +1,29 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AIQS · Quản trị</title><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css">
+<style>main{max-width:860px;padding:40px 0}input,textarea,select{font:inherit;width:100%;padding:10px;margin:4px 0 14px}h2{margin:28px 0}form{margin-bottom:32px}.row{font-size:17px}.row button{font-weight:bold}output{display:block;margin-top:18px}</style>
+<main class="wrap"><a href="/#library">← Kho học liệu</a><h2>Quản trị học liệu</h2>
+<form><label>Phân nhánh<select name="track"><option value="AP">AP Microeconomics</option><option>VOAI</option></select></label><label>Tên tài liệu<input name="title" required maxlength="150"></label><label>Nội dung<textarea rows="6" name="body"></textarea></label><label>Đường dẫn tài liệu (HTTPS)<input type="url" name="url" pattern="https://.+"></label><button class="btn lime">Thêm bài</button> <button type="reset" class="btn paper">Hủy</button><output role="status"></output></form><section></section></main>
+<script src="content.js"></script><script>
+const form=document.querySelector('form'),section=document.querySelector('section'),msg=document.querySelector('output')
+let index=-1
+function show(){
+ section.replaceChildren()
+ lessons.forEach((item,i)=>{
+ const row=document.createElement('div');row.className='row'
+ const label=document.createElement('span');label.textContent=item.track+' · '+item.title
+ const edit=document.createElement('button');edit.textContent='Sửa'
+ edit.onclick=()=>{index=i;for(const k of ['title','body','url','track'])form.elements[k].value=item[k];form.querySelector('button').textContent='Lưu thay đổi';msg.textContent='';form.elements.title.focus();scrollTo(0,0)}
+ const del=document.createElement('button');del.textContent='Xóa';del.onclick=()=>{if(confirm('Xóa bài “'+item.title+'”?'))save(lessons.filter((_,j)=>i!==j))}
+ row.append(label,edit,del);section.append(row)
+ })
+}
+async function save(items){
+ try{
+ const res=await fetch('/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items,base:JSON.stringify(lessons)})})
+ if(!res.ok)throw Error(res.status===409?'Dữ liệu đã thay đổi. Hãy tải lại trang.':'Chưa lưu được. Kiểm tra nội dung và đường dẫn HTTPS.')
+ window.lessons=items;form.reset();show();msg.textContent='Đã lưu vào kho học liệu.'
+ }catch(e){msg.textContent=e.message}
+}
+form.onreset=()=>{index=-1;msg.textContent='';form.querySelector('button').textContent='Thêm bài'}
+form.onsubmit=e=>{e.preventDefault();const item=Object.fromEntries(new FormData(form));if(!item.body.trim()&&!item.url){msg.textContent='Nhập nội dung hoặc đường dẫn.';return}const items=lessons.slice();if(index<0)items.unshift(item);else items[index]=item;save(items)}
+show()
+</script></html>
