@@ -25,5 +25,4 @@ assert.equal(options.expirationTtl,2592000)
 console.log('Portal and scheduled backup OK')
 
 assert.equal((await worker.fetch(new Request('https://example.org/api/cool-count',{method:'POST',headers:{Authorization:'Bearer '+'a'.repeat(72)}}),env)).status,403)
-env.FILES.get=async()=>({count:0,updated:123,private:'ignore'})
-assert.deepEqual(await (await request('/api/cool-count')).json(),{count:0,updated:123})
+assert.equal((await request('/api/cool-count')).status,403)

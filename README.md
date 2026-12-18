@@ -50,4 +50,4 @@ npx wrangler@4.176.0 deploy --config cloud/wrangler.jsonc
 
 Trang chủ và #cool đếm ngược đến 00:00 ngày 01/01/2027 giờ Việt Nam. Khi hết hạn, nút đăng ký trên trang chương trình được ẩn. Việc đóng nhận phản hồi trên Google Forms do Ban Điều Hành thực hiện riêng.
 
-Mở biểu mẫu đăng ký → Thêm → Apps Script → Kích hoạt để kiểm tra lịch syncAIQS mỗi 15 phút. Hàm này gửi tổng số lượt, kể cả các lượt trùng, đến /api/cool-count. Trang đọc lại mỗi 5 phút và hiển thị giờ máy chủ nhận dữ liệu. Khi có lỗi, xem mục Thực thi của Apps Script. Để dừng đồng bộ sau chiến dịch, xóa lịch syncAIQS. Khóa gửi dữ liệu nằm trong User Properties của người tạo lịch. Khi đổi tài khoản chạy, chạy pairAIQS trên tài khoản mới, thay dấu vân tay SHA-256 trong cloud/worker.mjs, triển khai lại rồi chạy startAIQS. Không đưa khóa gốc vào Git.
+Đồng hồ cập nhật mỗi giây trên trình duyệt. Website không lấy số lượt đăng ký từ Google Forms.

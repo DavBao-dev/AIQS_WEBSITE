@@ -154,23 +154,6 @@ async function handler(req,env){
  const {pathname:path,origin}=new URL(req.url)
  const db=env.DB
  const read=req.method==='GET'
- if(path==='/api/cool-count'){
-   const key='cool-2026-count'
-   if(read){
-     const stats=await env.COUNTS.get(key,'json')
-     return json(stats?{count:stats.count,updated:stats.updated}:null,{...cors,'Cache-Control':'public, max-age=60'})
-   }
-   const token=req.headers.get('authorization')?.match(/^Bearer ([a-f0-9-]{72})$/)?.[1]
-   requireThat(req.method==='POST'&&token,403)
-   const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token))
-   // Public fingerprint only. The random bearer key stays in Apps Script user properties.
-   requireThat(Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('')==='6bbc98f37df1c38ffc8fa0cb427f5f23aad3cfff833fec3c199159174dd99789',403)
-   requireThat(Number(req.headers.get('content-length'))<=128)
-   const {count}=await req.json()
-   requireThat(Number.isSafeInteger(count)&&count>=0)
-   await env.COUNTS.put(key,JSON.stringify({count,updated:Date.now()}))
-   return json({ok:true})
- }
  if(read&&path==='/api/feed'){
    return json(await visibleEntries(db,'public'),cors)
  }

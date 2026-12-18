@@ -40,12 +40,10 @@ const coolEnd=Date.parse('2027-01-01T00:00:00+07:00')
 const registration=()=>`<section class="registration" aria-label="Đăng ký High School Phải Cool"><div class="wrap reg-grid">
 <div><strong class="reg-heading">Thời gian đăng ký còn lại</strong><span>Đến hết 31/12/2026 · Giờ Việt Nam</span></div>
 <div class="reg-time" role="timer">${['Ngày','Giờ','Phút','Giây'].map(unit=>`<div><b>00</b>${unit}</div>`).join('')}</div>
-<div class="reg-total"><strong><b>—</b> lượt đăng ký</strong><span>Đang cập nhật…</span></div>
 </div></section>`
-let clockTimer,countTimer
+let clockTimer
 function mountRegistration(){
  clearInterval(clockTimer)
- clearInterval(countTimer)
  const box=$('.registration')
  if(!box)return
  const digits=box.querySelectorAll('.reg-time b')
@@ -61,23 +59,8 @@ function mountRegistration(){
      document.querySelectorAll('main a').forEach(a=>{if(a.href===signup)a.remove()})
    }
  }
- const stamp=box.querySelector('.reg-total span')
- const refresh=async()=>{
-   try{
-     const response=await fetch(portalURL+'/api/cool-count',{credentials:'omit',signal:AbortSignal.timeout(12000)})
-     if(!response.ok)throw Error()
-     const data=await response.json()
-     if(!Number.isSafeInteger(data?.count)||!Number.isFinite(data.updated))throw Error()
-     box.querySelector('.reg-total b').textContent=data.count.toLocaleString('vi-VN')
-     stamp.textContent='Cập nhật '+new Date(data.updated).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',timeZone:'Asia/Ho_Chi_Minh'})
-   }catch{
-     if(box.querySelector('.reg-total b').textContent==='—')stamp.textContent='Chưa tải được số lượt'
-   }
- }
  clockTimer=setInterval(tick,1000)
  tick()
- refresh()
- countTimer=setInterval(refresh,300000)
 }
 const cool=()=>intro('High School Phải “Cool”','Think Outside the Prompt · Chương trình ôn thi miễn phí dành cho bạn yêu thích kinh tế vi mô hoặc trí tuệ nhân tạo. Mỗi nhánh gồm 16 buổi, từ 2 đến 2,5 giờ mỗi buổi.',btn(signup,'Đăng ký học')+btn(plan,'Lộ trình học','out','paper'))+registration()+`<section class="wrap block"><h2>Chọn nhánh của bạn</h2>${row('#AP','AP Microeconomics','Từ chi phí cơ hội đến cách thị trường vận hành')}${row('#VOAI','VOAI','Ôn luyện Olympic Trí tuệ nhân tạo qua dữ liệu và mô hình')}</section>`
 const contact=()=>intro('Liên hệ','Bạn cần hỗ trợ học tập hay muốn hợp tác với AIQS? Gửi email cho chúng mình hoặc tham gia nhóm cộng đồng.',btn('mailto:aiqsproject@gmail.com','aiqsproject@gmail.com'))+`<section class="wrap block">${socials()}</section>`
