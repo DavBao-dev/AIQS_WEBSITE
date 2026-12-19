@@ -93,3 +93,9 @@ Gửi đường dẫn Tin nội bộ cho thành viên. Đăng nhập thành côn
 5. Để đăng học liệu hoặc mô phỏng trực tiếp, chọn **Kho học liệu** hoặc **Interactive Theory**, chọn nhánh và buổi rồi làm theo biểu mẫu. Các mục này luôn công khai. Nếu trùng một buổi đã có trong GitHub, bản trực tuyến được ưu tiên. Gỡ bản trực tuyến sẽ hiện lại bản từ GitHub.
 
 **Không đưa tin, danh sách email hoặc ảnh nội bộ vào GitHub.** Bảng tin nội bộ chỉ dùng cổng trực tuyến. Chuyển tin từng công khai sang nội bộ không thể thu hồi bản sao mà người đọc đã có. Tài liệu liên kết từ dịch vụ khác như Google Drive vẫn dùng thiết lập chia sẻ ở dịch vụ đó.
+
+## Practice Lab
+
+Học viên mở [Practice Lab](https://aiqs-portal.davidtuber710.workers.dev/#practice), chọn môn và bộ câu hỏi. Mỗi câu có giải thích sau khi trả lời. Có thể ôn lại câu sai hoặc làm lại toàn bộ. Tiến độ chỉ giữ trong tab hiện tại đến khi tải lại trang. Đáp án được gửi tới trình duyệt để tự học, không dùng để tổ chức thi.
+
+BĐH mở [trang quản trị](https://aiqs-portal.davidtuber710.workers.dev/admin) → Practice Lab. Chọn nhánh và buổi, đặt tiêu đề, nhập từng câu với 4 phương án khác nhau, chọn đáp án đúng và giải thích lý do. Bấm “Thêm câu hỏi” để tiếp tục, sau đó “Đăng công khai”. Mỗi nhánh có một bộ cho mỗi buổi, tối đa 30 câu mỗi bộ. Dùng “Sửa” để bổ sung câu cho buổi đã đăng. Các bộ Khởi động có sẵn trong public/practice.js, độc lập với 16 buổi.

@@ -80,6 +80,17 @@ for(const item of publicData){
  if(item.kind!=='news')await code(request('',item.file||item.cover),200)
 }
 assert.equal((await request('',publicData.find(x=>x.kind==='visual').file)).headers.get('Content-Type'),'text/plain; charset=utf-8')
+const quiz={kind:'practice',track:'AP',session:'1',title:'Practice',questions:JSON.stringify([['Question',['A','B','C','D'],2,'Because']])}
+await code(save('',quiz),403)
+await code(save('two',{...quiz,questions:'[]'}),400)
+await code(save('two',{...quiz,questions:'invalid'}),400)
+await code(save('two',quiz),200)
+await code(save('two',quiz),409)
+const quizItem=(await list('','feed')).find(x=>x.kind==='practice')
+assert.deepEqual(quizItem.questions,JSON.parse(quiz.questions))
+await code(save('two',{...quiz,id:quizItem.id,revision:1,title:'Updated'}),200)
+await code(request('two','/api/delete',entry({id:quizItem.id,revision:2})),200)
+assert(!(await list('','feed')).some(x=>x.kind==='practice'))
 console.log('Three roles, publication, private media, revocation and edit tests passed')
 
 import {generateKeyPair,exportJWK,SignJWT} from 'jose'

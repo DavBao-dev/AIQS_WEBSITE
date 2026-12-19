@@ -90,7 +90,7 @@ async function upload(bucket,file,kind,previous){
 }
 async function entryPayload(form,old,bucket){
  const kind=field(form,'kind',12)
- requireThat(['news','library','visual'].includes(kind))
+ requireThat(['news','library','visual','practice'].includes(kind))
  const title=field(form,'title',150)
  const item={kind,title}
  if(kind==='news'){
@@ -120,7 +120,22 @@ async function entryPayload(form,old,bucket){
    item.session=Number(field(form,'session',2))
    requireThat(['AP','VOAI'].includes(item.track)&&Number.isInteger(item.session)&&item.session>=1&&item.session<=16)
    item.id=[kind,item.track,item.session].join('-')
-   if(kind==='visual'){
+   if(old)requireThat(old.id===item.id)
+   if(kind==='practice'){
+     let questions
+     try{questions=JSON.parse(field(form,'questions',100000))}catch{requireThat(false)}
+     requireThat(Array.isArray(questions)&&questions.length>=1&&questions.length<=30)
+     const valid=(s,n)=>typeof s==='string'&&s.trim()&&s.length<=n
+     item.questions=questions.map(q=>{
+       requireThat(Array.isArray(q)&&q.length===4)
+       const [prompt,choices,index,why]=q
+       requireThat(valid(prompt,600)&&valid(why,800)&&Array.isArray(choices)&&choices.length===4)
+       requireThat(choices.every(x=>valid(x,220))&&Number.isInteger(index)&&index>=0&&index<4)
+       const options=choices.map(x=>x.trim())
+       requireThat(new Set(options).size===4)
+       return [prompt.trim(),options,index,why.trim()]
+     })
+   }else if(kind==='visual'){
      item.file=await upload(bucket,form.get('html'),'txt',old?.file)
      requireThat(item.file)
    }else{
@@ -147,7 +162,7 @@ async function visibleEntries(db,audience){
  for(const item of defaults)if(!rows.some(row=>row.item.id===item.id))rows.push({item,revision:0})
  return rows.filter(({item})=>!item.removed && (audience==='admin'||
    (audience==='members'?item.kind==='news'&&item.audience==='members':
-   (item.kind==='news'?item.audience==='public':['library','visual'].includes(item.kind)))))
+   (item.kind==='news'?item.audience==='public':['library','visual','practice'].includes(item.kind)))))
    .map(({item,revision})=>audience==='admin'?{...item,revision}:item)
 }
 async function handler(req,env){

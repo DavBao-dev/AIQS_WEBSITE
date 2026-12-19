@@ -48,7 +48,7 @@ small{font-size:14px;font-weight:400;color:#555}input[type=checkbox]{display:inl
 <label>Quyền truy cập<select name="role"><option value="member">Thành Viên Dự Án</option><option value="admin">Ban Điều Hành</option><option value="guest">Người ngoài · Thu hồi quyền</option></select></label></div>
 <button class="green">Cập nhật quyền</button><p><small>Nhập email rồi gửi đường dẫn trang này cho thành viên. Người ngoài xem nội dung công khai mà không cần tài khoản.</small></p></form>
 <div id="members"></div></details>
-<div hidden id="workspace"><nav><button data-kind="news">News &amp; Feeds</button><button data-kind="library">Kho học liệu</button><button data-kind="visual">Interactive Theory</button></nav>
+<div hidden id="workspace"><nav><button data-kind="news">News &amp; Feeds</button><button data-kind="library">Kho học liệu</button><button data-kind="visual">Interactive Theory</button><button data-kind="practice">Practice Lab</button></nav>
 <section id="compose"><h2 id="heading">Đăng bản tin</h2>
 <form id="editor">
 <fieldset id="lesson"><div class="grid"><label>Nhánh<select name="track"><option value="AP">AP Microeconomics</option><option>VOAI</option></select></label><label>Buổi<select name="session"></select></label></div></fieldset>
@@ -70,6 +70,7 @@ small{font-size:14px;font-weight:400;color:#555}input[type=checkbox]{display:inl
 <label>PDF <small>· tối đa 20 MB. Cần có PDF hoặc liên kết.</small><input type="file" name="pdf" accept=".pdf"></label>
 <label id="clearPdf"><input type="checkbox" name="removePdf"> Gỡ PDF cũ</label>
 <label>Tên PDF<input name="pdfLabel" maxlength="120" placeholder="Tải PDF"></label></fieldset>
+<fieldset id="practice"><p>Mỗi buổi có một bộ gồm 1–30 câu. Mỗi câu cần bốn lựa chọn khác nhau, một đáp án đúng và phần giải thích.</p><div id="questions"></div><button type="button" id="addQuestion">+ Thêm câu hỏi</button></fieldset>
 <fieldset id="visual"><label>Mô phỏng HTML <small>· file độc lập, không gọi mạng, tối đa 2 MB</small><input name="html" type="file" accept=".html"></label></fieldset>
 <p id="hint" hidden><small>Để trống ô chọn tệp để giữ tệp hiện tại.</small></p>
 <button class="green" id="publish">Đăng công khai</button> <button type="button" id="cancel">Hủy</button>
@@ -78,7 +79,7 @@ small{font-size:14px;font-weight:400;color:#555}input[type=checkbox]{display:inl
 <script>
 const $=s=>document.querySelector(s)
 const roles={admin:'Ban Điều Hành',member:'Thành Viên Dự Án',guest:'Người ngoài'}
-const kinds={news:'Bản tin',library:'Học liệu',visual:'Mô phỏng'}
+const kinds={news:'Bản tin',library:'Học liệu',visual:'Mô phỏng',practice:'Bài tập'}
 const form=$('#editor'), fields=form.elements
 let selected='news',record=null,user,timer
 for(let i=1;i<=16;i++)fields.session.add(new Option('Buổi '+String(i).padStart(2,'0'),i))
@@ -244,21 +245,43 @@ $('#grant').onsubmit=async e=>{
  if(!confirm('Đặt quyền '+roles[info.role]+' cho '+info.email+'?'))return
  try{await api('members',JSON.stringify(info));e.target.reset();await members();notify('Đã cập nhật quyền.')}catch(err){notify(err.message)}
 }
+function addQuestion([prompt='',choices=[],answer=0,why='']=[]){
+ const block=document.createElement('fieldset')
+ block.innerHTML='<hr><label>Câu hỏi<textarea maxlength="600" required></textarea></label><div class="grid">'+
+ [...'ABCD'].map(letter=>'<label>Phương án '+letter+'<input maxlength="220" required></label>').join('')+
+ '</div><label>Đáp án đúng<select>'+[...'ABCD'].map(x=>'<option>'+x+'</option>').join('')+
+ '</select></label><label>Giải thích<textarea maxlength="800" required></textarea></label><button type="button">Bỏ câu này</button>'
+ block.querySelector('textarea').value=prompt
+ block.querySelectorAll('input').forEach((el,i)=>el.value=choices[i]||'')
+ block.querySelector('select').selectedIndex=answer
+ block.querySelectorAll('textarea')[1].value=why
+ block.querySelector('button').onclick=()=>{
+   if($('#questions').childElementCount===1)return notify('Cần ít nhất một câu hỏi.')
+   if(confirm('Bỏ câu hỏi này khỏi bản soạn?'))block.remove()
+ }
+ $('#questions').append(block)
+}
+$('#addQuestion').onclick=()=>{
+ if($('#questions').childElementCount>=30)return notify('Mỗi buổi tối đa 30 câu.')
+ addQuestion()
+}
 function edit(kind,item=null){
  selected=kind
  record=item
  form.reset()
  document.querySelectorAll('[data-kind]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.kind===kind)))
- for(const key of ['news','library','visual','lesson','image']){
+ for(const key of ['news','library','visual','practice','lesson','image']){
    const pane=$('#'+key)
-   pane.disabled=pane.hidden=key==='image'?kind==='visual'||(kind==='news'&&!item?.image):key==='lesson'?kind==='news':key!==kind
+   pane.disabled=pane.hidden=key==='image'?kind==='practice'||kind==='visual'||(kind==='news'&&!item?.image):key==='lesson'?kind==='news':key!==kind
  }
  $('#coverInput').hidden=kind==='news'
  $('#alt').hidden=kind!=='news'
  fields.audience.value=item?.audience||'members'
  $('#clearImage').hidden=!item?.image
  $('#clearPdf').hidden=!item?.links?.some(x=>x.url.startsWith('/files/'))
- $('#hint').hidden=!item
+ $('#questions').replaceChildren()
+ if(kind==='practice')(item?.questions||[[]]).forEach(addQuestion)
+ $('#hint').hidden=!item||kind==='practice'
  $('#heading').textContent=(item?'Sửa ':'Đăng ')+kinds[kind].toLowerCase()
  $('#publish').textContent=item?'Lưu thay đổi':'Đăng công khai'
  fields.image.required=kind==='library'&&!item
@@ -276,7 +299,7 @@ async function list(){
  const entries=await api('entries')
  $('#items').textContent=entries.length?'':'Chưa có bài đăng trực tuyến.'
  for(const item of entries){
-   const info=item.track?item.track+' · Buổi '+item.session:item.audience==='members'?'Nội bộ':'Công khai'
+   const info=item.track?kinds[item.kind]+' · '+item.track+' · Buổi '+item.session:item.audience==='members'?'Nội bộ':'Công khai'
    row('#items',info+' · '+item.title,[['Sửa',()=>edit(item.kind,item)],['Gỡ',async()=>{
      if(!confirm('Gỡ bài “'+item.title+'” khỏi website?'))return
      try{
@@ -293,6 +316,16 @@ form.onsubmit=async e=>{
  e.preventDefault()
  const data=new FormData(form)
  data.set('kind',selected)
+ if(selected==='practice'){
+   const questions=Array.from($('#questions').children,block=>[
+     block.querySelector('textarea').value,
+     Array.from(block.querySelectorAll('input'),el=>el.value.trim()),
+     block.querySelector('select').selectedIndex,
+     block.querySelectorAll('textarea')[1].value
+   ])
+   if(questions.some(q=>new Set(q[1]).size!==4))return notify('Mỗi câu cần bốn lựa chọn khác nhau.')
+   data.set('questions',JSON.stringify(questions))
+ }
  if(selected==='news'){
    if(fields.audience.value==='public'&&record?.audience!=='public'&&!confirm('Đăng bài và ảnh công khai cho tất cả mọi người?'))return
    appendImages(data)

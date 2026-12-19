@@ -335,3 +335,29 @@ dialog.full-photo{width:min(96vw,1480px);padding:12px}
  .highlight-rail{gap:14px}
  .album-controls h3{font-size:22px}
 }
+
+/* Practice Lab */
+.lab-lead{max-width:60ch;font-size:clamp(17px,1.6vw,22px)}
+.drill-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:24px;margin:32px 0}
+.drill-link,#exercise{background:white;border:var(--line);border-radius:12px;padding:clamp(18px,3vw,36px);box-shadow:5px 5px var(--ink);overflow-wrap:anywhere}
+.drill-link{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;transition:background .2s}
+.drill-link strong{font-size:clamp(24px,2.3vw,34px);line-height:1.2;letter-spacing:-.04em}
+.drill-link small{grid-column:1/-1}
+.drill-link span{display:flex;gap:8px;align-items:center;font-weight:700;background:var(--green);padding:10px 16px;border:var(--line);border-radius:8px}
+.drill-link:is(:hover,:focus-visible){background:#e1ffd6}
+.lab-back{font-weight:bold;text-decoration:underline;text-underline-offset:4px}
+#exercise{max-width:900px}
+#exercise h3{margin:14px 0 24px;line-height:1.3;font-size:clamp(20px,2vw,27px);outline:none}
+#exercise progress{display:block;width:100%;height:10px;margin:8px 0 20px;accent-color:#398d1b}
+.lab-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lab-options button{display:flex;align-items:center;gap:12px;text-align:left;border:var(--line);border-radius:8px;padding:14px;transition:background .15s}
+.lab-options b{flex:none;border:1px solid;border-radius:50%;width:30px;text-align:center;line-height:28px}
+.lab-options button:enabled:hover{background:var(--paper)}
+.lab-options button:disabled{color:var(--ink);cursor:default}
+.lab-options .miss{background:#ffdcd5}
+.lab-options .hit{background:var(--green)}
+#exercise [role=status]:not(:empty){margin:22px 0}
+@media(max-width:650px){
+ .lab-options,.drill-link{grid-template-columns:1fr}
+ .drill-link span{justify-self:start}
+}
