@@ -99,3 +99,9 @@ Gửi đường dẫn Tin nội bộ cho thành viên. Đăng nhập thành côn
 Học viên mở [Practice Lab](https://aiqs-portal.davidtuber710.workers.dev/#practice), chọn môn và bộ câu hỏi. Mỗi câu có giải thích sau khi trả lời. Có thể ôn lại câu sai hoặc làm lại toàn bộ. Tiến độ chỉ giữ trong tab hiện tại đến khi tải lại trang. Đáp án được gửi tới trình duyệt để tự học, không dùng để tổ chức thi.
 
 BĐH mở [trang quản trị](https://aiqs-portal.davidtuber710.workers.dev/admin) → Practice Lab. Chọn nhánh và buổi, đặt tiêu đề, nhập từng câu với 4 phương án khác nhau, chọn đáp án đúng và giải thích lý do. Bấm “Thêm câu hỏi” để tiếp tục, sau đó “Đăng công khai”. Mỗi nhánh có một bộ cho mỗi buổi, tối đa 30 câu mỗi bộ. Dùng “Sửa” để bổ sung câu cho buổi đã đăng. Các bộ Khởi động có sẵn trong public/practice.js, độc lập với 16 buổi.
+
+## Góc chia sẻ
+
+Tại /admin, chọn **Góc chia sẻ** để đăng thông báo công khai từ đơn vị ngoài AIQS. Nhập tên, chuyên mục, đơn vị tổ chức, nội dung và liên kết HTTPS chính thức. Tải ảnh đại diện, thêm mô tả ảnh và hạn đăng ký nếu có. Chọn ít nhất một bậc học và một khu vực. Chọn cả hai nếu chương trình áp dụng cho cả hai. Kiểm tra thông tin với nguồn trước khi đăng.
+
+Mở [Góc chia sẻ](https://aiqs-portal.davidtuber710.workers.dev/#news/share) để kiểm tra. Hai nhóm bộ lọc áp dụng đồng thời. Bài quá hạn vẫn được lưu trong thư viện và có nhãn đã hết hạn. Dùng Sửa hoặc Gỡ trong danh sách bài quản trị để cập nhật.

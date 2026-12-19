@@ -98,6 +98,23 @@ async function entryPayload(form,old,bucket){
    item.date=old?.date||new Date(Date.now()+7*3600000).toISOString().slice(0,10)
    item.audience=field(form,'audience',12)
    requireThat(['public','members'].includes(item.audience))
+   const category=field(form,'category',24,false)
+   if(category){
+     requireThat(item.audience==='public'&&['Sự kiện','Trại hè','Cuộc thi','Học bổng','Thông tin hữu ích','Khác'].includes(category))
+     requireThat(validURL(field(form,'url',1800)))
+     for(const [key,values] of Object.entries({levels:['Cử nhân','Thạc sĩ'],regions:['Việt Nam','Ngoài nước']})){
+       const chosen=form.getAll(key)
+       requireThat(chosen.length>=1&&chosen.length<=2&&chosen.every(v=>values.includes(v)))
+       item[key]=[...new Set(chosen)]
+     }
+     item.category=category
+     item.organizer=field(form,'organizer',120)
+     item.deadline=field(form,'deadline',10,false)
+     if(item.deadline){
+       const day=new Date(item.deadline)
+       requireThat(/^\d{4}-\d{2}-\d{2}$/.test(item.deadline)&&Number.isFinite(+day)&&day.toISOString().slice(0,10)===item.deadline)
+     }
+   }
    item.body=field(form,'body',12000)
    item.photos=[]
    const markers=[...new Set(item.body.match(/\[\[anh-[a-z0-9-]+\]\]/g)||[])]
@@ -114,6 +131,7 @@ async function entryPayload(form,old,bucket){
      item.label=field(form,'label',90,false)||'Xem chi tiết'
    }
    item.image=await upload(bucket,form.get('image'),'image',form.has('removeImage')?null:old?.image)
+   if(category)requireThat(item.image)
    item.alt=field(form,'alt',250,false)||title
  }else{
    item.track=field(form,'track',4)
