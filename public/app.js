@@ -45,7 +45,7 @@ const home=()=>`<section class="hero"><div class="wrap heroGrid">
   </div>
   <div class="impact-note">
     <h3>AIQS trên truyền thông</h3>
-    <p>Trong 3 tháng đầu, AIQS ghi nhận <strong>hơn 27.000 lượt xem</strong> và <strong>gần 1.000 người theo dõi</strong>. Báo <i>Mực Tím</i> cũng đã trực tiếp phỏng vấn chúng mình.</p>
+    <p>Tính đến tháng 12/2026, trang Facebook của AIQS có <strong>gần 1.200 người theo dõi</strong>. Trong 30 ngày từ 19/11 đến 18/12/2026, trang ghi nhận <strong>52.170 lượt xem</strong>, tăng 55% so với kỳ trước. Báo <i>Mực Tím</i> cũng đã trực tiếp phỏng vấn chúng mình.</p>
   </div>
 </section>`
 const intro=(title,desc,links)=>`<section class="intro"><div class="wrap"><h1>${title}</h1><p>${desc}</p><div class="actions">${links}</div></div></section>`
