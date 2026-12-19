@@ -61,12 +61,16 @@ const home=()=>`<section class="hero"><div class="wrap heroGrid">
       <strong>Đến lúc ấy, AI sẽ làm được những gì? Và ngay từ tối nay, khi ngồi vào bàn học, bạn sẽ chọn học gì, học như thế nào?</strong>
     </div>
     <div class="mission-pair">
-      <p>Thật lòng mà nói, chúng mình cũng đang loay hoay với những câu hỏi ấy. Bạn đã bao giờ đọc lời giải của AI, thấy bước nào cũng hợp lý, nhưng đến khi bạn cùng bàn hỏi “Sao ở đây lại được phép làm thế?” thì bỗng khựng lại chưa?</p>
+      <p>Thật lòng mà nói, chúng mình cũng <mark>đang loay hoay</mark> với những câu hỏi ấy. Bạn đã bao giờ đọc lời giải của AI, thấy bước nào cũng hợp lý, nhưng đến khi bạn cùng bàn hỏi “Sao ở đây lại được phép làm thế?” thì bỗng khựng lại chưa?</p>
       <p>Đó là lý do chúng mình muốn rủ bạn cùng tìm câu trả lời ở AIQS. Bạn có thể mang chính bước giải còn vướng ấy đến một buổi seminar. Biết đâu người ngồi cạnh sẽ tìm ra một phản ví dụ, còn bạn lại nghĩ ra cách kiểm tra mà cả nhóm chưa từng thử.</p>
     </div>
     <div class="mission-pair mission-rest">
-      <div><h3><span>02</span> Thu hẹp khoảng cách tiếp cận AI</h3><p>Qua <a href="#cool">High School Phải “Cool”</a>, học sinh THPT có thể tham gia lớp học và sử dụng học liệu miễn phí.</p></div>
-      <div><h3><span>03</span> Trau dồi tư duy</h3><p>Chúng mình chia sẻ kiến thức, cơ hội và kinh nghiệm, cùng đặt câu hỏi và kiểm chứng cách làm của nhau.</p></div>
+      <div><h3><span>02</span> Thu hẹp khoảng cách tiếp cận AI</h3>
+        <p>Hai bạn cùng muốn học AI từ năm lớp 10. Một bạn có anh chị trong câu lạc bộ ở trường hướng dẫn. Bạn còn lại tự mày mò giữa hàng chục khóa học trên mạng. Nếu khóa học phù hợp nhất vượt quá khả năng chi trả của gia đình, bạn ấy sẽ bắt đầu từ đâu?</p>
+        <p>Đó là lý do chúng mình mở lớp miễn phí qua <a href="#cool">High School Phải “Cool”</a>. Nếu chưa theo kịp một buổi học, bạn có thể mở lại <a href="#library">học liệu</a>, thử thay đổi từng tham số trong <a href="#theory">mô phỏng</a> rồi mang phần còn vướng đến hỏi cộng đồng AIQS.</p></div>
+      <div><h3><span>03</span> Trau dồi tư duy</h3>
+        <p>Giả sử nhóm bạn vừa làm xong một mô hình ước lượng giá nhà. Kết quả khá sát với giá thực tế, nhưng một thành viên chợt hỏi “Nếu phần lớn dữ liệu đều là nhà ở thành phố lớn, mô hình này có đoán đúng giá một căn nhà ở quê mình không?”</p>
+        <p>Để trả lời, cả nhóm có thể tách dữ liệu theo khu vực, so sánh sai số rồi tìm xem mô hình thường đoán sai ở đâu. Ở AIQS, chúng mình rèn tư duy qua những lần như thế. Một người dám đặt câu hỏi, những người khác cùng tìm bằng chứng và sẵn sàng sửa kết luận ban đầu.</p></div>
     </div>
   </div>
 </section>
