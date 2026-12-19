@@ -12,6 +12,12 @@ const warmups={
  ]}
 }
 const attempts=new Map()
+const voaiModuleOne=()=>`<article class="module-preview">
+ <div><small>AI VIETNAM · Module 1 · 7 bộ · 74 câu</small>
+ <h2>Data Analysis &amp; Machine Learning cơ bản</h2>
+ <p>Ôn cách xử lý dữ liệu thiếu trong Pandas, trực quan hóa dữ liệu, tính khoảng cách trong KNN và phân cụm với K-Means.</p></div>
+ <div>${btn('https://learning.aivietnam.edu.vn/practice/hoc-ai-quiz/?module=1','Mở AI Quiz')}<small>Đăng nhập trên AI VIETNAM để làm bài.</small></div>
+</article>`
 function practice(){
  const [,slug,session]=location.hash.split('/')
  const track=Object.hasOwn(tracks,slug)?slug:'AP'
@@ -24,7 +30,7 @@ function practice(){
  const intro=`<p class="lab-lead">Kho bài tập tự luyện. Chọn một bộ câu hỏi, xem giải thích sau mỗi lần trả lời và luyện lại những câu còn sai.</p>`
  return `<section class="wrap theory lab"><div class="theory-top"><h1>Practice <mark>Lab</mark></h1><div class="tracks">${tabs}</div></div>
  ${set?`<a class="lab-back" href="#practice/${track}">← Tất cả bài tập</a><h2>${escapeHtml(set.title)}</h2><div id="exercise"></div>`:
- intro+(session?'<p>Chưa có bộ câu hỏi này. Bạn có thể chọn bài khác bên dưới.</p>':'')+`<div class="drill-list">${links}</div>`}
+ intro+(track==='VOAI'?voaiModuleOne():'')+(session?'<p>Chưa có bộ câu hỏi này. Bạn có thể chọn bài khác bên dưới.</p>':'')+`<div class="drill-list">${links}</div>`}
  </section>`
 }
 function mountPractice(){
