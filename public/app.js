@@ -92,7 +92,14 @@ function render(){
  if(page==='theory') loadVisual()
  if(page==='news') mountNews()
  transitionPage(previous)
- document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+(Object.hasOwn(pages,page)?page:'home')))
+ const program=['cool','library','theory'].includes(page)
+ const topPage=program?'cool':Object.hasOwn(pages,page)?page:'home'
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+topPage))
+ $('.program-tabs').hidden=!program
+ document.querySelectorAll('.program-tabs a').forEach(a=>{
+   if(a.hash==='#'+page)a.setAttribute('aria-current','page')
+   else a.removeAttribute('aria-current')
+ })
  document.querySelectorAll('.tools button').forEach((b,i)=>b.onclick=()=>{const rail=b.parentNode.nextElementSibling;if(!rail.firstElementChild)return;rail.scrollBy({left:(rail.firstElementChild.offsetWidth+20)*(i%2?1:-1),behavior:reduceMotion.matches?'instant':'smooth'})})
  document.querySelectorAll('.lesson').forEach(b=>b.onclick=()=>{
  const x=lessons[b.dataset.id]
