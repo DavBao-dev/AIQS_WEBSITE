@@ -48,11 +48,18 @@ small{font-size:14px;font-weight:400;color:#555}input[type=checkbox]{display:inl
 <label>Quyền truy cập<select name="role"><option value="member">Thành Viên Dự Án</option><option value="admin">Ban Điều Hành</option><option value="guest">Người ngoài · Thu hồi quyền</option></select></label></div>
 <button class="green">Cập nhật quyền</button><p><small>Nhập email rồi gửi đường dẫn trang này cho thành viên. Người ngoài xem nội dung công khai mà không cần tài khoản.</small></p></form>
 <div id="members"></div></details>
-<div hidden id="workspace"><nav><button data-kind="news">News &amp; Feeds</button><button data-kind="opportunity">Góc chia sẻ</button><button data-kind="library">Kho học liệu</button><button data-kind="visual">Interactive Theory</button><button data-kind="practice">Practice Lab</button></nav>
+<div hidden id="workspace"><nav><button data-kind="news">News &amp; Feeds</button><button data-kind="opportunity">Góc chia sẻ</button><button data-kind="library">Kho học liệu</button><button data-kind="visual">Interactive Theory</button><button data-kind="story">Success Stories</button><button data-kind="practice">Practice Lab</button></nav>
 <section id="compose"><h2 id="heading">Đăng bản tin</h2>
 <form id="editor">
 <fieldset id="lesson"><div class="grid"><label>Nhánh<select name="track"><option value="AP">AP Microeconomics</option><option>VOAI</option></select></label><label>Buổi<select name="session"></select></label></div></fieldset>
 <label>Tiêu đề<input required maxlength="150" name="title"></label>
+<fieldset id="story">
+<p>Câu chuyện sẽ hiển thị công khai. Chỉ dùng tên và ảnh đã được học viên đồng ý chia sẻ.</p>
+<div class="grid"><label>Tên hiển thị hoặc bí danh<input name="student" required maxlength="80"></label>
+<label>Nhánh<select name="branch"><option value="AP">AP Microeconomics</option><option>VOAI</option></select></label></div>
+<label>Kết quả nổi bật<input name="result" required maxlength="180"></label>
+<label>Câu chuyện của học viên<textarea name="storyText" required maxlength="8000" rows="8"></textarea></label>
+</fieldset>
 <fieldset id="opportunity">
 <p>Thông báo ngoài dự án sẽ hiển thị công khai trong News &amp; Feeds → Góc chia sẻ.</p>
 <div class="grid"><label>Chuyên mục<select name="category"><option>Sự kiện</option><option>Trại hè</option><option>Cuộc thi</option><option>Học bổng</option><option>Thông tin hữu ích</option><option>Khác</option></select></label>
@@ -91,7 +98,7 @@ small{font-size:14px;font-weight:400;color:#555}input[type=checkbox]{display:inl
 <script>
 const $=s=>document.querySelector(s)
 const roles={admin:'Ban Điều Hành',member:'Thành Viên Dự Án',guest:'Người ngoài'}
-const kinds={news:'Bản tin',opportunity:'Góc chia sẻ',library:'Học liệu',visual:'Mô phỏng',practice:'Bài tập'}
+const kinds={story:'Success Stories',news:'Bản tin',opportunity:'Góc chia sẻ',library:'Học liệu',visual:'Mô phỏng',practice:'Bài tập'}
 const form=$('#editor'), fields=form.elements
 let selected='news',record=null,user,timer
 for(let i=1;i<=16;i++)fields.session.add(new Option('Buổi '+String(i).padStart(2,'0'),i))
@@ -282,12 +289,12 @@ function edit(kind,item=null){
  record=item
  form.reset()
  document.querySelectorAll('[data-kind]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.kind===kind)))
- for(const key of ['news','opportunity','library','visual','practice','lesson','image']){
+ for(const key of ['news','opportunity','library','visual','practice','story','lesson','image']){
    const pane=$('#'+key)
-   pane.disabled=pane.hidden=key==='image'?kind==='practice'||kind==='visual'||(kind==='news'&&!item?.image):key==='lesson'?kind==='news'||kind==='opportunity':key!==kind
+   pane.disabled=pane.hidden=key==='image'?kind==='practice'||kind==='visual'||(kind==='news'&&!item?.image):key==='lesson'?kind==='news'||kind==='opportunity'||kind==='story':key!==kind
  }
  $('#coverInput').hidden=kind==='news'
- $('#alt').hidden=kind!=='news'&&kind!=='opportunity'
+ $('#alt').hidden=kind!=='news'&&kind!=='opportunity'&&kind!=='story'
  fields.audience.value=item?.audience||'members'
  $('#clearImage').hidden=!item?.image||kind==='opportunity'
  $('#clearPdf').hidden=!item?.links?.some(x=>x.url.startsWith('/files/'))
@@ -300,7 +307,7 @@ function edit(kind,item=null){
  fields.html.required=kind==='visual'&&!item
  fields.track.disabled=fields.session.disabled=!!item
  if(item){
-   for(const k of ['track','session','title','body','url','label','alt'])if(item[k])fields[k].value=item[k]
+   for(const k of ['track','session','title','body','url','label','alt','student','branch','result','storyText'])if(item[k])fields[k].value=item[k]
    if(kind==='opportunity'){
      for(const name of ['levels','regions']){
        for(const input of fields[name])input.checked=item[name].includes(input.value)
@@ -321,7 +328,7 @@ async function list(){
  const entries=await api('entries')
  $('#items').textContent=entries.length?'':'Chưa có bài đăng trực tuyến.'
  for(const item of entries){
-   const info=item.track?kinds[item.kind]+' · '+item.track+' · Buổi '+item.session:item.category?'Góc chia sẻ · '+item.category:item.audience==='members'?'Nội bộ':'Công khai'
+   const info=item.kind==='story'?'Success Stories · '+item.student:item.track?kinds[item.kind]+' · '+item.track+' · Buổi '+item.session:item.category?'Góc chia sẻ · '+item.category:item.audience==='members'?'Nội bộ':'Công khai'
    row('#items',info+' · '+item.title,[['Sửa',()=>edit(item.category?'opportunity':item.kind,item)],['Gỡ',async()=>{
      if(!confirm('Gỡ bài “'+item.title+'” khỏi website?'))return
      try{

@@ -90,10 +90,20 @@ async function upload(bucket,file,kind,previous){
 }
 async function entryPayload(form,old,bucket){
  const kind=field(form,'kind',12)
- requireThat(['news','library','visual','practice'].includes(kind))
+ requireThat(['news','library','visual','practice','story'].includes(kind))
  const title=field(form,'title',150)
  const item={kind,title}
- if(kind==='news'){
+ requireThat(!old||old.kind===kind)
+ if(kind==='story'){
+   item.id=old?.id||'story-'+crypto.randomUUID()
+   item.student=field(form,'student',80)
+   item.branch=field(form,'branch',4)
+   requireThat(['AP','VOAI'].includes(item.branch))
+   item.result=field(form,'result',180)
+   item.storyText=field(form,'storyText',8000)
+   item.alt=field(form,'alt',250,false)||item.student
+   item.image=await upload(bucket,form.get('image'),'image',form.has('removeImage')?null:old?.image)
+ }else if(kind==='news'){
    item.id=old?.id||'post-'+crypto.randomUUID()
    item.date=old?.date||new Date(Date.now()+7*3600000).toISOString().slice(0,10)
    item.audience=field(form,'audience',12)
@@ -180,7 +190,7 @@ async function visibleEntries(db,audience){
  for(const item of defaults)if(!rows.some(row=>row.item.id===item.id))rows.push({item,revision:0})
  return rows.filter(({item})=>!item.removed && (audience==='admin'||
    (audience==='members'?item.kind==='news'&&item.audience==='members':
-   (item.kind==='news'?item.audience==='public':['library','visual','practice'].includes(item.kind)))))
+   (item.kind==='news'?item.audience==='public':['library','visual','practice','story'].includes(item.kind)))))
    .map(({item,revision})=>audience==='admin'?{...item,revision}:item)
 }
 async function handler(req,env){

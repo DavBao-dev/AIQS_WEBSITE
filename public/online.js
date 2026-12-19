@@ -3,8 +3,9 @@ const portalURL='https://aiqs-portal.davidtuber710.workers.dev'
 const originalPosts=[...newsPosts]
 const originalLessons=[...lessons]
 const fileURL=path=>path?.startsWith('/files/')?portalURL+path:path
+let studentStories=[]
 let previousFeed=null
-let syncNotice='Đang tải bảng tin…'
+let syncNotice='Đang tải nội dung…'
 let syncing=false
 async function syncPublicContent(){
  if(syncing)return
@@ -21,22 +22,24 @@ async function syncPublicContent(){
      return
    }
    syncNotice=''
-   const articles=[],sessions=[]
+   const articles=[],sessions=[],stories=[]
    for(const item of published){
      if(item.kind==='news'&&item.audience==='public')articles.push({...item,image:fileURL(item.image),photos:item.photos?.map(photo=>({...photo,src:fileURL(photo.src)}))})
+     else if(item.kind==='story')stories.push({...item,image:fileURL(item.image)})
      else if(item.kind==='library')sessions.push({...item,cover:fileURL(item.cover),links:item.links.map(x=>({...x,url:fileURL(x.url)}))})
      else if(item.kind==='practice')sessions.push(item)
      else if(item.kind==='visual')sessions.push({...item,file:fileURL(item.file)})
    }
    // Online edits take precedence for the same track and session.
    window.lessons=sessions.concat(originalLessons.filter(x=>!sessions.some(y=>x.kind===y.kind&&x.track===y.track&&x.session===y.session)))
+   studentStories=stories
    window.newsPosts=articles.concat(originalPosts)
-   const unchanged=!previousFeed&&!sessions.length&&!location.hash.startsWith('#news')
+   const unchanged=!previousFeed&&!sessions.length&&!location.hash.startsWith('#news')&&!location.hash.startsWith('#stories')
    previousFeed=revision
-   if(!unchanged&&/^#(news|practice|theory|library|AP|VOAI)(\/|$)/.test(location.hash)&&!document.querySelector('dialog[open]'))render()
+   if(!unchanged&&/^#(news|stories|practice|theory|library|AP|VOAI)(\/|$)/.test(location.hash)&&!document.querySelector('dialog[open]'))render()
  }catch{
-   syncNotice='Không tải được bảng tin. Hãy tải lại trang để thử lại.'
-   if(location.hash.startsWith('#news')&&!newsPosts.length)render()
+   syncNotice='Không tải được nội dung. Hãy tải lại trang để thử lại.'
+   if(location.hash.startsWith('#stories')||(location.hash.startsWith('#news')&&!newsPosts.length))render()
    console.warn('Chưa đồng bộ được nội dung trực tuyến. Đang dùng bản có sẵn.')
  }finally{syncing=false}
 }

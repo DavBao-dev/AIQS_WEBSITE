@@ -105,3 +105,7 @@ BĐH mở [trang quản trị](https://aiqs-portal.davidtuber710.workers.dev/adm
 Tại /admin, chọn **Góc chia sẻ** để đăng thông báo công khai từ đơn vị ngoài AIQS. Nhập tên, chuyên mục, đơn vị tổ chức, nội dung và liên kết HTTPS chính thức. Tải ảnh đại diện, thêm mô tả ảnh và hạn đăng ký nếu có. Chọn ít nhất một bậc học và một khu vực. Chọn cả hai nếu chương trình áp dụng cho cả hai. Kiểm tra thông tin với nguồn trước khi đăng.
 
 Mở [Góc chia sẻ](https://aiqs-portal.davidtuber710.workers.dev/#news/share) để kiểm tra. Hai nhóm bộ lọc áp dụng đồng thời. Bài quá hạn vẫn được lưu trong thư viện và có nhãn đã hết hạn. Dùng Sửa hoặc Gỡ trong danh sách bài quản trị để cập nhật.
+
+## Success Stories
+
+Ban Điều Hành vào /admin → Success Stories, chọn nhánh, nhập tiêu đề, tên hiển thị hoặc bí danh, kết quả và câu chuyện. Có thể thêm ảnh và mô tả ảnh. Chỉ đăng thông tin và ảnh học viên đã đồng ý công khai. Chọn Đăng công khai rồi kiểm tra ở High School Phải “Cool” → Success Stories. Dùng Sửa hoặc Gỡ trong danh sách bài đăng để cập nhật.

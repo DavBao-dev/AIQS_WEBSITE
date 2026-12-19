@@ -147,7 +147,40 @@ function mountRegistration(){
  clockTimer=setInterval(tick,1000)
  tick()
 }
-const cool=()=>intro('High School Phải “Cool”','Think Outside the Prompt · Chương trình ôn thi miễn phí dành cho bạn yêu thích kinh tế vi mô hoặc trí tuệ nhân tạo. Mỗi nhánh gồm 16 buổi, từ 2 đến 2,5 giờ mỗi buổi.',btn(signup,'Đăng ký học')+btn(plan,'Lộ trình học','out','paper'))+registration()+`<section class="wrap block"><h2>Chọn nhánh của bạn</h2>${row('#AP','AP Microeconomics','Từ chi phí cơ hội đến cách thị trường vận hành')}${row('#VOAI','VOAI','Ôn luyện Olympic Trí tuệ nhân tạo qua dữ liệu và mô hình')}</section>`
+const programInfo=()=>`
+<section class="wrap block handbook">
+ <h2>2 “Chất” của chương trình</h2>
+ <div class="qualities">
+  <article><h3><mark>01</mark> Đội ngũ chuyên môn</h3><p>Khi bạn mắc ở một bước giải, giảng viên và trợ giảng sẽ cùng bạn tìm xem vì sao. Đội ngũ có kinh nghiệm thi Olympic, nghiên cứu AI và ứng dụng kinh tế học. Chương trình còn có sự tham gia của TS. Đình Quang Vinh, người có nhiều năm nghiên cứu và giảng dạy về AI.</p></article>
+  <article><h3><mark>02</mark> Môi trường học tập</h3><p>Bạn có thể hỏi cả những điều nằm ngoài đề thi. Học xong một mô hình, mình dùng nó ở đâu? Muốn đi sâu hơn thì bắt đầu từ đâu? Trong 16 buổi, chúng mình cùng giải bài, chia sẻ kinh nghiệm và giúp bạn chọn hướng học tiếp theo.</p></article>
+ </div>
+ <h2>Cố vấn chuyên môn</h2>
+ <div class="advisors">
+  ${[
+   ['advisor-khiem.png','VOAI','Nguyễn Đăng Khiêm','Sinh viên ngành Khoa học dữ liệu và Trí tuệ nhân tạo tại NTU, Singapore. Huy chương Đồng IOAI 2024 và giải Nhất VOAI toàn quốc.'],
+   ['advisor-phuc.png','VOAI','Nguyễn Hồng Phúc','Nhận học bổng Tài năng tinh hoa ngành Khoa học máy tính tại PTIT. Huy chương Bạc Đại số và Đồng Giải tích tại Olympic Toán sinh viên toàn quốc 2026, bảng A.'],
+   ['advisor-hao.jpg','AP Microeconomics','Vũ Đỗ Anh Hào','Tốt nghiệp xuất sắc Trường Đại học Kinh tế, ĐHQG Hà Nội, thuộc nhóm 4% sinh viên có kết quả cao nhất khóa. Từng nghiên cứu chiến lược giao dịch định lượng tại Horizon Sigma.']
+  ].map(([src,track,name,bio])=>`<article><img loading="lazy" src="${src}" alt=""><mark>${track}</mark><h3>${name}</h3><p>${bio}</p></article>`).join('')}
+ </div>
+ <div class="quiz-tour">
+  <div><h2>Hệ thống luyện thi</h2>
+   <p>AI VIETNAM cung cấp nền tảng tự luyện cho học viên nhánh VOAI. Bạn có thể chọn một chủ đề trong lộ trình AI Quiz, làm câu hỏi lý thuyết và bài lập trình, rồi xem số câu đúng và tiến độ để biết phần nào cần ôn lại.</p>
+   <p>Muốn tự luyện ngay trên website AIQS? Bạn có thể vào Practice Lab và chọn bài theo từng buổi học.</p>
+   ${btn('#practice','Vào Practice Lab','right')}
+  </div>
+  <img src="ai-quiz.png" loading="lazy" alt="Lộ trình AI Quiz của AI VIETNAM với các bộ câu hỏi và thanh tiến độ">
+ </div>
+</section>`
+
+const stories=()=>`<section class="wrap block handbook">
+ <h1>Success Stories</h1>
+ <p>Hành trình của học viên High School Phải “Cool”, từ những bài tập đầu tiên đến kết quả các bạn tự hào nhất.</p>
+ ${studentStories.length?studentStories.map(s=>`<article class="student-story">
+   ${s.image?`<img loading="lazy" src="${escapeHtml(s.image)}" alt="${escapeHtml(s.alt)}">`:''}
+   <div><mark>${tracks[s.branch]}</mark><h3>${escapeHtml(s.title)}</h3><strong>${escapeHtml(s.student)} · ${escapeHtml(s.result)}</strong><p>${escapeHtml(s.storyText)}</p></div>
+ </article>`).join(''):`<div class="story-empty"><p>${syncNotice||'Chưa có câu chuyện nào được đăng. Bạn đã tham gia chương trình và muốn kể về hành trình của mình? Hãy nhắn cho AIQS nhé.'}</p>${btn(fb,'Nhắn cho AIQS')}</div>`}
+</section>`
+const cool=()=>intro('High School Phải “Cool”','Cùng AIQS ôn thi VOAI hoặc AP Microeconomics miễn phí ngay từ THPT. Mỗi nhánh gồm 16 buổi học trực tuyến, 2 buổi mỗi tuần, mỗi buổi từ 2 đến 2,5 giờ.',btn(signup,'Đăng ký học')+btn(plan,'Lộ trình học','out','paper'))+registration()+programInfo()+`<section class="wrap block"><h2>Chọn nhánh của bạn</h2>${row('#AP','AP Microeconomics','Từ chi phí cơ hội đến cách thị trường vận hành')}${row('#VOAI','VOAI','Ôn luyện Olympic Trí tuệ nhân tạo qua dữ liệu và mô hình')}</section>`
 const contact=()=>intro('Liên hệ','Bạn cần hỗ trợ học tập hay muốn hợp tác với AIQS? Gửi email cho chúng mình hoặc tham gia nhóm cộng đồng.',btn('mailto:aiqsproject@gmail.com','aiqsproject@gmail.com'))+`<section class="wrap block">${socials()}</section>`
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)')
 function transitionPage(previous){
@@ -211,7 +244,7 @@ function render(){
  const previous=$('.tracks [aria-current]')?.hash
  if(document.querySelector("dialog").open) document.querySelector("dialog").close()
  const hash=location.hash.slice(1),page=['AP','VOAI'].includes(hash)?'library':hash.split('/')[0]
- const pages={practice,theory,library,home,news:renderNewsFeed,cool,contact}
+ const pages={practice,theory,library,home,news:renderNewsFeed,cool,stories,contact}
  $('main').innerHTML=(Object.hasOwn(pages,page)?pages[page]:home)()
  mountRegistration()
  mountHighlights()
@@ -219,7 +252,7 @@ function render(){
  if(page==='theory') loadVisual()
  if(page==='news') mountNews()
  transitionPage(previous)
- const program=['cool','library','theory'].includes(page)
+ const program=['cool','library','theory','stories'].includes(page)
  const topPage=program?'cool':Object.hasOwn(pages,page)?page:'home'
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+topPage))
  $('.program-tabs').hidden=!program
