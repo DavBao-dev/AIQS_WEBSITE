@@ -1,5 +1,6 @@
 // Public data only. Authentication and all mutations stay on the portal routes.
-const portalURL='https://aiqs-portal.davidtuber710.workers.dev'
+const portalURL=location.origin==='https://aiqs.io.vn'?location.origin:'https://aiqs-portal.davidtuber710.workers.dev'
+document.querySelector('footer a[href$="/admin"]').href=portalURL+'/admin'
 const originalPosts=[...newsPosts]
 const originalLessons=[...lessons]
 const fileURL=path=>path?.startsWith('/files/')?portalURL+path:path
