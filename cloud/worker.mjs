@@ -1,3 +1,5 @@
+import {warmups} from './warmups.mjs'
+import {voaiQuizSets} from './voai-module1.mjs'
 import {fromGoogle,googleCookie} from './google.mjs'
 const defaults=[
   {
@@ -190,7 +192,7 @@ async function visibleEntries(db,audience){
  for(const item of defaults)if(!rows.some(row=>row.item.id===item.id))rows.push({item,revision:0})
  return rows.filter(({item})=>!item.removed && (audience==='admin'||
    (audience==='members'?item.kind==='news'&&item.audience==='members':
-   (item.kind==='news'?item.audience==='public':['library','visual','practice','story'].includes(item.kind)))))
+   (item.kind==='news'?item.audience==='public':['library','visual','story'].includes(item.kind)))))
    .map(({item,revision})=>audience==='admin'?{...item,revision}:item)
 }
 async function handler(req,env){
@@ -210,7 +212,7 @@ async function handler(req,env){
    if(!object)return reply('Not found',404)
    return reply(object.body,200,{...(restricted?{'Cross-Origin-Resource-Policy':'same-origin'}:cors),'Content-Type':mime[path.split('.').pop()],'Content-Security-Policy':"sandbox; default-src 'none'"})
  }
- if(read&&['/admin','/admin/','/noi-bo','/noi-bo/'].includes(path))return reply(PORTAL,200,{'Content-Type':'text/html; charset=utf-8','Cross-Origin-Opener-Policy':'same-origin-allow-popups','Referrer-Policy':'strict-origin-when-cross-origin','Content-Security-Policy':"default-src 'none'; script-src 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: https://*.googleusercontent.com; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; frame-ancestors 'none'"})
+ if(read&&['/dang-nhap','/admin','/admin/','/noi-bo','/noi-bo/'].includes(path))return reply(PORTAL,200,{'Content-Type':'text/html; charset=utf-8','Cross-Origin-Opener-Policy':'same-origin-allow-popups','Referrer-Policy':'strict-origin-when-cross-origin','Content-Security-Policy':"default-src 'none'; script-src 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: https://*.googleusercontent.com; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; frame-ancestors 'none'"})
  if(!path.startsWith('/api/'))return reply('Not found',404)
  if(!read)requireThat(req.method==='POST'&&req.headers.get('origin')===origin&&req.headers.get('x-aiqs')==='1',403)
  if(!read&&env.GOOGLE_CLIENT_ID&&(path==='/api/google'||path==='/api/logout')){
@@ -218,6 +220,13 @@ async function handler(req,env){
    const cookie=await googleCookie(req,env.GOOGLE_CLIENT_ID,path==='/api/logout')
    requireThat(cookie,401)
    return json({ok:true},{'Set-Cookie':cookie})
+ }
+ if(read&&path==='/api/practice'){
+   const account=env.GOOGLE_CLIENT_ID&&await fromGoogle(req,env.GOOGLE_CLIENT_ID)
+   requireThat(account,401)
+   const {results}=await db.prepare("SELECT payload FROM entries WHERE json_extract(payload,'$.kind')='practice'").all()
+   const sessions=results.map(row=>JSON.parse(row.payload)).filter(item=>!item.removed)
+   return json({warmups,voaiQuizSets,sessions,uid:account.uid,expires:account.expires})
  }
  const user=await identity(req,env)
  const admin=user.role==='admin'

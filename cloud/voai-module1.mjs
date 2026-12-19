@@ -1,5 +1,5 @@
 // Adapted from OlympicAI_Exercise_Book.pdf, pp. 5–31 (PDF). Quiz 1.7 omits questions 3, 5 and 9.
-const voaiQuizSets=[
+export const voaiQuizSets=[
 {"session":"m1-1","title":"Pandas","questions":[
 ["Với s = pd.Series([10, 20, 30, 40], index=[1, 2, 3, 4]), s.loc[2] trả về gì?",["30","KeyError","20","NaN"],2,"loc chọn theo nhãn. Nhãn 2 ứng với giá trị 20."],
 ["Hai Series có các cặp a=1, b=2, c=3 và b=4, c=5, d=6. Cộng bằng s1.add(s2, fill_value=0) cho kết quả nào theo thứ tự a, b, c, d?",["NaN, 6, 8, NaN","1, 7, 9, 6","1, 6, 8, NaN","1, 6, 8, 6"],3,"Pandas ghép theo nhãn và dùng 0 cho nhãn thiếu. Hai tổng ở giữa là 2 + 4 và 3 + 5."],

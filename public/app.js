@@ -272,7 +272,7 @@ function render(){
  const topPage=program?'cool':Object.hasOwn(pages,page)?page:'home'
  document.querySelectorAll('.nav-menu > a').forEach(a=>a.classList.toggle('active',a.hash==='#'+topPage))
  $('.program-tabs').hidden=!program
- const activeChild=program?'#'+page:page==='practice'?$('.tracks a[aria-current]')?.hash:page==='news'?$('.news-tabs a[aria-current]')?.hash:location.hash
+ const activeChild=program?'#'+page:page==='practice'?(hash.split('/')[1]==='VOAI'?'#practice/VOAI':'#practice/AP'):page==='news'?$('.news-tabs a[aria-current]')?.hash:location.hash
  document.querySelectorAll('.program-tabs a, .nav-panel a').forEach(a=>{
    if(a.hash&&a.hash===activeChild)a.setAttribute('aria-current','page')
    else a.removeAttribute('aria-current')

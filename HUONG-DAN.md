@@ -98,7 +98,7 @@ Gửi đường dẫn Tin nội bộ cho thành viên. Đăng nhập thành côn
 
 Học viên mở [Practice Lab](https://aiqs-portal.davidtuber710.workers.dev/#practice), chọn môn và bộ câu hỏi. Mỗi câu có giải thích sau khi trả lời. Có thể ôn lại câu sai hoặc làm lại toàn bộ. Tiến độ chỉ giữ trong tab hiện tại đến khi tải lại trang. Đáp án được gửi tới trình duyệt để tự học, không dùng để tổ chức thi.
 
-BĐH mở [trang quản trị](https://aiqs-portal.davidtuber710.workers.dev/admin) → Practice Lab. Chọn nhánh và buổi, đặt tiêu đề, nhập từng câu với 4 phương án khác nhau, chọn đáp án đúng và giải thích lý do. Bấm “Thêm câu hỏi” để tiếp tục, sau đó “Đăng công khai”. Mỗi nhánh có một bộ cho mỗi buổi, tối đa 30 câu mỗi bộ. Dùng “Sửa” để bổ sung câu cho buổi đã đăng. Các bộ Khởi động có sẵn trong public/practice.js, độc lập với 16 buổi.
+BĐH mở [trang quản trị](https://aiqs-portal.davidtuber710.workers.dev/admin) → Practice Lab. Chọn nhánh và buổi, đặt tiêu đề, nhập từng câu với 4 phương án khác nhau, chọn đáp án đúng và giải thích lý do. Bấm “Thêm câu hỏi” để tiếp tục, sau đó “Đăng cho người đã đăng nhập”. Mỗi nhánh có một bộ cho mỗi buổi, tối đa 30 câu mỗi bộ. Dùng “Sửa” để bổ sung câu cho buổi đã đăng. Người học cần đăng nhập Google để mở Practice Lab, kể cả khi vào bằng đường dẫn trực tiếp. Các bộ Khởi động có sẵn trong cloud/warmups.mjs, độc lập với 16 buổi.
 
 ## Góc chia sẻ
 

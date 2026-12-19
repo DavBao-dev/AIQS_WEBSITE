@@ -27,7 +27,6 @@ async function syncPublicContent(){
      if(item.kind==='news'&&item.audience==='public')articles.push({...item,image:fileURL(item.image),photos:item.photos?.map(photo=>({...photo,src:fileURL(photo.src)}))})
      else if(item.kind==='story')stories.push({...item,image:fileURL(item.image)})
      else if(item.kind==='library')sessions.push({...item,cover:fileURL(item.cover),links:item.links.map(x=>({...x,url:fileURL(x.url)}))})
-     else if(item.kind==='practice')sessions.push(item)
      else if(item.kind==='visual')sessions.push({...item,file:fileURL(item.file)})
    }
    // Online edits take precedence for the same track and session.
@@ -36,7 +35,7 @@ async function syncPublicContent(){
    window.newsPosts=articles.concat(originalPosts)
    const unchanged=!previousFeed&&!sessions.length&&!location.hash.startsWith('#news')&&!location.hash.startsWith('#stories')
    previousFeed=revision
-   if(!unchanged&&/^#(news|stories|practice|theory|library|AP|VOAI)(\/|$)/.test(location.hash)&&!document.querySelector('dialog[open]'))render()
+   if(!unchanged&&/^#(news|stories|theory|library|AP|VOAI)(\/|$)/.test(location.hash)&&!document.querySelector('dialog[open]'))render()
  }catch{
    syncNotice='Không tải được nội dung. Hãy tải lại trang để thử lại.'
    if(location.hash.startsWith('#stories')||(location.hash.startsWith('#news')&&!newsPosts.length))render()
