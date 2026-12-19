@@ -187,11 +187,9 @@ footer .bar{height:auto;padding:26px 0;gap:18px;flex-wrap:wrap}.lesson{flex-basi
 .feed-sidebar h1{font-size:clamp(58px,5.5vw,78px);line-height:1.02;margin:0 0 42px}
 .feed-sidebar mark{font-size:1em}
 .feed-page svg{stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.feed-links,.feed-social,.timeline{display:grid;gap:8px}
-.feed-links a,.feed-social a,.post-actions a,.post-actions button,.byline,.published,.avatar,.save,.post-actions{display:flex;align-items:center;gap:10px}
-.feed-links a{padding:10px 16px;border-radius:7px;font-weight:700;border:2px solid transparent}
-.feed-links a[aria-current]{background:var(--green);border-color:var(--ink);box-shadow:3px 3px}
-.feed-links a:hover,.feed-social a:hover,.post-actions button:hover,.save:hover{background:#d6ffc3}
+.feed-social,.timeline{display:grid;gap:8px}
+.feed-social a,.post-actions a,.post-actions button,.byline,.published,.avatar,.save,.post-actions{display:flex;align-items:center;gap:10px}
+.feed-social a:hover,.post-actions button:hover,.save:hover{background:#d6ffc3}
 .feed-social{padding-top:20px;margin-top:20px;border-top:1px solid #bbb}
 .feed-social a{padding:9px 12px;font-size:16px;border-radius:6px}
 .feed-social svg:last-child{margin-left:auto;width:17px}
@@ -227,8 +225,6 @@ footer .bar{height:auto;padding:26px 0;gap:18px;flex-wrap:wrap}.lesson{flex-basi
  .feed-page{display:block;width:min(92%,680px);padding-block:28px 50px}
  .feed-sidebar{position:static;margin-bottom:22px}
  .feed-sidebar h1{font-size:clamp(36px,7vw,54px);margin:0 0 24px}
- .feed-links{display:flex;gap:8px}
- .feed-links a{font-size:15px;padding:8px 12px}
  .feed-social{display:flex;flex-wrap:wrap;gap:4px 18px;border:none;padding:0;margin-top:14px}
  .feed-social a{padding:5px 0;gap:5px;font-size:14px}
  .feed-social svg{width:16px;height:16px}
@@ -248,13 +244,9 @@ footer .bar{height:auto;padding:26px 0;gap:18px;flex-wrap:wrap}.lesson{flex-basi
 }
 .inline-photo{display:block;width:calc(100% + 48px);height:auto;margin:15px -24px}
 .inline-photo:last-child{margin-bottom:-19px}
-.feed-links{flex-wrap:wrap}
 @media(max-width:550px){
  .inline-photo{width:calc(100% + 30px);margin:13px -15px}
  .inline-photo:last-child{margin-bottom:-15px}
- .feed-links{gap:5px}
- .feed-links a{font-size:14px;gap:5px;padding:7px 6px}
- .feed-links a svg{width:16px}
 }
 
 .registration{background:var(--ink);color:white;border-bottom:var(--line)}
@@ -277,13 +269,13 @@ footer .bar{height:auto;padding:26px 0;gap:18px;flex-wrap:wrap}.lesson{flex-basi
 
 .dark a.btn.lime{color:var(--ink);margin-top:24px}
 
-.program-tabs:not([hidden]){display:flex;align-items:stretch;justify-content:center;gap:clamp(4px,2vw,32px);background:white;border-bottom:var(--line)}
-.program-tabs a{display:grid;place-items:center;text-align:center;padding:14px clamp(7px,1.6vw,24px);font-size:clamp(13px,1.4vw,17px);font-weight:700;line-height:1.25;transition:background-color .18s}
-.program-tabs a:is(:hover,:focus-visible){background:#dcffce}
-.program-tabs a[aria-current]{background:var(--green);box-shadow:inset 0 -3px var(--ink)}
+:is(.program-tabs,.news-tabs):not([hidden]){display:flex;align-items:stretch;justify-content:center;gap:clamp(4px,2vw,32px);background:white;border-bottom:var(--line)}
+:is(.program-tabs,.news-tabs) a{display:grid;place-items:center;text-align:center;padding:14px clamp(7px,1.6vw,24px);font-size:clamp(13px,1.4vw,17px);font-weight:700;line-height:1.25;transition:background-color .18s}
+:is(.program-tabs,.news-tabs) a:is(:hover,:focus-visible){background:#dcffce}
+:is(.program-tabs,.news-tabs) a[aria-current]{background:var(--green);box-shadow:inset 0 -3px var(--ink)}
 @media(max-width:550px){
  .program-tabs:not([hidden]){display:grid;grid-template-columns:1fr 1.15fr 1.55fr;gap:0}
- .program-tabs a{padding:14px 3px}
+ :is(.program-tabs,.news-tabs) a{padding:14px 3px}
 }
 
 /* Câu chuyện và dấu ấn của cộng đồng */
@@ -363,14 +355,23 @@ dialog.full-photo{width:min(96vw,1480px);padding:12px}
 }
 
 /* News & Feeds · Góc chia sẻ */
-.timeline:has(.op-intro){gap:18px;grid-template-columns:minmax(0,1fr)}
-.op-intro h2{font-size:clamp(32px,3.5vw,50px);margin-bottom:12px}
-.op-intro p{max-width:55ch}
+.news-tabs a{display:flex;gap:8px;justify-content:center;align-items:center}
+.feed-page.share-page{display:block;width:min(90%,1300px);min-height:calc(100vh - 220px)}
+.op-intro h1{font-size:clamp(42px,5vw,72px);margin:0 0 18px}
+.op-intro mark{font-size:inherit}
+.op-intro p{font-size:clamp(16px,1.45vw,20px)}
+.op-controls{display:flex;flex-wrap:wrap;gap:18px 5vw;margin:30px 0;padding:22px 0;border-block:var(--line)}
+@media(max-width:880px){
+ .news-tabs:not([hidden]){gap:0;display:grid;grid-template-columns:1fr 1.2fr .85fr 1fr}
+ .news-tabs a{padding-inline:2px}
+ .news-tabs svg{display:none}
+ .op-controls{margin:22px 0}
+}
 .op-filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px}
 .op-filters strong{width:88px}
 .op-filters button{padding:7px 14px;background:white;border:var(--line);border-radius:7px;font-weight:700;transition:background .2s}
 .op-filters button[aria-pressed=true]{background:var(--green);box-shadow:2px 2px}
-.op-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;padding-top:10px}
+.op-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding-top:10px}
 .op-card:not([hidden]){display:flex;flex-direction:column;overflow-wrap:anywhere}
 .op-card>a{display:block;flex:1}
 .op-card>a:focus-visible{outline-offset:-4px}
@@ -385,11 +386,9 @@ dialog.full-photo{width:min(96vw,1480px);padding:12px}
 .op-card .post-actions{padding:6px 12px}
 .op-empty{text-align:center;background:white;border:var(--line);border-radius:12px;padding:42px 15px;margin-top:12px}
 .op-empty svg{width:56px;height:56px;fill:var(--green);stroke-width:1.2;margin-bottom:12px}
-@media(max-width:620px),(min-width:881px) and (max-width:1050px){
- .feed-links{display:grid;grid-template-columns:1fr 1fr}
- .feed-links a{padding:8px;gap:6px}
+@media(max-width:1020px){.op-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){
  .op-gallery{grid-template-columns:1fr}
  .op-filters strong{width:100%}
  .op-filters button{padding:7px 10px;font-size:14px}
 }
-@media(min-width:881px){.feed-links{grid-template-columns:1fr}}

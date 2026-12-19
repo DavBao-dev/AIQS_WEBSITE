@@ -31,9 +31,9 @@ function opportunityMeta(post){
 }
 function opportunityGallery(posts,saved,empty){
   const filters=[['Bậc học','levels',['Cử nhân','Thạc sĩ']],['Khu vực','regions',['Việt Nam','Ngoài nước']]]
-  return `<div class="op-intro"><h2>Góc chia sẻ</h2>
+  return `<div class="op-intro"><h1>Góc <mark>chia sẻ</mark></h1>
     <p>Thông tin về học bổng, sự kiện, trại hè và các chương trình ngoài AIQS.</p></div>
-    ${filters.map(([name,key,options])=>`<div class="op-filters" role="group" aria-label="${name}" data-key="${key}"><strong>${name}</strong>${['Tất cả',...options].map((label,i)=>`<button aria-pressed="${i===0}" data-filter="${i?label:''}">${label}</button>`).join('')}</div>`).join('')}
+    <div class="op-controls">${filters.map(([name,key,options])=>`<div class="op-filters" role="group" aria-label="${name}" data-key="${key}"><strong>${name}</strong>${['Tất cả',...options].map((label,i)=>`<button aria-pressed="${i===0}" data-filter="${i?label:''}">${label}</button>`).join('')}</div>`).join('')}</div>
     ${posts.length?`<p id="op-none" hidden>Chưa có bài phù hợp với bộ lọc này.</p><div class="op-gallery">${posts.map(post=>`<article class="post op-card" data-category="${escapeHtml(post.category)}" data-post="${escapeHtml(post.id)}">
       <a href="#news/${escapeHtml(post.id)}">
         <img loading="lazy" src="${escapeHtml(post.image)}" alt="${escapeHtml(post.alt)}">
@@ -74,15 +74,18 @@ function renderNewsFeed(){
   const posts=[...newsPosts].sort((a,b)=>b.date.localeCompare(a.date))
     .filter(p=>gallery?!!p.category:onlySaved?saved.has(p.id):id?id===p.id:!p.category)
   const empty=syncNotice || (onlySaved?'Bạn chưa lưu bài nào trên thiết bị này.':id?'Không tìm thấy bài viết.':'Chưa có bài đăng.')
-  return `<section class="feed-page wrap">
-    <aside class="feed-sidebar">
-      <h1>News &amp; <mark>Feeds</mark></h1>
-      <div class="feed-links">
+  const tabs=`<div class="news-tabs" role="navigation" aria-label="News &amp; Feeds">
         <a href="#news" ${!onlySaved&&!sharing?'aria-current="page"':''}>${feedIcon('posts')}Bảng tin</a>
         <a href="#news/share" ${sharing?'aria-current="page"':''}>${feedIcon('compass')}Góc chia sẻ</a>
         <a href="#news/saved" ${onlySaved?'aria-current="page"':''}>${feedIcon('bookmark')}Đã lưu</a>
         <a href="${portalURL}/noi-bo">${feedIcon('lock')}Tin nội bộ</a>
-      </div>
+      </div>`
+  if(gallery)return `${tabs}<section class="feed-page wrap share-page">
+    ${opportunityGallery(posts,saved,syncNotice)}
+  </section>`
+  return `${tabs}<section class="feed-page wrap">
+    <aside class="feed-sidebar">
+      <h1>News &amp; <mark>Feeds</mark></h1>
       <div class="feed-social">
         <a href="${portalURL}/admin">${feedIcon('edit')}Quản trị bài đăng ${icon('out')}</a>
         <a href="${fb}" ${ext(fb)}>${feedIcon('fb')}Facebook AIQS ${icon('out')}</a>
@@ -90,8 +93,8 @@ function renderNewsFeed(){
       </div>
     </aside>
     <div class="timeline">
-      ${gallery?'':sharing?'<a class="back-feed" href="#news/share">← Góc chia sẻ</a>':id&&!onlySaved?'<a class="back-feed" href="#news">← Tất cả bài viết</a>':''}
-      ${gallery?opportunityGallery(posts,saved,syncNotice):posts.map(p=>postCard(p,saved.has(p.id))).join('')||`<p class="empty">${empty}</p>`}
+      ${sharing?'<a class="back-feed" href="#news/share">← Góc chia sẻ</a>':id&&!onlySaved?'<a class="back-feed" href="#news">← Tất cả bài viết</a>':''}
+      ${posts.map(p=>postCard(p,saved.has(p.id))).join('')||`<p class="empty">${empty}</p>`}
     </div>
   </section>`
 }
