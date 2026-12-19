@@ -12,21 +12,29 @@ const warmups={
  ]}
 }
 const attempts=new Map()
-const voaiModuleOne=()=>`<article class="module-preview">
- <div><small>AI VIETNAM · Module 1 · 7 bộ · 74 câu</small>
- <h2>Data Analysis &amp; Machine Learning cơ bản</h2>
- <p>Ôn cách xử lý dữ liệu thiếu trong Pandas, trực quan hóa dữ liệu, tính khoảng cách trong KNN và phân cụm với K-Means.</p></div>
- <div>${btn('https://learning.aivietnam.edu.vn/practice/hoc-ai-quiz/?module=1','Mở AI Quiz')}<small>Đăng nhập trên AI VIETNAM để làm bài.</small></div>
-</article>`
+const moduleSets=track=>track==='VOAI'?voaiQuizSets:[]
+const practiceSets=track=>[{...warmups[track],session:0},...published('practice',track)]
+const findPractice=(track,session)=>[...moduleSets(track),...practiceSets(track)].find(s=>String(s.session)===session)
+const voaiModuleOne=()=>`<section class="voai-module">
+ <small>MODULE 1 · ${voaiQuizSets.length} bộ · ${voaiQuizSets.reduce((n,s)=>n+s.questions.length,0)} câu</small>
+ <h2>Phân tích dữ liệu và học máy cơ bản</h2>
+ <p>Biên tập từ <cite>Sách luyện Olympic AI</cite> của AI VIETNAM (12/2026). AIQS điều chỉnh một số đề và bổ sung lời giải. <a href="https://learning.aivietnam.edu.vn/practice/hoc-ai-quiz/?module=1" target="_blank" rel="noopener">Xem AI Quiz gốc ↗</a></p>
+ ${voaiQuizSets.map((s,i)=>{
+ const attempt=attempts.get('VOAI/'+s.session)
+ const action=!attempt?'Bắt đầu':attempt.position===attempt.ids.length?'Kết quả':'Làm tiếp'
+ return `<a class="module-row" href="#practice/VOAI/${s.session}">
+ <b>1.${i+1}</b><strong>${escapeHtml(s.title)}</strong><small>${s.questions.length} câu</small><span>${action} ${icon('right')}</span></a>`
+ }).join('')}
+ </section><h2>Bài tập khác</h2>`
 function practice(){
  const [,slug,session]=location.hash.split('/')
  const track=Object.hasOwn(tracks,slug)?slug:'AP'
- const sets=[{...warmups[track],session:0},...published('practice',track)]
+ const sets=practiceSets(track)
  const tabs=Object.entries(tracks).map(([k,label])=>`<a href="#practice/${k}" ${k===track?'aria-current="true"':''}>${label}</a>`).join('')
  const links=sets.map(s=>`<a class="drill-link" href="#practice/${track}/${s.session}">
  <small>${s.session?sessionNumber(s.session):'Khởi động'} · ${s.questions.length} câu</small>
  <strong>${escapeHtml(s.title)}</strong><span>Bắt đầu ${icon('out')}</span></a>`).join('')
- const set=sets.find(s=>String(s.session)===session)
+ const set=findPractice(track,session)
  const intro=`<p class="lab-lead">Kho bài tập tự luyện. Chọn một bộ câu hỏi, xem giải thích sau mỗi lần trả lời và luyện lại những câu còn sai.</p>`
  return `<section class="wrap theory lab"><div class="theory-top"><h1>Practice <mark>Lab</mark></h1><div class="tracks">${tabs}</div></div>
  ${set?`<a class="lab-back" href="#practice/${track}">← Tất cả bài tập</a><h2>${escapeHtml(set.title)}</h2><div id="exercise"></div>`:
@@ -38,7 +46,7 @@ function mountPractice(){
  if(!host)return
  const [,slug,session]=location.hash.split('/')
  const track=Object.hasOwn(tracks,slug)?slug:'AP'
- const questions=(session==='0'?warmups[track]:published('practice',track).find(x=>String(x.session)===session)).questions
+ const questions=findPractice(track,session).questions
  const key=track+'/'+session
  const version=JSON.stringify(questions)
  const start=ids=>{
