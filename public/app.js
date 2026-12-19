@@ -270,10 +270,11 @@ function render(){
  transitionPage(previous)
  const program=['cool','library','theory','stories'].includes(page)
  const topPage=program?'cool':Object.hasOwn(pages,page)?page:'home'
- document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+topPage))
+ document.querySelectorAll('.nav-menu > a').forEach(a=>a.classList.toggle('active',a.hash==='#'+topPage))
  $('.program-tabs').hidden=!program
- document.querySelectorAll('.program-tabs a, #program-links a').forEach(a=>{
-   if(a.hash==='#'+page)a.setAttribute('aria-current','page')
+ const activeChild=program?'#'+page:page==='practice'?$('.tracks a[aria-current]')?.hash:page==='news'?$('.news-tabs a[aria-current]')?.hash:location.hash
+ document.querySelectorAll('.program-tabs a, .nav-panel a').forEach(a=>{
+   if(a.hash&&a.hash===activeChild)a.setAttribute('aria-current','page')
    else a.removeAttribute('aria-current')
  })
  document.querySelectorAll('.tools button').forEach((b,i)=>b.onclick=()=>{const rail=b.parentNode.nextElementSibling;if(!rail.firstElementChild)return;rail.scrollBy({left:(rail.firstElementChild.offsetWidth+20)*(i%2?1:-1),behavior:reduceMotion.matches?'instant':'smooth'})})
@@ -303,34 +304,58 @@ function render(){
    $('dialog article').append(a)
  }
  $('dialog').showModal()})
- if(['about','dau-an','AP','VOAI'].includes(hash))document.getElementById(hash).scrollIntoView({behavior:reduceMotion.matches?'instant':'smooth'})
+ if(['about','dau-an','missions-title','compass-title','album-title','AP','VOAI'].includes(hash))document.getElementById(hash).scrollIntoView({behavior:reduceMotion.matches?'instant':'smooth'})
  else scrollTo(0,0)
 }
-const programMenu=$('.program-menu'),programToggle=$('.program-toggle'),programLinks=$('#program-links')
-$('.program-panel').innerHTML=$('.program-tabs').innerHTML
-function showProgram(open){
- programLinks.hidden=!open
- programToggle.setAttribute('aria-expanded',String(open))
+const menus={
+ home:[['#about','AIQS Project là gì?'],['#compass-title','Kim chỉ nam'],['#missions-title','Ba sứ mệnh'],['#dau-an','Dấu ấn hoạt động'],['#album-title','Góc ảnh AIQS']],
+ cool:Array.from(document.querySelectorAll('.program-tabs a'),a=>[a.hash,a.textContent]),
+ practice:Object.entries(tracks).map(([key,label])=>['#practice/'+key,label]),
+ news:[['#news','Bảng tin'],['#news/share','Góc chia sẻ'],['#news/saved','Đã lưu'],[portalURL+'/noi-bo','Tin nội bộ']]
 }
-programMenu.onpointerenter=e=>{if(e.pointerType==='mouse')showProgram(true)}
-programMenu.onpointerleave=e=>{if(e.pointerType==='mouse'&&!programLinks.contains(document.activeElement))showProgram(false)}
-programToggle.onclick=()=>showProgram(programLinks.hidden)
-programMenu.onfocusout=e=>{if(!programMenu.contains(e.relatedTarget))showProgram(false)}
-programMenu.onkeydown=e=>{
- if(e.key==='Escape'&&!programLinks.hidden){
-   e.stopPropagation()
-   showProgram(false)
-   programToggle.focus()
+let currentMenu=null
+function closeMenu(){
+ if(!currentMenu)return
+ currentMenu.querySelector('.nav-links').hidden=true
+ currentMenu.querySelector('button').setAttribute('aria-expanded','false')
+ currentMenu=null
+}
+for(const link of document.querySelectorAll('#nav > a')){
+ const key=link.hash.slice(1)
+ const menu=document.createElement('div')
+ menu.className='nav-menu'
+ link.replaceWith(menu)
+ menu.append(link)
+ menu.insertAdjacentHTML('beforeend',`<button class="nav-toggle" aria-label="Các mục của ${escapeHtml(link.textContent)}" aria-expanded="false" aria-controls="${key}-links"></button>
+ <div class="nav-links" id="${key}-links" hidden><div class="nav-panel">${menus[key].map(([url,label])=>`<a href="${url}">${escapeHtml(label)}</a>`).join('')}</div></div>`)
+ const toggle=menu.querySelector('button'),links=menu.querySelector('.nav-links')
+ function openMenu(){
+   if(currentMenu===menu)return
+   closeMenu()
+   currentMenu=menu
+   links.hidden=false
+   toggle.setAttribute('aria-expanded','true')
  }
- if(e.key==='ArrowDown'&&e.target===programToggle){
-   e.preventDefault()
-   showProgram(true)
-   programLinks.querySelector('a').focus()
+ menu.onpointerenter=e=>{if(e.pointerType==='mouse')openMenu()}
+ menu.onpointerleave=e=>{if(e.pointerType==='mouse'&&currentMenu===menu&&!links.contains(document.activeElement))closeMenu()}
+ toggle.onclick=()=>links.hidden?openMenu():closeMenu()
+ menu.onfocusout=e=>{if(currentMenu===menu&&!menu.contains(e.relatedTarget))closeMenu()}
+ menu.onkeydown=e=>{
+   if(e.key==='Escape'&&!links.hidden){
+     e.stopPropagation()
+     closeMenu()
+     toggle.focus()
+   }
+   if(e.key==='ArrowDown'&&e.target===toggle){
+     e.preventDefault()
+     openMenu()
+     links.querySelector('a').focus()
+   }
  }
 }
-document.addEventListener('pointerdown',e=>{if(!programMenu.contains(e.target))showProgram(false)})
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#nav'))closeMenu()})
 $('.menu').onclick=()=>{
- showProgram(false)
+ closeMenu()
  const open=$('nav').classList.toggle('open')
  $('.menu').setAttribute('aria-expanded',open)
  $('.menu').textContent=open?'×':'☰'
@@ -343,7 +368,7 @@ document.addEventListener('keydown',e=>{
 })
 $('header').onclick=e=>{
  if(!e.target.closest('a'))return
- showProgram(false)
+ closeMenu()
  if($('nav').classList.contains('open'))$('.menu').click()
 }
 $('i').outerHTML=icon('out')
