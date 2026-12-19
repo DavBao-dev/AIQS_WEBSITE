@@ -306,3 +306,32 @@ footer .bar{height:auto;padding:26px 0;gap:18px;flex-wrap:wrap}.lesson{flex-basi
  .impact-stats dd{grid-area:1/1;justify-self:start;margin:0;font-size:52px}
  .impact-note h3{font-size:23px}
 }
+
+.compass,.academic-pair{display:grid;grid-template-columns:1fr 1fr;gap:6vw}
+.compass ol{padding:0;list-style:none;margin:28px 0 0;counter-reset:point}
+.compass li{counter-increment:point;position:relative;border-top:var(--line);padding:16px 0 16px 46px}
+.compass li:before{content:counter(point,decimal-leading-zero);position:absolute;left:0;background:var(--green);padding:0 5px;font-weight:bold}
+.compass a{text-decoration:underline}
+.academic-pair h3{color:var(--green);line-height:1.2;margin-bottom:16px}
+.album-controls,.highlight-card span{display:flex;align-items:center;gap:12px}
+.album-controls{margin:34px 0 18px}
+.album-controls h3{margin:0 auto 0 0}
+.album-controls button{font-size:24px;line-height:1;width:44px;height:44px;background:var(--green);border:var(--line);border-radius:50%}
+.album-controls button:disabled{background:transparent;opacity:.4;cursor:default}
+.highlight-rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 22px;scrollbar-width:thin;scrollbar-color:var(--ink) #ddd;margin-bottom:12px}
+.highlight-card{scroll-snap-align:start;flex:0 0 39%;display:flex;flex-direction:column;text-align:left;line-height:1.35;font-size:clamp(18px,1.6vw,24px);font-weight:bold;letter-spacing:-.03em;min-width:0}
+.highlight-card img{width:100%;aspect-ratio:1.6;object-fit:contain;object-position:top;border:var(--line);border-radius:10px;background:white}
+.highlight-card:first-child img{background:#101010;object-position:center}
+.highlight-card:nth-child(n+3) img{object-fit:cover}
+.highlight-card span{margin:12px 0 8px;justify-content:space-between;width:100%}
+.highlight-card small{background:var(--green);padding:3px 7px}
+.highlight-card:is(:hover,:focus-visible) img{box-shadow:3px 3px var(--ink)}
+.highlight-card:focus-visible{outline-offset:-2px}
+dialog.full-photo{width:min(96vw,1480px);padding:12px}
+.full-photo article img{display:block;max-width:100%;max-height:78vh;margin:auto;clear:both}
+@media(max-width:800px){
+ .compass,.academic-pair{grid-template-columns:1fr;gap:24px}
+ .highlight-card{flex-basis:82%}
+ .highlight-rail{gap:14px}
+ .album-controls h3{font-size:22px}
+}

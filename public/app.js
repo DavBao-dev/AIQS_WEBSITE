@@ -28,8 +28,34 @@ const home=()=>`<section class="hero"><div class="wrap heroGrid">
     <h3>Câu chuyện hoạt động</h3>
     <p>Còn học cấp ba thì có thể nghiên cứu AI đến đâu? Đó là một trong những câu hỏi khiến chúng mình lập AIQS vào tháng 6/2026. Chúng mình muốn tìm hiểu cách dùng AI trong tài chính và cách tự kiểm chứng lời giải do AI đưa ra.</p>
     <p>Chúng mình mang những câu hỏi ấy đến các buổi seminar để cùng trao đổi. Từ đó, các nhóm thử sức với những đề tài ứng dụng AI trong tài chính, đầu tư và y khoa.</p>
-    <h3>Sứ mệnh phát triển</h3>
-    <p>Chúng mình muốn bất kỳ bạn học sinh nào cũng có thể bắt đầu học AI và kinh tế, dù điều kiện tài chính ra sao. Với <a href="#cool">High School Phải “Cool”</a>, bạn có thể học miễn phí, tự thử các mô phỏng và trao đổi cách giải với bạn bè.</p>
+    <h3>Tầm nhìn</h3>
+    <p>AIQS hướng tới một cộng đồng học AI dành cho học sinh THPT, nơi mỗi thế hệ chia sẻ kinh nghiệm với các bạn đến sau. Chúng mình rèn tư duy qua việc trình bày và phản biện, rồi mang kiến thức từ seminar vào dự án thực tế.</p>
+  </div>
+</div></section>
+<section class="wrap block compass">
+  <div>
+    <h2>Kim chỉ nam <em aria-hidden="true">✳</em></h2>
+    <ol>
+      <li>Làm sao để học sâu và bắt đầu nghiên cứu AI ngay từ cấp ba?</li>
+      <li>Chúng mình có thể ứng dụng AI trong tài chính để tạo thu nhập và khởi nghiệp như thế nào?</li>
+      <li>Khi dùng AI, làm sao để vẫn suy nghĩ độc lập và biết phản biện?</li>
+      <li>Làm thế nào để điều kiện kinh tế gia đình không giới hạn cơ hội học tập của mỗi bạn?</li>
+    </ol>
+  </div>
+  <div>
+    <h2>Ba sứ mệnh</h2>
+    <ol>
+      <li><strong>Cùng tìm ra con đường.</strong> Khi AI thay đổi từng ngày, chúng mình cùng thử nghiệm và tìm cách dùng AI có ích cho việc học và công việc sau này.</li>
+      <li><strong>Thu hẹp khoảng cách tiếp cận AI.</strong> Qua <a href="#cool">High School Phải “Cool”</a>, học sinh THPT có thể tham gia lớp học và sử dụng học liệu miễn phí.</li>
+      <li><strong>Trau dồi tư duy.</strong> Chúng mình chia sẻ kiến thức, cơ hội và kinh nghiệm, cùng đặt câu hỏi và kiểm chứng cách làm của nhau.</li>
+    </ol>
+  </div>
+</section>
+<section class="dark academics"><div class="wrap block">
+  <h2>Hoạt động học thuật <em aria-hidden="true">✳</em></h2>
+  <div class="academic-pair">
+    <div><h3>01 · Seminar</h3><p>Mỗi nhóm trình bày một chủ đề để các thành viên cùng thảo luận và phản biện. Chẳng hạn, cây quyết định phân loại hồ sơ vay vốn ra sao? Chính sách tiền tệ tác động thế nào đến thị trường cổ phiếu?</p></div>
+    <div><h3>02 · Thực hiện các project thực tế</h3><p>Các nhóm chọn một bài toán, xử lý dữ liệu, thử mô hình rồi viết báo cáo. Có nhóm ước lượng giá nhà từ vị trí và đặc điểm căn nhà, có nhóm nghiên cứu cách nhận diện bệnh tim bằng học máy.</p></div>
   </div>
 </div></section>
 <section id="dau-an" class="wrap block impact" aria-labelledby="impact-title">
@@ -39,6 +65,16 @@ const home=()=>`<section class="hero"><div class="wrap heroGrid">
     <div><dt>Buổi seminar đã tổ chức</dt><dd>6+</dd></div>
     <div><dt>Đề tài ứng dụng AI</dt><dd>4</dd></div>
   </dl>
+  <div class="album-controls">
+    <h3 id="album-title">Góc ảnh AIQS</h3>
+    <button aria-label="Ảnh trước">←</button><button aria-label="Ảnh tiếp theo">→</button>
+  </div>
+  <div class="highlight-rail" role="region" aria-labelledby="album-title">
+    ${highlights.map(([file,kind,title],i)=>`<button class="highlight-card" aria-label="Phóng to ảnh · ${title}">
+      <img src="impact-${file}.png" alt="" loading="lazy">
+      <span><small>0${i+1} / ${kind}</small>${icon('out')}</span>${title}
+    </button>`).join('')}
+  </div>
   <div class="impact-note">
     <h3>Nghiên cứu và giải thưởng</h3>
     <p>Các thành viên AIQS đã trình bày <strong>1 bài báo</strong> tại Hội nghị quốc tế SoICT và giành <strong>2 giải Nhất</strong> tại hội thi sáng tạo toàn quốc trong lĩnh vực AI.</p>
@@ -108,6 +144,46 @@ function transitionPage(previous){
      {duration:240,easing:'cubic-bezier(.2,.75,.25,1)'})
  }
 }
+const highlights=[
+  ['seminar','Seminar','Sáu buổi trình bày và thảo luận của AIQS năm 2026'],
+  ['challenge','Giải thưởng','Đội của Phan Xuân Khoa giành giải Nhất HCMC AI Challenge 2026'],
+  ['housing','Dự án','Ước lượng giá nhà ở Việt Nam từ vị trí và đặc điểm căn nhà'],
+  ['heart','Dự án','Nghiên cứu nhận diện bệnh tim bằng các mô hình học máy dạng cây'],
+  ['stock','Dự án','Dự báo tỷ suất lợi nhuận cổ phiếu FPT bằng chuỗi thời gian và biến vĩ mô'],
+  ['portfolio','Dự án','Các bước phân tích và tối ưu hóa danh mục đầu tư']
+]
+function mountHighlights(){
+ const rail=$('.highlight-rail')
+ if(!rail)return
+ const [prev,next]=document.querySelectorAll('.album-controls button')
+ const state=()=>{
+   prev.disabled=rail.scrollLeft<=5
+   next.disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-2
+ }
+ function move(direction){
+   rail.scrollBy({left:direction*(rail.children[1].offsetLeft-rail.children[0].offsetLeft),behavior:reduceMotion.matches?'instant':'smooth'})
+ }
+ prev.onclick=()=>move(-1)
+ next.onclick=()=>move(1)
+ rail.onscroll=state
+ rail.onkeydown=e=>{
+   if(['ArrowLeft','ArrowRight'].includes(e.key)){
+     e.preventDefault()
+     move(e.key==='ArrowLeft'?-1:1)
+   }
+ }
+ state()
+ rail.querySelectorAll('button').forEach(button=>button.onclick=()=>{
+   const modal=$('dialog')
+   const photo=button.querySelector('img').cloneNode()
+   photo.loading='eager'
+   photo.alt=button.innerText
+   $('dialog article').replaceChildren(photo)
+   modal.classList.add('full-photo')
+   modal.addEventListener('close',()=>modal.classList.remove('full-photo'),{once:true})
+   modal.showModal()
+ })
+}
 function render(){
  const previous=$('.tracks [aria-current]')?.hash
  if(document.querySelector("dialog").open) document.querySelector("dialog").close()
@@ -115,6 +191,7 @@ function render(){
  const pages={theory,library,home,news:renderNewsFeed,cool,contact}
  $('main').innerHTML=(Object.hasOwn(pages,page)?pages[page]:home)()
  mountRegistration()
+ mountHighlights()
  if(page==='theory') loadVisual()
  if(page==='news') mountNews()
  transitionPage(previous)
