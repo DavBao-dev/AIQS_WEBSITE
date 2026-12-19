@@ -7,8 +7,9 @@ async function mountPractice(){
  const current=()=>gate.isConnected&&location.hash===target
  clearTimeout(labTimer)
  labData=null
- if(location.origin!==portalURL){
-   location.replace(portalURL+'/'+target)
+ const practiceOrigin='https://aiqs.io.vn'
+ if(location.origin!==practiceOrigin){
+   location.replace(practiceOrigin+'/'+target)
    return
  }
  try{
