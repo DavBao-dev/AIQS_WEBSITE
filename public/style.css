@@ -299,11 +299,29 @@ footer .bar{height:auto;padding:26px 0;gap:18px;flex-wrap:wrap}.lesson{flex-basi
  .impact-note h3{font-size:23px}
 }
 
-.compass,.academic-pair{display:grid;grid-template-columns:1fr 1fr;gap:6vw}
-.compass ol{padding:0;list-style:none;margin:28px 0 0;counter-reset:point}
-.compass li{counter-increment:point;position:relative;border-top:var(--line);padding:16px 0 16px 46px}
-.compass li:before{content:counter(point,decimal-leading-zero);position:absolute;left:0;background:var(--green);padding:0 5px;font-weight:bold}
-.compass a{text-decoration:underline}
+.academic-pair{display:grid;grid-template-columns:1fr 1fr;gap:6vw}
+.compass ol,.mission-pair,.imo-line{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(40px,7vw,100px)}
+.compass ol{padding:0;list-style:none;margin:32px 0 0;counter-reset:point}
+.compass li{counter-increment:point;display:flex;align-items:baseline;gap:18px;border-top:var(--line);padding:24px 0;font-size:clamp(18px,1.6vw,23px);line-height:1.4;font-weight:600;letter-spacing:-.025em}
+.compass li:before,.missions h3 span{background:var(--green);padding:1px 7px;font-size:18px;font-weight:700;line-height:1.45;letter-spacing:0}
+.compass li:before{content:counter(point,decimal-leading-zero)}
+.missions{background:white;border-top:var(--line)}
+.missions a{text-decoration:underline;text-underline-offset:3px}
+.missions h3{display:flex;align-items:baseline;gap:14px;line-height:1.25;font-size:clamp(22px,2vw,30px);margin:0 0 16px}
+.missions .block>h3,.mission-rest{border-top:var(--line);padding-top:28px;margin-top:36px}
+.imo-line{position:relative;margin:28px 0}
+.imo-line h4{font-size:clamp(25px,2.4vw,36px);letter-spacing:-.045em;margin:0 0 8px}
+.imo-line>span{position:absolute;top:0;left:50%;transform:translateX(-50%);font-size:42px;line-height:1.1}
+.mission-question{background:var(--green);padding:clamp(22px,3vw,44px);margin:32px 0;border:var(--line);border-radius:12px;box-shadow:4px 4px var(--ink)}
+.mission-question strong{display:block;max-width:52ch;font-size:clamp(23px,2.6vw,38px);line-height:1.22;letter-spacing:-.04em;margin-top:10px;text-wrap:balance}
+@media(max-width:800px){
+ .compass ol,.mission-pair,.imo-line{grid-template-columns:1fr}
+ .compass li{padding:18px 0;gap:12px}
+ .mission-pair{gap:20px}
+ .imo-line>span{position:static;transform:rotate(90deg);width:fit-content;margin:10px 0;font-size:32px}
+ .mission-rest>div+div{border-top:var(--line);padding-top:22px}
+ .mission-question{margin:24px 0}
+}
 .academic-pair h3{color:var(--green);line-height:1.2;margin-bottom:16px}
 .album-controls,.highlight-card span{display:flex;align-items:center;gap:12px}
 .album-controls{margin:34px 0 18px}
@@ -322,7 +340,7 @@ footer .bar{height:auto;padding:26px 0;gap:18px;flex-wrap:wrap}.lesson{flex-basi
 dialog.full-photo{width:min(96vw,1480px);padding:12px}
 .full-photo article img{display:block;max-width:100%;max-height:78vh;margin:auto;clear:both}
 @media(max-width:800px){
- .compass,.academic-pair{grid-template-columns:1fr;gap:24px}
+ .academic-pair{grid-template-columns:1fr;gap:24px}
  .highlight-card{flex-basis:82%}
  .highlight-rail{gap:14px}
  .album-controls h3{font-size:22px}

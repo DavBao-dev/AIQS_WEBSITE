@@ -32,27 +32,42 @@ const home=()=>`<section class="hero"><div class="wrap heroGrid">
     <p>AIQS hướng tới một cộng đồng học AI dành cho học sinh THPT, nơi mỗi thế hệ chia sẻ kinh nghiệm với các bạn đến sau. Chúng mình rèn tư duy qua việc trình bày và phản biện, rồi mang kiến thức từ seminar vào dự án thực tế.</p>
   </div>
 </div></section>
-<section class="wrap block compass">
-  <div>
-    <h2>Kim chỉ nam <em aria-hidden="true">✳</em></h2>
-    <ol>
-      <li>Làm sao để học sâu và bắt đầu nghiên cứu AI ngay từ cấp ba?</li>
-      <li>Chúng mình có thể ứng dụng AI trong tài chính để tạo thu nhập và khởi nghiệp như thế nào?</li>
-      <li>Khi dùng AI, làm sao để vẫn suy nghĩ độc lập và biết phản biện?</li>
-      <li>Làm thế nào để điều kiện kinh tế gia đình không giới hạn cơ hội học tập của mỗi bạn?</li>
-    </ol>
-  </div>
-  <div>
-    <h2>Ba sứ mệnh</h2>
-    <ol>
-      <li><strong>Cùng tìm ra con đường.</strong> Thử tưởng tượng bạn vừa thi xong lớp 9. Mùa hè năm ấy, tại kỳ Olympic Toán quốc tế (IMO) 2024, hai hệ thống AI của Google DeepMind cùng giải được 4 trong 6 bài, đạt mức điểm huy chương Bạc.
-        <p style="margin-top:1em">Một năm sau, bạn vừa học xong lớp 10. Ở kỳ IMO 2025, một phiên bản Gemini Deep Think đã đọc đề trực tiếp, viết lời giải trọn vẹn cho 5 trong 6 bài và <a href="https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/" target="_blank" rel="noopener noreferrer">đạt mức điểm huy chương Vàng</a> trong thời gian quy định.</p>
-        <p style="margin-top:1em">Bạn vẫn còn hai năm nữa mới tốt nghiệp. <strong>Đến lúc ấy, AI sẽ làm được những gì? Và ngay từ tối nay, khi ngồi vào bàn học, bạn sẽ chọn học gì, học như thế nào?</strong></p>
-        <p style="margin-top:1em">Thật lòng mà nói, chúng mình cũng đang loay hoay với những câu hỏi ấy. Bạn đã bao giờ đọc lời giải của AI, thấy bước nào cũng hợp lý, nhưng đến khi bạn cùng bàn hỏi “Sao ở đây lại được phép làm thế?” thì bỗng khựng lại chưa?</p>
-        <p style="margin-top:1em">Đó là lý do chúng mình muốn rủ bạn cùng tìm câu trả lời ở AIQS. Bạn có thể mang chính bước giải còn vướng ấy đến một buổi seminar. Biết đâu người ngồi cạnh sẽ tìm ra một phản ví dụ, còn bạn lại nghĩ ra cách kiểm tra mà cả nhóm chưa từng thử.</p></li>
-      <li><strong>Thu hẹp khoảng cách tiếp cận AI.</strong> Qua <a href="#cool">High School Phải “Cool”</a>, học sinh THPT có thể tham gia lớp học và sử dụng học liệu miễn phí.</li>
-      <li><strong>Trau dồi tư duy.</strong> Chúng mình chia sẻ kiến thức, cơ hội và kinh nghiệm, cùng đặt câu hỏi và kiểm chứng cách làm của nhau.</li>
-    </ol>
+<section class="wrap block compass" aria-labelledby="compass-title">
+  <h2 id="compass-title">Kim chỉ nam <em aria-hidden="true">✳</em></h2>
+  <ol>
+    <li>Làm sao để học sâu và bắt đầu nghiên cứu AI ngay từ cấp ba?</li>
+    <li>Chúng mình có thể ứng dụng AI trong tài chính để tạo thu nhập và khởi nghiệp như thế nào?</li>
+    <li>Khi dùng AI, làm sao để vẫn suy nghĩ độc lập và biết phản biện?</li>
+    <li>Làm thế nào để điều kiện kinh tế gia đình không giới hạn cơ hội học tập của mỗi bạn?</li>
+  </ol>
+</section>
+<section class="missions" aria-labelledby="missions-title">
+  <div class="wrap block">
+    <h2 id="missions-title">Ba sứ mệnh</h2>
+    <h3><span>01</span> Cùng tìm ra con đường</h3>
+    <div class="imo-line">
+      <div>
+        <h4>IMO 2024</h4>
+        <p>Thử tưởng tượng bạn vừa thi xong lớp 9. Mùa hè năm ấy, tại kỳ Olympic Toán quốc tế (IMO), hai hệ thống AI của Google DeepMind cùng giải được <strong>4 trong 6 bài</strong>, đạt mức điểm huy chương Bạc.</p>
+      </div>
+      <span aria-hidden="true">→</span>
+      <div>
+        <h4>IMO 2025</h4>
+        <p>Một năm sau, bạn vừa học xong lớp 10. Một phiên bản Gemini Deep Think đã đọc đề trực tiếp, viết lời giải trọn vẹn cho <strong>5 trong 6 bài</strong> và <a href="https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/" target="_blank" rel="noopener noreferrer">đạt mức điểm huy chương Vàng</a> trong thời gian quy định.</p>
+      </div>
+    </div>
+    <div class="mission-question">
+      <p>Bạn vẫn còn hai năm nữa mới tốt nghiệp.</p>
+      <strong>Đến lúc ấy, AI sẽ làm được những gì? Và ngay từ tối nay, khi ngồi vào bàn học, bạn sẽ chọn học gì, học như thế nào?</strong>
+    </div>
+    <div class="mission-pair">
+      <p>Thật lòng mà nói, chúng mình cũng đang loay hoay với những câu hỏi ấy. Bạn đã bao giờ đọc lời giải của AI, thấy bước nào cũng hợp lý, nhưng đến khi bạn cùng bàn hỏi “Sao ở đây lại được phép làm thế?” thì bỗng khựng lại chưa?</p>
+      <p>Đó là lý do chúng mình muốn rủ bạn cùng tìm câu trả lời ở AIQS. Bạn có thể mang chính bước giải còn vướng ấy đến một buổi seminar. Biết đâu người ngồi cạnh sẽ tìm ra một phản ví dụ, còn bạn lại nghĩ ra cách kiểm tra mà cả nhóm chưa từng thử.</p>
+    </div>
+    <div class="mission-pair mission-rest">
+      <div><h3><span>02</span> Thu hẹp khoảng cách tiếp cận AI</h3><p>Qua <a href="#cool">High School Phải “Cool”</a>, học sinh THPT có thể tham gia lớp học và sử dụng học liệu miễn phí.</p></div>
+      <div><h3><span>03</span> Trau dồi tư duy</h3><p>Chúng mình chia sẻ kiến thức, cơ hội và kinh nghiệm, cùng đặt câu hỏi và kiểm chứng cách làm của nhau.</p></div>
+    </div>
   </div>
 </section>
 <section class="dark academics"><div class="wrap block">
