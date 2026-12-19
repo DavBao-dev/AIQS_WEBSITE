@@ -285,3 +285,24 @@ footer .bar{height:auto;padding:26px 0;gap:18px;flex-wrap:wrap}.lesson{flex-basi
  .program-tabs:not([hidden]){display:grid;grid-template-columns:1fr 1.15fr 1.55fr;gap:0}
  .program-tabs a{padding:14px 3px}
 }
+
+/* Câu chuyện và dấu ấn của cộng đồng */
+.impact-link{margin-top:24px}
+.story p+p{margin-top:14px}
+.story a{text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.impact-stats{display:grid;grid-template-columns:repeat(3,1fr);margin:36px 0 0;border-block:var(--line);padding:30px 0}
+.impact-stats div{display:flex;flex-direction:column-reverse;justify-content:flex-end;align-items:flex-start;padding:0 3vw}
+.impact-stats div:first-child{padding-left:0}
+.impact-stats div+div{border-left:var(--line)}
+.impact-stats dd{margin:0 0 16px;font-size:clamp(64px,7.7vw,114px);letter-spacing:-.07em;font-weight:700;line-height:1;background:linear-gradient(transparent 62%,var(--green) 62%);padding-right:.1em}
+.impact-stats dt{font-size:clamp(18px,1.5vw,23px);line-height:1.3;font-weight:700;letter-spacing:-.03em}
+.impact-note{display:grid;grid-template-columns:38% 1fr;gap:24px;padding:26px 0;border-bottom:var(--line)}
+.impact-note h3{margin:0;line-height:1.2}
+@media(max-width:720px){
+ .impact-note,.impact-stats{grid-template-columns:1fr;gap:12px}
+ .impact-stats{margin-top:24px;padding:18px 0}
+ .impact-stats div{display:grid;grid-template-columns:100px 1fr;align-items:center;gap:14px;padding:6px 0}
+ .impact-stats div+div{border:0}
+ .impact-stats dd{grid-area:1/1;justify-self:start;margin:0;font-size:52px}
+ .impact-note h3{font-size:23px}
+}

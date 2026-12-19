@@ -21,7 +21,33 @@ const home=()=>`<section class="hero"><div class="wrap heroGrid">
 <section class="wrap block"><h2>Khám phá AIQS <em>✳</em></h2><div class="features">${[['library','Kho học liệu','book'],['theory','Interactive Theory','plot'],['cool','Tham gia lớp học','class'],['news','Hoạt động đang diễn ra','news']].map(([href,name,pic],i)=>`<a href="#${href}"><small>[ 0${i+1} ]</small>${icon('out')}<div class="pic ${pic}">${pic==="plot"?clickSymbol:""}</div>${name}</a>`).join('')}</div></section>
 <section class="dark"><div class="wrap block"><h2>High School Phải “Cool”</h2><a class="btn lime" href="#cool">Xem chương trình ↗</a><div class="stats"><div><strong>02</strong>nhánh học tập</div><div><strong>16</strong>buổi mỗi nhánh</div><div><strong>100%</strong>miễn học phí</div></div></div></section>${registration()}
 <section class="wrap block split"><h2>Nền tảng<br>hoạt động <em>✳</em></h2><div>${socials()}</div></section>
-<section id="about"><div class="wrap block split"><h2>AIQS Project là gì?</h2><div><p>The High School AIQS Project là cộng đồng nơi học sinh và sinh viên cùng học AI, kinh tế và tài chính qua seminar, thảo luận và dự án.</p><h3>Câu chuyện ra đời</h3><p>AIQS ra đời vào tháng 6/2026 từ mong muốn có một nhóm bạn cùng học. Khi gặp một bài toán khó, chúng mình có thể mang lời giải ra bàn, hỏi lại từng giả định và thử cách làm khác.</p><h3>Sứ mệnh phát triển</h3><p>Chúng mình muốn các bạn học sinh có thể tiếp cận học liệu miễn phí, tự kiểm chứng câu trả lời và dùng những gì đã học để giải quyết vấn đề quanh mình.</p></div></div></section>`
+<section id="about"><div class="wrap block split">
+  <div><h2>AIQS Project là gì?</h2><a class="btn paper impact-link" href="#dau-an">Dấu ấn hoạt động ${icon('down')}</a></div>
+  <div class="story">
+    <p>The High School AIQS Project là cộng đồng học sinh và sinh viên cùng tìm hiểu trí tuệ nhân tạo, kinh tế và tài chính qua các buổi thảo luận và dự án nghiên cứu.</p>
+    <h3>Câu chuyện hoạt động</h3>
+    <p>Còn học cấp ba thì có thể nghiên cứu AI đến đâu? Đó là một trong những câu hỏi khiến chúng mình lập AIQS vào tháng 6/2026. Chúng mình muốn tìm hiểu cách dùng AI trong tài chính và cách tự kiểm chứng lời giải do AI đưa ra.</p>
+    <p>Chúng mình mang những câu hỏi ấy đến các buổi seminar để cùng trao đổi. Từ đó, các nhóm thử sức với những đề tài ứng dụng AI trong tài chính, đầu tư và y khoa.</p>
+    <h3>Sứ mệnh phát triển</h3>
+    <p>Chúng mình muốn bất kỳ bạn học sinh nào cũng có thể bắt đầu học AI và kinh tế, dù điều kiện tài chính ra sao. Với <a href="#cool">High School Phải “Cool”</a>, bạn có thể học miễn phí, tự thử các mô phỏng và trao đổi cách giải với bạn bè.</p>
+  </div>
+</div></section>
+<section id="dau-an" class="wrap block impact" aria-labelledby="impact-title">
+  <h2 id="impact-title">Dấu ấn hoạt động <em aria-hidden="true">✳</em></h2>
+  <dl class="impact-stats">
+    <div><dt>Học sinh và sinh viên trong cộng đồng</dt><dd>40+</dd></div>
+    <div><dt>Buổi seminar đã tổ chức</dt><dd>6+</dd></div>
+    <div><dt>Đề tài ứng dụng AI</dt><dd>4</dd></div>
+  </dl>
+  <div class="impact-note">
+    <h3>Nghiên cứu và giải thưởng</h3>
+    <p>Các thành viên AIQS đã trình bày <strong>1 bài báo</strong> tại Hội nghị quốc tế SoICT và giành <strong>2 giải Nhất</strong> tại hội thi sáng tạo toàn quốc trong lĩnh vực AI.</p>
+  </div>
+  <div class="impact-note">
+    <h3>AIQS trên truyền thông</h3>
+    <p>Trong 3 tháng đầu, AIQS ghi nhận <strong>hơn 27.000 lượt xem</strong> và <strong>gần 1.000 người theo dõi</strong>. Báo <i>Mực Tím</i> cũng đã trực tiếp phỏng vấn chúng mình.</p>
+  </div>
+</section>`
 const intro=(title,desc,links)=>`<section class="intro"><div class="wrap"><h1>${title}</h1><p>${desc}</p><div class="actions">${links}</div></div></section>`
 const escapeHtml=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 function library(){
@@ -77,7 +103,7 @@ function transitionPage(previous){
      active.classList.add('sliding')
    }
    $('.theory').classList.add('switching')
- }else if(location.hash!=='#about'){
+ }else if(!['#about','#dau-an'].includes(location.hash)){
    $('main').animate([{opacity:.3,transform:'translateY(10px)'},{opacity:1,transform:'none'}],
      {duration:240,easing:'cubic-bezier(.2,.75,.25,1)'})
  }
@@ -116,7 +142,7 @@ function render(){
    $('dialog article').append(a)
  }
  $('dialog').showModal()})
- if(['about','AP','VOAI'].includes(hash))document.getElementById(hash).scrollIntoView({behavior:reduceMotion.matches?'instant':'smooth'})
+ if(['about','dau-an','AP','VOAI'].includes(hash))document.getElementById(hash).scrollIntoView({behavior:reduceMotion.matches?'instant':'smooth'})
  else scrollTo(0,0)
 }
 $('.menu').onclick=()=>{
