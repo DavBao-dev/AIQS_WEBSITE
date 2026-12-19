@@ -163,10 +163,8 @@ const programInfo=()=>`
   ].map(([src,track,name,bio])=>`<article><img loading="lazy" src="${src}" alt=""><mark>${track}</mark><h3>${name}</h3><p>${bio}</p></article>`).join('')}
  </div>
  <div class="quiz-tour">
-  <div><h2>Hệ thống luyện thi</h2>
-   <p>AI VIETNAM cung cấp nền tảng tự luyện cho học viên nhánh VOAI. Bạn có thể chọn một chủ đề trong lộ trình AI Quiz, làm câu hỏi lý thuyết và bài lập trình, rồi xem số câu đúng và tiến độ để biết phần nào cần ôn lại.</p>
-   <p>Muốn tự luyện ngay trên website AIQS? Bạn có thể vào Practice Lab và chọn bài theo từng buổi học.</p>
-   ${btn('#practice','Vào Practice Lab','right')}
+  <div><h2>AI Quiz của AI VIETNAM</h2>
+   <p>Học viên nhánh VOAI có thể chọn một chủ đề trong lộ trình AI Quiz, làm câu hỏi lý thuyết và bài lập trình, rồi xem số câu đúng và tiến độ để biết phần nào cần ôn lại.</p>
   </div>
   <img src="ai-quiz.png" loading="lazy" alt="Lộ trình AI Quiz của AI VIETNAM với các bộ câu hỏi và thanh tiến độ">
  </div>
