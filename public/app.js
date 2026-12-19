@@ -162,6 +162,24 @@ const programInfo=()=>`
    ['advisor-hao.jpg','AP Microeconomics','Vũ Đỗ Anh Hào','Tốt nghiệp xuất sắc Trường Đại học Kinh tế, ĐHQG Hà Nội, thuộc nhóm 4% sinh viên có kết quả cao nhất khóa. Từng nghiên cứu chiến lược giao dịch định lượng tại Horizon Sigma.']
   ].map(([src,track,name,bio])=>`<article><img loading="lazy" src="${src}" alt=""><mark>${track}</mark><h3>${name}</h3><p>${bio}</p></article>`).join('')}
  </div>
+ <div class="tools team-heading">
+  <h2 id="team-heading">Giảng viên và trợ giảng</h2>
+  <button aria-label="Xem người trước" aria-controls="team-rail">${icon('left')}</button>
+  <button aria-label="Xem người tiếp theo" aria-controls="team-rail">${icon('right')}</button>
+ </div>
+ <div class="advisors team-rail" id="team-rail" role="region" aria-labelledby="team-heading" tabindex="0">
+  ${[
+   ['hy.jpg','AP','Dương Kiến Hy','Từng tham gia Dash For Impact và hoàn thành hai khóa AP Microeconomics, AP Macroeconomics trên Khan Academy.'],
+   ['khoa.jpg','VOAI','Phan Xuân Khoa','Giải Nhất bảng THPT tại AI Challenge TP.HCM 2026. Đồng tác giả bài báo về truy xuất video đa phương thức tại SoICT 2026.'],
+   ['khoi.jpg','AP','Lê Đắc Anh Khôi','Giải Khuyến khích VEO 2026. Á quân ACCA Futurist 2025 và đạt hạng nhất Việt Nam ở môn FIA của ACCA.'],
+   ['huy.jpg','VOAI','Võ Tạ Hữu Huy','Tốt nghiệp loại giỏi Trường Đại học Công nghệ Thông tin, ĐHQG TP.HCM. Có bài báo được chấp nhận tại hội nghị AEICON.'],
+   ['thao.png','VOAI','Phạm Phương Thảo','Xếp hạng 11/1.404 vòng sơ loại VAIO 2026. Trưởng nhóm VSLink, dự án nhận diện ngôn ngữ ký hiệu Việt Nam từ nhiều góc quay.'],
+   ['leminh.jpg','VOAI','Lê Minh','Phó ban Trí tuệ nhân tạo AIQS. Nghiên cứu ứng dụng AI để hỗ trợ người dùng thực hiện hồi sức tim phổi theo thời gian thực.'],
+   ['thanh.jpg','VOAI','Trần Kim Thành','Top 3 toàn quốc vòng sơ khảo VAIO. Tham dự vòng chung kết Olympic AI PTIT 2026.'],
+   ['minh.jpg','VOAI','Nguyễn Đăng Minh','Top 64 toàn quốc vòng loại VAIO. Cùng nhóm phát triển ứng dụng nhận diện và điều tiết giao thông tại TĐNHackathon 2026.'],
+   ['thinh.png','VOAI','Đoàn Phú Thịnh','Giải Nhất bảng B và được chọn tham dự vòng chung kết Cuộc thi Sáng tạo trẻ quốc gia về AI năm 2026.']
+  ].map(([src,track,name,bio])=>`<article><img loading="lazy" src="team-${src}" alt=""><mark>${track==='AP'?'Giảng viên':'Trợ giảng'} · ${tracks[track]}</mark><h3>${name}</h3><p>${bio}</p></article>`).join('')}
+ </div>
  <div class="quiz-tour">
   <div><h2>AI Quiz của AI VIETNAM</h2>
    <p>Học viên nhánh VOAI có thể chọn một chủ đề trong lộ trình AI Quiz, làm câu hỏi lý thuyết và bài lập trình, rồi xem số câu đúng và tiến độ để biết phần nào cần ôn lại.</p>
@@ -259,6 +277,17 @@ function render(){
    else a.removeAttribute('aria-current')
  })
  document.querySelectorAll('.tools button').forEach((b,i)=>b.onclick=()=>{const rail=b.parentNode.nextElementSibling;if(!rail.firstElementChild)return;rail.scrollBy({left:(rail.firstElementChild.offsetWidth+20)*(i%2?1:-1),behavior:reduceMotion.matches?'instant':'smooth'})})
+ const team=$('#team-rail')
+ if(team){
+   const [prev,next]=document.querySelectorAll('.team-heading button')
+   const update=()=>{
+     prev.disabled=team.scrollLeft<=1
+     next.disabled=team.scrollLeft+team.clientWidth>=team.scrollWidth-1
+   }
+   team.addEventListener('scroll',update,{passive:true})
+   new ResizeObserver(update).observe(team)
+   update()
+ }
  document.querySelectorAll('.lesson').forEach(b=>b.onclick=()=>{
  const x=lessons[b.dataset.id]
  $('dialog article').innerHTML=`<small>${x.track} · ${sessionNumber(x.session)}</small><h2>${escapeHtml(x.title)}</h2>`

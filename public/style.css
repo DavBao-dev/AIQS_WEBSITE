@@ -435,3 +435,13 @@ dialog.full-photo{width:min(96vw,1480px);padding:12px}
  .qualities,.advisors,.quiz-tour,.student-story:has(img){grid-template-columns:1fr}
  .advisors img{max-width:420px}
 }
+
+.team-rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:20px;padding-bottom:20px;scrollbar-color:var(--ink) transparent;scrollbar-width:thin}
+.team-rail article{flex:0 0 calc((100% - 40px)/3);min-width:0;scroll-snap-align:start}
+.team-rail img{max-width:none;aspect-ratio:1.16;object-position:center 25%}
+.team-rail img[src="team-minh.jpg"]{object-position:center 65%}
+.team-rail img:is([src="team-thanh.jpg"],[src="team-thinh.png"],[src="team-hy.jpg"]){object-position:center 10%}
+.team-heading button:disabled{opacity:.38;cursor:default;transform:none;box-shadow:none}
+.team-rail mark{font-size:14px}
+@media(max-width:960px){.team-rail article{flex-basis:calc(50% - 10px)}}
+@media(max-width:620px){.team-rail article{flex-basis:88%}.team-heading button{min-width:40px;min-height:40px}}
