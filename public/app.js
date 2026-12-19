@@ -272,7 +272,7 @@ function render(){
  const topPage=program?'cool':Object.hasOwn(pages,page)?page:'home'
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+topPage))
  $('.program-tabs').hidden=!program
- document.querySelectorAll('.program-tabs a').forEach(a=>{
+ document.querySelectorAll('.program-tabs a, #program-links a').forEach(a=>{
    if(a.hash==='#'+page)a.setAttribute('aria-current','page')
    else a.removeAttribute('aria-current')
  })
@@ -306,7 +306,31 @@ function render(){
  if(['about','dau-an','AP','VOAI'].includes(hash))document.getElementById(hash).scrollIntoView({behavior:reduceMotion.matches?'instant':'smooth'})
  else scrollTo(0,0)
 }
+const programMenu=$('.program-menu'),programToggle=$('.program-toggle'),programLinks=$('#program-links')
+$('.program-panel').innerHTML=$('.program-tabs').innerHTML
+function showProgram(open){
+ programLinks.hidden=!open
+ programToggle.setAttribute('aria-expanded',String(open))
+}
+programMenu.onpointerenter=e=>{if(e.pointerType==='mouse')showProgram(true)}
+programMenu.onpointerleave=e=>{if(e.pointerType==='mouse'&&!programLinks.contains(document.activeElement))showProgram(false)}
+programToggle.onclick=()=>showProgram(programLinks.hidden)
+programMenu.onfocusout=e=>{if(!programMenu.contains(e.relatedTarget))showProgram(false)}
+programMenu.onkeydown=e=>{
+ if(e.key==='Escape'&&!programLinks.hidden){
+   e.stopPropagation()
+   showProgram(false)
+   programToggle.focus()
+ }
+ if(e.key==='ArrowDown'&&e.target===programToggle){
+   e.preventDefault()
+   showProgram(true)
+   programLinks.querySelector('a').focus()
+ }
+}
+document.addEventListener('pointerdown',e=>{if(!programMenu.contains(e.target))showProgram(false)})
 $('.menu').onclick=()=>{
+ showProgram(false)
  const open=$('nav').classList.toggle('open')
  $('.menu').setAttribute('aria-expanded',open)
  $('.menu').textContent=open?'×':'☰'
@@ -317,7 +341,11 @@ document.addEventListener('keydown',e=>{
    $('.menu').focus()
  }
 })
-$('header').onclick=e=>{if(e.target.closest('a')&&$('nav').classList.contains('open'))$('.menu').click()}
+$('header').onclick=e=>{
+ if(!e.target.closest('a'))return
+ showProgram(false)
+ if($('nav').classList.contains('open'))$('.menu').click()
+}
 $('i').outerHTML=icon('out')
 window.onhashchange=render
 render()
