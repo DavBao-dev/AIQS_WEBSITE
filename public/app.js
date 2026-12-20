@@ -310,7 +310,7 @@ function render(){
 const menus={
  home:[['#about','AIQS Project là gì?'],['#compass-title','Kim chỉ nam'],['#missions-title','Ba sứ mệnh'],['#dau-an','Dấu ấn hoạt động'],['#album-title','Góc ảnh AIQS']],
  cool:Array.from(document.querySelectorAll('.program-tabs a'),a=>[a.hash,a.textContent]),
- practice:Object.entries({...tracks,VEO:'VEO & IEO'}).map(([key,label])=>['#practice/'+key,label]),
+ practice:Object.entries({...tracks,VEO:'Sưu tầm đề thi'}).map(([key,label])=>['#practice/'+key,label]),
  news:[['#news','Bảng tin'],['#news/share','Góc chia sẻ'],['#news/saved','Đã lưu'],[portalURL+'/noi-bo','Tin nội bộ']]
 }
 let currentMenu=null

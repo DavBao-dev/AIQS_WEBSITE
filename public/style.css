@@ -488,11 +488,19 @@ header{position:relative;z-index:5}
  .module-row span{font-size:14px}
 }
 
-.exam-year{border-top:var(--line);padding:14px 0}
-.exam-year summary{font-size:1.35rem;font-weight:700;cursor:pointer;padding:10px}
-.exam-year[open] summary{background:#8af45f}
-.exam-year h3{margin:24px 0 10px;font-size:1.1rem}
-.exam-year a{display:flex;justify-content:space-between;gap:16px;padding:14px;background:white;border-bottom:1px solid #ccc;overflow-wrap:anywhere}
-.exam-year a:hover,.exam-year a:focus-visible{background:#e4ffd9}
-.exam-year b{white-space:nowrap}
-@media(max-width:680px){.lab .tracks{display:grid;grid-template-columns:2fr 1fr 1fr;width:100%}.lab .tracks a{white-space:normal;padding:10px 5px;text-align:center;display:grid;place-items:center}}
+@media(max-width:680px){.lab .tracks{display:grid;grid-template-columns:1.6fr .8fr 1.4fr;width:100%}.lab .tracks a{white-space:normal;padding:10px 5px;text-align:center;display:grid;place-items:center}}
+.exam-tools,.exam-tools div,.exam-tools label,.exam-cover{display:flex;align-items:center;gap:10px}
+.exam-tools,.exam-cover{justify-content:space-between}
+.exam-tools{flex-wrap:wrap;margin:22px 0;font-weight:700}
+.exam-tools button,.exam-tools select{font:inherit;border:var(--line);border-radius:8px;background:white;color:var(--ink);padding:10px 16px;cursor:pointer}
+.exam-tools button[aria-pressed=true]{background:var(--green);box-shadow:3px 3px var(--ink)}
+.exam-tools label[hidden]{display:none}
+.exam-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:24px;margin-top:20px}
+.exam-card{background:white;border:var(--line);border-radius:14px;box-shadow:4px 4px var(--ink);overflow:hidden;display:flex;flex-direction:column;overflow-wrap:anywhere;transition:transform .18s}
+.exam-card:is(:hover,:focus-visible){transform:translateY(-4px)}
+.exam-cover{background:var(--paper) url(burst.svg) right -44px center / 180px no-repeat;border-bottom:var(--line);padding:22px 18px}
+.exam-cover b{font-size:48px;letter-spacing:-.065em;line-height:1.2}
+.exam-cover span{background:var(--ink);color:white;font:bold 15px monospace;padding:8px 12px;border-radius:6px}
+.exam-card small{margin:18px 18px 6px;color:#505050}
+.exam-card strong{font-size:1.1rem;line-height:1.35;margin:0 18px 24px}
+.exam-action{margin:auto 18px 0;border-top:1px solid #ccc;padding:12px 0;font-weight:700}

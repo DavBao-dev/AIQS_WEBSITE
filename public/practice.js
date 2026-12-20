@@ -39,7 +39,8 @@ async function mountPractice(){
    labData=data
    const html=practiceContent()
    gate.outerHTML=html
-   mountExercise()
+   if(data.exams)mountExamGallery()
+   else mountExercise()
    labTimer=setTimeout(refreshPractice,Math.max(5000,data.expires*1000-Date.now()+1000))
  }catch{
    if(!current())return
@@ -71,7 +72,7 @@ function practiceContent(){
  const [,slug,session]=location.hash.split('/')
  const track=labData.exams?'VEO':Object.hasOwn(tracks,slug)?slug:'AP'
  const sets=track==='VEO'?[]:practiceSets(track)
- const tabs=Object.entries({...tracks,VEO:"VEO & IEO"}).map(([k,label])=>`<a href="#practice/${k}" ${k===track?'aria-current="true"':''}>${label}</a>`).join('')
+ const tabs=Object.entries({...tracks,VEO:"Sưu tầm đề thi"}).map(([k,label])=>`<a href="#practice/${k}" ${k===track?'aria-current="true"':''}>${label}</a>`).join('')
  const links=sets.map(s=>`<a class="drill-link" href="#practice/${track}/${s.session}">
  <small>${s.session?sessionNumber(s.session):'Khởi động'} · ${s.questions.length} câu</small>
  <strong>${escapeHtml(s.title)}</strong><span>Bắt đầu ${icon('out')}</span></a>`).join('')
@@ -84,17 +85,40 @@ function practiceContent(){
 }
 function examLibrary(files){
  const years=[...new Set(files.map(f=>f.year))].sort().reverse()
- return '<h2>Đề thi VEO &amp; IEO</h2><p>Chọn năm để tải đề, đáp án và tệp thực hành. Financial Literacy Game mở trên trang của ban tổ chức.</p>'+
- years.map((year,i)=>{
-   const rows=files.filter(f=>f.year===year)
-   return `<details class="exam-year" ${i?'':'open'}><summary>${escapeHtml(year)} · ${rows.length} mục</summary>`+
-   rows.map(({key,name,group},j)=>{
-     const heading=group&&group!==rows[j-1]?.group?'<h3>'+escapeHtml(group)+'</h3>':''
-     if(key==='game')return heading+'<a href="https://finance.ecolymp.org/login" target="_blank" rel="noopener noreferrer">Financial Literacy Game <b>↗</b></a>'
-     const title=name.slice(0,name.lastIndexOf('.'))
-     return heading+`<a download href="/api/practice/${encodeURIComponent(key)}?name=${encodeURIComponent(title)}"><span>${escapeHtml(title)}</span><b>${escapeHtml(key.split('.')[1].toUpperCase())} ↓</b></a>`
-   }).join('')+'</details>'
- }).join('')
+ return `<section class="exam-library"><h2>Sưu tầm đề thi</h2>
+ <div class="exam-tools"><div role="group" aria-label="Kỳ thi">
+ <button data-exam="VOAI" aria-pressed="false">VOAI</button>
+ <button data-exam="VEO" aria-pressed="true">VEO - IEO</button></div>
+ <label>Năm thi <select id="exam-year"><option value="">Tất cả</option>${years.map(y=>`<option>${escapeHtml(y)}</option>`).join('')}</select></label></div>
+ <p id="exam-count" role="status"></p><div class="exam-gallery"></div></section>`
+}
+function mountExamGallery(){
+ const root=$('.exam-library')
+ const select=root.querySelector('select')
+ const buttons=root.querySelectorAll('[data-exam]')
+ function update(){
+   const voai=buttons[0].getAttribute('aria-pressed')==='true'
+   const files=labData.exams.filter(f=>(f.exam==='VOAI')===voai)
+   select.parentElement.hidden=!files.length
+   const rows=files.filter(f=>!select.value||f.year===select.value).sort((a,b)=>b.year.localeCompare(a.year))
+   $('#exam-count').textContent=rows.length?rows.length+' mục · Chọn thẻ để tải tệp hoặc mở liên kết.':voai?'Chưa có đề thi VOAI trong bộ sưu tập.':'Chưa có đề thi cho năm này.'
+   root.querySelector('.exam-gallery').innerHTML=rows.map(({key,name,year,group})=>{
+     const game=key==='game'
+     const title=game?'Financial Literacy Game':name.slice(0,name.lastIndexOf('.'))
+     const format=game?'WEB':key.split('.')[1].toUpperCase()
+     const link=game?'href="https://finance.ecolymp.org/login" target="_blank" rel="noopener noreferrer"':`download href="/api/practice/${encodeURIComponent(key)}?name=${encodeURIComponent(title)}"`
+     return `<a class="exam-card" ${link}><div class="exam-cover"><b>${escapeHtml(year)}</b><span>${escapeHtml(format)}</span></div>
+       <small>${escapeHtml(group|| (voai?'VOAI':'VEO - IEO'))}</small><strong>${escapeHtml(title.replaceAll('_',' '))}</strong>
+       <div class="exam-action">${game?'Mở trang ↗':'Tải tệp ↓'}</div></a>`
+   }).join('')|| (voai?'<a class="btn lime" href="#practice/VOAI">Luyện tập VOAI ↗</a>':'')
+ }
+ for(const button of buttons)button.onclick=()=>{
+   for(const item of buttons)item.setAttribute('aria-pressed',String(item===button))
+   select.value=''
+   update()
+ }
+ select.onchange=update
+ update()
 }
 function mountExercise(){
  const host=$('#exercise')
