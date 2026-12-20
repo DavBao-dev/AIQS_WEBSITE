@@ -156,7 +156,10 @@ await code(request('owner','/api/practice'),401)
 await code(signed('invalid','/api/practice'),401)
 const exam='/api/practice/'+'a'.repeat(64)+'.pdf'
 files.set('veo/'+exam.split('/').pop(),'test')
-for(const route of ['/api/practice','/api/practice/index',exam]){
+const preview=exam.replace('.pdf','.jpg')
+files.set('veo/'+preview.split('/').pop(),'jpeg')
+files.set('veo/catalog','[]')
+for(const route of ['/api/practice','/api/practice/index','/api/practice/catalog',preview,exam]){
  await code(signed(gmail,route),403)
  await code(signed('invalid',route),401)
 }
@@ -171,6 +174,8 @@ await code(signed(gmail,'/api/internal'),403)
 const toggleTA=(cookie,ta)=>signed(cookie,'/api/members',JSON.stringify({email:'visitor@gmail.com',ta}))
 await code(toggleTA(gmail,true),403)
 await code(toggleTA(adminCookie,true),200)
+assert.equal((await signed(gmail,preview)).headers.get('content-type'),'image/jpeg')
+await code(signed(gmail,'/api/practice/catalog'),200)
 await code(signed(gmail,exam),200)
 await code(signed(gmail,'/api/internal'),403)
 await code(signed(gmail,'/api/save',entry(shared)),403)

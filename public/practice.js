@@ -31,7 +31,7 @@ async function mountPractice(){
    if(labUser!==data.uid)attempts.clear()
    labUser=data.uid
    if(target==='#practice/VEO'){
-     const index=await fetch('/api/practice/index',{cache:'no-store',signal:AbortSignal.timeout(20000)})
+     const index=await fetch('/api/practice/catalog',{cache:'no-store',signal:AbortSignal.timeout(20000)})
      if(!index.ok)throw Error()
      data.exams=await index.json()
      if(!current())return
@@ -83,41 +83,72 @@ function practiceContent(){
  intro+(track==='VOAI'?voaiModuleOne():'')+(session?'<p>Chưa có bộ câu hỏi này. Bạn có thể chọn bài khác bên dưới.</p>':'')+`<div class="drill-list">${links}</div>`}
  </section>`
 }
-function examLibrary(files){
- const years=[...new Set(files.map(f=>f.year))].sort().reverse()
+function examLibrary(cards){
+ const filter=(key,label,values)=>`<label>${label}<select data-filter="${key}"><option value="">Tất cả</option>${values.map(v=>`<option>${escapeHtml(v)}</option>`).join('')}</select></label>`
  return `<section class="exam-library"><h2>Sưu tầm đề thi</h2>
- <div class="exam-tools"><div role="group" aria-label="Kỳ thi">
+ <div class="exam-tools"><div role="group" aria-label="Bộ sưu tập">
  <button data-exam="VOAI" aria-pressed="false">Olympic AI</button>
  <button data-exam="VEO" aria-pressed="true">VEO - IEO</button></div>
- <label>Năm thi <select id="exam-year"><option value="">Tất cả</option>${years.map(y=>`<option>${escapeHtml(y)}</option>`).join('')}</select></label></div>
- <p id="exam-count" role="status"></p><div class="exam-gallery"></div></section>`
+ <span id="exam-count" role="status"></span></div>
+ <div class="exam-filters">
+ ${filter('year','Năm thi',[...new Set(cards.map(c=>c.year))].sort().reverse())}
+ ${filter('exam','Kỳ thi',['VEO','IEO'])}
+ ${filter('lang','Ngôn ngữ',['Tiếng Việt','Tiếng Anh'])}
+ ${filter('kind','Loại bài',[...new Set(cards.map(c=>c.kind))])}
+ <button type="button">Xóa lọc</button></div>
+ <div class="exam-gallery"></div></section>`
+}
+function examLinks(files){
+ return files.map(({key,label,name})=>{
+   if(key==='game')return '<a href="https://finance.ecolymp.org/login" target="_blank" rel="noopener noreferrer">Vào game ↗</a>'
+   const title=name.slice(0,name.lastIndexOf('.'))
+   const ext=key.split('.')[1].toUpperCase()
+   return `<a download href="/api/practice/${encodeURIComponent(key)}?name=${encodeURIComponent(title)}">${escapeHtml(label)} <small>${escapeHtml(ext)}</small> ↓</a>`
+ }).join('')
+}
+function examCard(card){
+ const {title,year,exam,files,lang,kind}=card
+ const pdf=files.find(f=>f.key.endsWith('.pdf'))
+ const info=escapeHtml(exam+' '+year)
+ const cover=pdf?`<button class="paper-preview" aria-label="Xem trang đầu · ${info} · ${escapeHtml(title)}"><img loading="lazy" alt="" src="/api/practice/${encodeURIComponent(pdf.key.slice(0,-3))}jpg"><span>Xem trang đầu ↗</span></button>`:
+ `<div class="paper-fallback">${info}<br>${escapeHtml(title)}</div>`
+ return `<article class="exam-card" data-tone="${exam==='VEO'?'green':kind==='Tự luận'?'blue':kind==='Tình huống kinh doanh'?'sand':'gray'}">
+ ${cover}<div class="exam-meta"><b>${info}</b> ${escapeHtml(lang)} · ${escapeHtml(kind)}</div>
+ <h3>${escapeHtml(title)}</h3><div class="exam-links">${examLinks(files)}</div></article>`
 }
 function mountExamGallery(){
- const root=$('.exam-library')
- const select=root.querySelector('select')
- const buttons=root.querySelectorAll('[data-exam]')
+ const root=$('.exam-library'),gallery=root.querySelector('.exam-gallery')
+ const buttons=root.querySelectorAll('[data-exam]'),filters=root.querySelectorAll('select')
  function update(){
-   const voai=buttons[0].getAttribute('aria-pressed')==='true'
-   const files=labData.exams.filter(f=>(f.exam==='VOAI')===voai)
-   select.parentElement.hidden=!files.length
-   const rows=files.filter(f=>!select.value||f.year===select.value).sort((a,b)=>b.year.localeCompare(a.year))
-   $('#exam-count').textContent=rows.length?rows.length+' mục · Chọn thẻ để tải tệp hoặc mở liên kết.':voai?'Chưa có đề thi Olympic AI trong bộ sưu tập.':'Chưa có đề thi cho năm này.'
-   root.querySelector('.exam-gallery').innerHTML=rows.map(({key,name,year,group})=>{
-     const game=key==='game'
-     const title=game?'Financial Literacy Game':name.slice(0,name.lastIndexOf('.'))
-     const format=game?'WEB':key.split('.')[1].toUpperCase()
-     const link=game?'href="https://finance.ecolymp.org/login" target="_blank" rel="noopener noreferrer"':`download href="/api/practice/${encodeURIComponent(key)}?name=${encodeURIComponent(title)}"`
-     return `<a class="exam-card" ${link}><div class="exam-cover"><b>${escapeHtml(year)}</b><span>${escapeHtml(format)}</span></div>
-       <small>${escapeHtml(group|| (voai?'Olympic AI':'VEO - IEO'))}</small><strong>${escapeHtml(title.replaceAll('_',' '))}</strong>
-       <div class="exam-action">${game?'Mở trang ↗':'Tải tệp ↓'}</div></a>`
-   }).join('')|| (voai?'<a class="btn lime" href="#practice/VOAI">Luyện tập VOAI ↗</a>':'')
+   const ai=buttons[0].getAttribute('aria-pressed')==='true'
+   const cards=labData.exams.filter(c=>(c.exam==='VOAI')===ai)
+   root.querySelector('.exam-filters').hidden=!cards.length
+   const rows=cards.filter(c=>Array.from(filters).every(({value,dataset:{filter}})=>
+     !value||(filter==='lang'?c.lang.includes(value==='Tiếng Việt'?'VI':'EN'):c[filter]===value)))
+   $('#exam-count').textContent=rows.length+' bộ'
+   gallery.innerHTML=rows.map(examCard).join('')||(ai?'<div><p>Chưa có đề thi Olympic AI.</p><a class="btn lime" href="#practice/VOAI">Luyện tập VOAI ↗</a></div>':'<p>Chưa có bộ đề phù hợp. Hãy thử xóa bộ lọc.</p>')
  }
+ function reset(){for(const f of filters)f.value='';update()}
  for(const button of buttons)button.onclick=()=>{
    for(const item of buttons)item.setAttribute('aria-pressed',String(item===button))
-   select.value=''
-   update()
+   reset()
  }
- select.onchange=update
+ for(const f of filters)f.onchange=update
+ root.querySelector('.exam-filters button').onclick=reset
+ gallery.onclick=e=>{
+   const preview=e.target.closest('.paper-preview')
+   if(!preview)return
+   const card=preview.closest('.exam-card'),img=preview.querySelector('img').cloneNode()
+   img.loading='eager'
+   img.alt=preview.getAttribute('aria-label')
+   img.className='paper-page'
+   const modal=$('dialog')
+   modal.querySelector('article').replaceChildren(card.querySelector('h3').cloneNode(true),card.querySelector('.exam-links').cloneNode(true),img)
+   modal.classList.add('paper-modal')
+   modal.addEventListener('close',()=>{modal.classList.remove('paper-modal')},{once:true})
+   modal.showModal()
+   modal.scrollTop=0
+ }
  update()
 }
 function mountExercise(){

@@ -236,11 +236,12 @@ async function handler(req,env){
    requireThat(ta||role==='member'||role==='admin',403)
    if(path!=='/api/practice'){
      const key=path.slice('/api/practice/'.length)
-     requireThat(key==='index'||/^[a-f0-9]{64}\.(pdf|xlsx|docx|pptx)$/.test(key),404)
+     requireThat(key==='catalog'||key==='index'||/^[a-f0-9]{64}\.(pdf|xlsx|docx|pptx|jpg)$/.test(key),404)
      const file=await env.BUCKET.get('veo/'+key)
      requireThat(file?.body,404)
      const headers={'Cross-Origin-Resource-Policy':'same-origin'}
-     if(key==='index')return reply(file.body,200,{...headers,'Content-Type':'application/json'})
+     if(key.endsWith('.jpg'))return reply(file.body,200,{...headers,'Content-Type':'image/jpeg'})
+     if(key==='index'||key==='catalog')return reply(file.body,200,{...headers,'Content-Type':'application/json'})
      const name=encodeURIComponent((new URL(req.url).searchParams.get('name')||'AIQS').replace(/[\/\\\x00-\x1f']/g,'_').slice(0,160))
      return reply(file.body,200,{...headers,'Content-Type':'application/octet-stream',
        'Content-Disposition':"attachment; filename*=UTF-8''"+name+'.'+key.split('.')[1]})
