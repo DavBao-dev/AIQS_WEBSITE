@@ -87,7 +87,7 @@ function examLibrary(files){
  const years=[...new Set(files.map(f=>f.year))].sort().reverse()
  return `<section class="exam-library"><h2>Sưu tầm đề thi</h2>
  <div class="exam-tools"><div role="group" aria-label="Kỳ thi">
- <button data-exam="VOAI" aria-pressed="false">VOAI</button>
+ <button data-exam="VOAI" aria-pressed="false">Olympic AI</button>
  <button data-exam="VEO" aria-pressed="true">VEO - IEO</button></div>
  <label>Năm thi <select id="exam-year"><option value="">Tất cả</option>${years.map(y=>`<option>${escapeHtml(y)}</option>`).join('')}</select></label></div>
  <p id="exam-count" role="status"></p><div class="exam-gallery"></div></section>`
@@ -101,14 +101,14 @@ function mountExamGallery(){
    const files=labData.exams.filter(f=>(f.exam==='VOAI')===voai)
    select.parentElement.hidden=!files.length
    const rows=files.filter(f=>!select.value||f.year===select.value).sort((a,b)=>b.year.localeCompare(a.year))
-   $('#exam-count').textContent=rows.length?rows.length+' mục · Chọn thẻ để tải tệp hoặc mở liên kết.':voai?'Chưa có đề thi VOAI trong bộ sưu tập.':'Chưa có đề thi cho năm này.'
+   $('#exam-count').textContent=rows.length?rows.length+' mục · Chọn thẻ để tải tệp hoặc mở liên kết.':voai?'Chưa có đề thi Olympic AI trong bộ sưu tập.':'Chưa có đề thi cho năm này.'
    root.querySelector('.exam-gallery').innerHTML=rows.map(({key,name,year,group})=>{
      const game=key==='game'
      const title=game?'Financial Literacy Game':name.slice(0,name.lastIndexOf('.'))
      const format=game?'WEB':key.split('.')[1].toUpperCase()
      const link=game?'href="https://finance.ecolymp.org/login" target="_blank" rel="noopener noreferrer"':`download href="/api/practice/${encodeURIComponent(key)}?name=${encodeURIComponent(title)}"`
      return `<a class="exam-card" ${link}><div class="exam-cover"><b>${escapeHtml(year)}</b><span>${escapeHtml(format)}</span></div>
-       <small>${escapeHtml(group|| (voai?'VOAI':'VEO - IEO'))}</small><strong>${escapeHtml(title.replaceAll('_',' '))}</strong>
+       <small>${escapeHtml(group|| (voai?'Olympic AI':'VEO - IEO'))}</small><strong>${escapeHtml(title.replaceAll('_',' '))}</strong>
        <div class="exam-action">${game?'Mở trang ↗':'Tải tệp ↓'}</div></a>`
    }).join('')|| (voai?'<a class="btn lime" href="#practice/VOAI">Luyện tập VOAI ↗</a>':'')
  }
