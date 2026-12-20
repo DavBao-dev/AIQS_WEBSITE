@@ -66,7 +66,15 @@ async function identity(req,env,verified){
    await sql.prepare('UPDATE OR IGNORE members SET '+column+'=? WHERE email=? AND '+column+' IS NULL').bind(uid,email).run()
  }
  const member=owner?null:await sql.prepare('SELECT role FROM members WHERE '+column+'=? AND email=?').bind(uid,email).first()
- return {email,uid,owner,role:owner?'admin':member?.role||'guest',signedIn:true}
+ let ta=false
+ if(google){
+   const assignment=await sql.prepare('SELECT google_uid FROM program_tas WHERE email=?').bind(email).first()
+   if(assignment&&!assignment.google_uid){
+     await sql.prepare('UPDATE OR IGNORE program_tas SET google_uid=? WHERE email=? AND google_uid IS NULL').bind(uid,email).run()
+     ta=!!await sql.prepare('SELECT 1 FROM program_tas WHERE google_uid=? AND email=?').bind(uid,email).first()
+   }else ta=assignment?.google_uid===uid
+ }
+ return {email,uid,owner,ta,role:owner?'admin':member?.role||'guest',signedIn:true}
 }
 async function upload(bucket,file,kind,previous){
  if(!file||!file.size)return previous
@@ -224,8 +232,8 @@ async function handler(req,env){
  if(read&&(path==='/api/practice'||path.startsWith('/api/practice/'))){
    const account=env.GOOGLE_CLIENT_ID&&await fromGoogle(req,env.GOOGLE_CLIENT_ID)
    requireThat(account,401)
-   const {role}=await identity(req,env,account)
-   requireThat(role==='member'||role==='admin',403)
+   const {role,ta}=await identity(req,env,account)
+   requireThat(ta||role==='member'||role==='admin',403)
    if(path!=='/api/practice'){
      const key=path.slice('/api/practice/'.length)
      requireThat(key==='index'||/^[a-f0-9]{64}\.(pdf|xlsx|docx|pptx)$/.test(key),404)
@@ -243,7 +251,7 @@ async function handler(req,env){
  }
  const user=await identity(req,env)
  const admin=user.role==='admin'
- if(read&&path==='/api/me')return json({googleClientId:env.GOOGLE_CLIENT_ID,email:user.email,role:user.role,signedIn:user.signedIn,owner:user.owner})
+ if(read&&path==='/api/me')return json({googleClientId:env.GOOGLE_CLIENT_ID,email:user.email,role:user.role,ta:user.ta,signedIn:user.signedIn,owner:user.owner})
  if(read&&path==='/api/internal'){
    requireThat(admin||user.role==='member',403)
    return json(await visibleEntries(db,'members'))
@@ -251,8 +259,16 @@ async function handler(req,env){
  const contribute=user.role==='member'&&!read&&path==='/api/save'
  requireThat(admin||contribute,403)
  if(path==='/api/members'){
-   if(read)return json((await db.prepare('SELECT email,role FROM members ORDER BY email').all()).results)
-   const {email:input,role}=await req.json()
+   if(read)return json((await db.prepare(`SELECT email,coalesce(role,'guest') AS role,program_tas.email IS NOT NULL AS ta
+      FROM members FULL OUTER JOIN program_tas USING(email) ORDER BY email`).all()).results)
+   const {email:input,role,ta}=await req.json()
+   if(typeof ta==='boolean'){
+     requireThat(typeof input==='string'&&input.trim().length<=254&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.trim()))
+     const target=input.trim().toLowerCase()
+     requireThat(target!==user.email&&target!==env.AIQS_OWNER,403)
+     await db.prepare(ta?'INSERT OR IGNORE INTO program_tas(email) VALUES(?)':'DELETE FROM program_tas WHERE email=?').bind(target).run()
+     return json({ok:true})
+   }
    requireThat(typeof input==='string'&&['admin','member','guest'].includes(role))
    const email=input.trim().toLowerCase()
    requireThat(email.length<=254&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))

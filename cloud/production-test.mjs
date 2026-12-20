@@ -7,8 +7,8 @@ assert.doesNotMatch(index,/voai-module1/)
 assert.doesNotMatch(await readFile('cloud/dist/static/practice.js','utf8'),/Giá trà sữa giảm/)
 const env={GOOGLE_CLIENT_ID:'test',AIQS_OWNER:'admin@example.org',FILES:{},DB:{
   prepare:sql=>sql,batch:async queries=>{
-    assert.deepEqual(queries,['SELECT * FROM members','SELECT * FROM entries'])
-    return [{results:[{role:'admin'}]},{results:[]}]
+    assert.deepEqual(queries,['SELECT * FROM members','SELECT * FROM entries','SELECT * FROM program_tas'])
+    return [{results:[{role:'admin'}]},{results:[]},{results:[]}]
   }
 },BACKUPS:{put:async (...args)=>{env.snapshot=args}}}
 const request=path=>worker.fetch(new Request('https://example.org'+path),env)

@@ -4,12 +4,12 @@ import portal from './dist/worker.js'
 // sent by an HTTP client, including when the deployment is misconfigured.
 export default {
   async scheduled(event, env) {
-    const [members,entries] = await env.DB.batch([
+    const [members,entries,tas] = await env.DB.batch([
       env.DB.prepare('SELECT * FROM members'),
-      env.DB.prepare('SELECT * FROM entries')
+      env.DB.prepare('SELECT * FROM entries'),env.DB.prepare('SELECT * FROM program_tas')
     ])
     const at = new Date(event.scheduledTime).toISOString()
-    const data = JSON.stringify({version:1,at,members:members.results,entries:entries.results})
+    const data = JSON.stringify({version:2,at,tas:tas.results,members:members.results,entries:entries.results})
     await env.BACKUPS.put('db/'+at.slice(0,10)+'.json',data,{expirationTtl:30*86400})
   },
   fetch(req, env) {

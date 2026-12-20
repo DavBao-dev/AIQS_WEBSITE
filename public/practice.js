@@ -22,7 +22,7 @@ async function mountPractice(){
    }
    if(res.status===403){
      attempts.clear()
-     gate.innerHTML='<h1>Practice <mark>Lab</mark></h1><p>Practice Lab dành cho Thành viên dự án và Ban Điều hành AIQS. Nếu bạn đã tham gia, hãy gửi email Google của bạn cho Ban Điều hành để được cấp quyền.</p><a class="btn lime" href="/admin">Kiểm tra tài khoản</a> <a class="btn" href="#library">Kho học liệu</a>'
+     gate.innerHTML='<h1>Practice <mark>Lab</mark></h1><p>Practice Lab dành cho TA, Thành viên dự án và Ban Điều hành AIQS. Nếu bạn đã tham gia, hãy gửi email Google của bạn cho Ban Điều hành để được cấp quyền.</p><a class="btn lime" href="/admin">Kiểm tra tài khoản</a> <a class="btn" href="#library">Kho học liệu</a>'
      return
    }
    if(!res.ok)throw Error()

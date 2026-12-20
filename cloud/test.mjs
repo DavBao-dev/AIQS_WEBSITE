@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import worker from './worker.mjs'
 const db=new DatabaseSync(':memory:')
-for(const path of ['0000_members','0001_entries','0002_google'])db.exec(readFileSync(new URL('./drizzle/'+path+'.sql',import.meta.url),'utf8'))
+for(const path of ['0000_members','0001_entries','0002_google','0003_program_tas'])db.exec(readFileSync(new URL('./drizzle/'+path+'.sql',import.meta.url),'utf8'))
 const files=new Map()
 const env={
  AIQS_OWNER:'owner@example.org',
@@ -168,7 +168,16 @@ assert.equal(lab.warmups.AP.questions.length,3)
 await code(signed(adminCookie,'/api/delete',entry({id:quizItem.id,revision:2})),200)
 await code(signed(gmail,'/api/practice'),403)
 await code(signed(gmail,'/api/internal'),403)
+const toggleTA=(cookie,ta)=>signed(cookie,'/api/members',JSON.stringify({email:'visitor@gmail.com',ta}))
+await code(toggleTA(gmail,true),403)
+await code(toggleTA(adminCookie,true),200)
+await code(signed(gmail,exam),200)
+await code(signed(gmail,'/api/internal'),403)
+await code(signed(gmail,'/api/save',entry(shared)),403)
 await code(grant('member'),200)
+assert.equal((await (await signed(gmail)).json()).ta,true)
+await code(toggleTA(adminCookie,false),200)
+assert.equal((await (await signed(gmail)).json()).ta,false)
 assert.equal((await (await signed(gmail,'/api/practice')).json()).sessions.length,0)
 await code(signed(gmail,exam),200)
 await code(signed(gmail,'/api/save',entry(shared)),200)

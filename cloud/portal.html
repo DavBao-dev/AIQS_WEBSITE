@@ -45,8 +45,8 @@ small{font-size:14px;font-weight:400;color:#555}input[type=checkbox]{display:inl
 <p id="links"></p><div id="notices" hidden></div><output id="msg" role="status"></output>
 <details hidden id="people"><summary>Quản lý thành viên</summary>
 <form id="grant"><div class="grid"><label>Email đăng nhập<input type="email" name="email" autocomplete="off" required></label>
-<label>Quyền truy cập<select name="role"><option value="member">Thành Viên Dự Án</option><option value="admin">Ban Điều Hành</option><option value="guest">Người ngoài · Thu hồi quyền</option></select></label></div>
-<button class="green">Cập nhật quyền</button><p><small>Nhập email rồi gửi đường dẫn trang này cho thành viên. Người ngoài xem nội dung công khai mà không cần tài khoản.</small></p></form>
+<label>Quyền truy cập<select name="role"><option value="member">Thành Viên Dự Án</option><option value="admin">Ban Điều Hành</option><option value="guest">Gỡ quyền dự án (giữ TA)</option><option value="ta_add">Thêm TA · High School Phải “Cool”</option><option value="ta_remove">Gỡ TA · High School Phải “Cool”</option></select></label></div>
+<button class="green">Cập nhật quyền</button><p><small>TA được vào Practice Lab cho đến khi bạn gỡ quyền. Quyền TA và quyền dự án được quản lý riêng.</small></p></form>
 <div id="members"></div></details>
 <div hidden id="workspace"><nav><button data-kind="news">News &amp; Feeds</button><button data-kind="opportunity">Góc chia sẻ</button><button data-kind="library">Kho học liệu</button><button data-kind="visual">Interactive Theory</button><button data-kind="story">Success Stories</button><button data-kind="practice">Practice Lab</button></nav>
 <section id="compose"><h2 id="heading">Đăng bản tin</h2>
@@ -252,17 +252,21 @@ function row(parent,text,actions){
 async function members(){
  const entries=await api('members')
  $('#members').replaceChildren()
- for(const member of entries)row('#members',member.email+' · '+roles[member.role],member.email===user.email?[]:[['Đổi quyền',()=>{
+ for(const member of entries)row('#members',member.email+' · '+(member.role==='guest'?'TA':roles[member.role]+(member.ta?' + TA':'')),member.email===user.email?[]:[['Đổi quyền',()=>{
    const f=$('#grant').elements
    f.email.value=member.email
-   f.role.value=member.role
+   f.role.value=member.role==='guest'?'ta_remove':member.role
    f.role.focus()
  }]])
 }
 $('#grant').onsubmit=async e=>{
  e.preventDefault()
  const info=Object.fromEntries(new FormData(e.target))
- if(!confirm('Đặt quyền '+roles[info.role]+' cho '+info.email+'?'))return
+ if(!confirm($('#grant').elements.role.selectedOptions[0].textContent+' · '+info.email+'?'))return
+ if(info.role.startsWith('ta_')){
+   info.ta=info.role==='ta_add'
+   delete info.role
+ }
  try{await api('members',JSON.stringify(info));e.target.reset();await members();notify('Đã cập nhật quyền.')}catch(err){notify(err.message)}
 }
 function addQuestion([prompt='',choices=[],answer=0,why='']=[]){
@@ -386,7 +390,7 @@ $('#cancel').onclick=()=>edit(selected)
 document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>edit(b.dataset.kind))
 function signIn(){
  const intro=$('#intro')
- intro.innerHTML=labLogin?'<p>Đăng nhập bằng Google để làm bài tập AP Microeconomics và VOAI. Practice Lab dành cho Thành viên dự án và Ban Điều hành AIQS.</p>':'<p>Đăng nhập để xem thông báo nội bộ. Học liệu, mô phỏng và tin công khai luôn mở cho mọi người.</p>'
+ intro.innerHTML=labLogin?'<p>Đăng nhập bằng Google để làm bài tập AP Microeconomics và VOAI. Practice Lab dành cho TA, Thành viên dự án và Ban Điều hành AIQS.</p>':'<p>Đăng nhập để xem thông báo nội bộ. Học liệu, mô phỏng và tin công khai luôn mở cho mọi người.</p>'
  if(!user.googleClientId){
    const link=document.createElement('a')
    link.className='btn green'
@@ -436,7 +440,7 @@ async function start(){
    const hash=/^#practice(?:\/(AP|VOAI|VEO)(?:\/(?:\d+|m1-\d+))?)?$/.test(location.hash)?location.hash:'#practice'
    return location.replace('/'+hash)
  }
- $('#who').textContent=roles[user.role]
+ $('#who').textContent=user.ta?(user.role==='guest'?'TA':roles[user.role]+' + TA'):roles[user.role]
  if(user.signedIn){
    $('#intro').textContent=user.email+' · '
    const out=document.createElement(user.googleClientId?'button':'a')
@@ -454,6 +458,11 @@ async function start(){
    }
    out.textContent='Đăng xuất';$('#intro').append(out)
  }else signIn()
+ if(user.role==='guest'&&user.ta){
+   $('#links').innerHTML='<a href="/#practice">Vào Practice Lab</a>'
+   $('#intro').append(document.createElement('p'),'Bạn là TA của High School Phải “Cool”. Tin nội bộ chung dành cho thành viên dự án.')
+   return
+ }
  if(user.role==='guest'){
    if(user.signedIn)$('#intro').append(document.createElement('p'),'Tài khoản này chưa có quyền xem tin nội bộ. Nếu bạn thuộc dự án, hãy gửi email ở trên cho Ban Điều Hành.')
    return
