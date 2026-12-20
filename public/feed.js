@@ -32,7 +32,7 @@ function opportunityMeta(post){
 function opportunityGallery(posts,saved,empty){
   const filters=[['Bậc học','levels',['Cử nhân','Thạc sĩ']],['Khu vực','regions',['Việt Nam','Ngoài nước']]]
   return `<div class="op-intro"><h1>Góc <mark>chia sẻ</mark></h1>
-    <p>Thông tin về học bổng, sự kiện, trại hè và các chương trình ngoài AIQS.</p></div>
+    <p>Thông tin về học bổng, sự kiện, trại hè và các chương trình ngoài AIQS.</p><a class="btn lime" href="https://aiqs.io.vn/admin#share">Thêm tin chia sẻ ${icon('out')}</a></div>
     <div class="op-controls">${filters.map(([name,key,options])=>`<div class="op-filters" role="group" aria-label="${name}" data-key="${key}"><strong>${name}</strong>${['Tất cả',...options].map((label,i)=>`<button aria-pressed="${i===0}" data-filter="${i?label:''}">${label}</button>`).join('')}</div>`).join('')}</div>
     ${posts.length?`<p id="op-none" hidden>Chưa có bài phù hợp với bộ lọc này.</p><div class="op-gallery">${posts.map(post=>`<article class="post op-card" data-category="${escapeHtml(post.category)}" data-post="${escapeHtml(post.id)}">
       <a href="#news/${escapeHtml(post.id)}">

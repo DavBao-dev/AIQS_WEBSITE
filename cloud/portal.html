@@ -326,6 +326,7 @@ function edit(kind,item=null){
  resetImages(item)
 }
 async function list(){
+ if(user.role!=='admin')return
  const entries=await api('entries')
  $('#items').textContent=entries.length?'':'Chưa có bài đăng trực tuyến.'
  for(const item of entries){
@@ -457,16 +458,25 @@ async function start(){
    if(user.signedIn)$('#intro').append(document.createElement('p'),'Tài khoản này chưa có quyền xem tin nội bộ. Nếu bạn thuộc dự án, hãy gửi email ở trên cho Ban Điều Hành.')
    return
  }
- if(internal||user.role!=='admin'){
+ if(internal){
    $('h1').innerHTML='Tin <mark>nội bộ</mark>'
    $('#notices').hidden=false
+   if(user.role==='member')$('#links').innerHTML='<a href="/admin#share">Thêm tin vào Góc chia sẻ</a>'
    if(user.role==='admin')$('#links').innerHTML='<a href="/admin">Quản trị nội dung</a>'
    await showNotices()
    return
  }
  $('#links').innerHTML='<a href="/noi-bo">Xem tin nội bộ</a>'
  $('#workspace').hidden=false
- edit('news')
+ if(user.role==='member'){
+   $('h1').innerHTML='Góc <mark>chia sẻ</mark>'
+   $('#workspace nav').hidden=true
+   $('#listTitle').parentElement.hidden=true
+   $('#links').innerHTML='<a href="/#news/share">Xem Góc chia sẻ</a> · <a href="/noi-bo">Tin nội bộ</a>'
+   edit('opportunity')
+   return
+ }
+ edit(location.hash==='#share'?'opportunity':'news')
  if(user.role==='admin'){
    $('#listTitle').textContent='Quản lý bài đã đăng'
    $('#people').hidden=false

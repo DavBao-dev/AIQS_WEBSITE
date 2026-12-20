@@ -248,7 +248,8 @@ async function handler(req,env){
    requireThat(admin||user.role==='member',403)
    return json(await visibleEntries(db,'members'))
  }
- requireThat(admin,403)
+ const contribute=user.role==='member'&&!read&&path==='/api/save'
+ requireThat(admin||contribute,403)
  if(path==='/api/members'){
    if(read)return json((await db.prepare('SELECT email,role FROM members ORDER BY email').all()).results)
    const {email:input,role}=await req.json()
@@ -267,6 +268,7 @@ async function handler(req,env){
    requireThat(Number(req.headers.get('content-length')||0)<28*1024*1024,413)
    const form=await req.formData()
    const id=field(form,'id',80,false)
+   if(contribute)requireThat(!id&&form.get('kind')==='news'&&form.get('audience')==='public'&&field(form,'category',24,false),403)
    const stored=id?await db.prepare('SELECT * FROM entries WHERE id=?').bind(id).first():null
    const original=defaults.find(item=>item.id===id)
    if(id){
