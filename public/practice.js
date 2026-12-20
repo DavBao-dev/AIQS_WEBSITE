@@ -20,11 +20,22 @@ async function mountPractice(){
      location.replace('/dang-nhap'+target)
      return
    }
+   if(res.status===403){
+     attempts.clear()
+     gate.innerHTML='<h1>Practice <mark>Lab</mark></h1><p>Practice Lab dành cho Thành viên dự án và Ban Điều hành AIQS. Nếu bạn đã tham gia, hãy gửi email Google của bạn cho Ban Điều hành để được cấp quyền.</p><a class="btn lime" href="/admin">Kiểm tra tài khoản</a> <a class="btn" href="#library">Kho học liệu</a>'
+     return
+   }
    if(!res.ok)throw Error()
    const data=await res.json()
    if(!current())return
    if(labUser!==data.uid)attempts.clear()
    labUser=data.uid
+   if(target==='#practice/VEO'){
+     const index=await fetch('/api/practice/index',{cache:'no-store',signal:AbortSignal.timeout(20000)})
+     if(!index.ok)throw Error()
+     data.exams=await index.json()
+     if(!current())return
+   }
    labData=data
    const html=practiceContent()
    gate.outerHTML=html
@@ -58,18 +69,32 @@ const voaiModuleOne=()=>`<section class="voai-module">
  </section><h2>Bài tập khác</h2>`
 function practiceContent(){
  const [,slug,session]=location.hash.split('/')
- const track=Object.hasOwn(tracks,slug)?slug:'AP'
- const sets=practiceSets(track)
- const tabs=Object.entries(tracks).map(([k,label])=>`<a href="#practice/${k}" ${k===track?'aria-current="true"':''}>${label}</a>`).join('')
+ const track=labData.exams?'VEO':Object.hasOwn(tracks,slug)?slug:'AP'
+ const sets=track==='VEO'?[]:practiceSets(track)
+ const tabs=Object.entries({...tracks,VEO:"VEO & IEO"}).map(([k,label])=>`<a href="#practice/${k}" ${k===track?'aria-current="true"':''}>${label}</a>`).join('')
  const links=sets.map(s=>`<a class="drill-link" href="#practice/${track}/${s.session}">
  <small>${s.session?sessionNumber(s.session):'Khởi động'} · ${s.questions.length} câu</small>
  <strong>${escapeHtml(s.title)}</strong><span>Bắt đầu ${icon('out')}</span></a>`).join('')
- const set=findPractice(track,session)
+ const set=track==='VEO'?null:findPractice(track,session)
  const intro=`<p class="lab-lead">Kho bài tập tự luyện. Chọn một bộ câu hỏi, xem giải thích sau mỗi lần trả lời và luyện lại những câu còn sai.</p>`
  return `<section class="wrap theory lab"><div class="theory-top"><h1>Practice <mark>Lab</mark></h1><div class="tracks">${tabs}</div></div>
- ${set?`<a class="lab-back" href="#practice/${track}">← Tất cả bài tập</a><h2>${escapeHtml(set.title)}</h2><div id="exercise"></div>`:
+ ${track==='VEO'?examLibrary(labData.exams):set?`<a class="lab-back" href="#practice/${track}">← Tất cả bài tập</a><h2>${escapeHtml(set.title)}</h2><div id="exercise"></div>`:
  intro+(track==='VOAI'?voaiModuleOne():'')+(session?'<p>Chưa có bộ câu hỏi này. Bạn có thể chọn bài khác bên dưới.</p>':'')+`<div class="drill-list">${links}</div>`}
  </section>`
+}
+function examLibrary(files){
+ const years=[...new Set(files.map(f=>f.year))].sort().reverse()
+ return '<h2>Đề thi VEO &amp; IEO</h2><p>Chọn năm để tải đề, đáp án và tệp thực hành. Financial Literacy Game mở trên trang của ban tổ chức.</p>'+
+ years.map((year,i)=>{
+   const rows=files.filter(f=>f.year===year)
+   return `<details class="exam-year" ${i?'':'open'}><summary>${escapeHtml(year)} · ${rows.length} mục</summary>`+
+   rows.map(({key,name,group},j)=>{
+     const heading=group&&group!==rows[j-1]?.group?'<h3>'+escapeHtml(group)+'</h3>':''
+     if(key==='game')return heading+'<a href="https://finance.ecolymp.org/login" target="_blank" rel="noopener noreferrer">Financial Literacy Game <b>↗</b></a>'
+     const title=name.slice(0,name.lastIndexOf('.'))
+     return heading+`<a download href="/api/practice/${encodeURIComponent(key)}?name=${encodeURIComponent(title)}"><span>${escapeHtml(title)}</span><b>${escapeHtml(key.split('.')[1].toUpperCase())} ↓</b></a>`
+   }).join('')+'</details>'
+ }).join('')
 }
 function mountExercise(){
  const host=$('#exercise')

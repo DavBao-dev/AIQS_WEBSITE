@@ -487,3 +487,12 @@ header{position:relative;z-index:5}
  .module-row small{grid-column:2}
  .module-row span{font-size:14px}
 }
+
+.exam-year{border-top:var(--line);padding:14px 0}
+.exam-year summary{font-size:1.35rem;font-weight:700;cursor:pointer;padding:10px}
+.exam-year[open] summary{background:#8af45f}
+.exam-year h3{margin:24px 0 10px;font-size:1.1rem}
+.exam-year a{display:flex;justify-content:space-between;gap:16px;padding:14px;background:white;border-bottom:1px solid #ccc;overflow-wrap:anywhere}
+.exam-year a:hover,.exam-year a:focus-visible{background:#e4ffd9}
+.exam-year b{white-space:nowrap}
+@media(max-width:680px){.lab .tracks{display:grid;grid-template-columns:2fr 1fr 1fr;width:100%}.lab .tracks a{white-space:normal;padding:10px 5px;text-align:center;display:grid;place-items:center}}

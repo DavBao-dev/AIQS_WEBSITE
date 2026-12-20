@@ -49,10 +49,10 @@ function validURL(s){
    return parsed.protocol==='https:'&&!parsed.username&&!parsed.password
  }catch{return false}
 }
-async function identity(req,env){
+async function identity(req,env,verified){
 
  const google=!!env.GOOGLE_CLIENT_ID
- const {email,uid}=google?(await fromGoogle(req,env.GOOGLE_CLIENT_ID)||{}):{
+ const {email,uid}=google?(verified||await fromGoogle(req,env.GOOGLE_CLIENT_ID)||{}):{
    email:(req.headers.get('oai-authenticated-user-email')||'').trim().toLowerCase(),
    uid:req.headers.get('oai-authenticated-user-id')
  }
@@ -221,9 +221,22 @@ async function handler(req,env){
    requireThat(cookie,401)
    return json({ok:true},{'Set-Cookie':cookie})
  }
- if(read&&path==='/api/practice'){
+ if(read&&(path==='/api/practice'||path.startsWith('/api/practice/'))){
    const account=env.GOOGLE_CLIENT_ID&&await fromGoogle(req,env.GOOGLE_CLIENT_ID)
    requireThat(account,401)
+   const {role}=await identity(req,env,account)
+   requireThat(role==='member'||role==='admin',403)
+   if(path!=='/api/practice'){
+     const key=path.slice('/api/practice/'.length)
+     requireThat(key==='index'||/^[a-f0-9]{64}\.(pdf|xlsx|docx|pptx)$/.test(key),404)
+     const file=await env.BUCKET.get('veo/'+key)
+     requireThat(file?.body,404)
+     const headers={'Cross-Origin-Resource-Policy':'same-origin'}
+     if(key==='index')return reply(file.body,200,{...headers,'Content-Type':'application/json'})
+     const name=encodeURIComponent((new URL(req.url).searchParams.get('name')||'AIQS').replace(/[\/\\\x00-\x1f']/g,'_').slice(0,160))
+     return reply(file.body,200,{...headers,'Content-Type':'application/octet-stream',
+       'Content-Disposition':"attachment; filename*=UTF-8''"+name+'.'+key.split('.')[1]})
+   }
    const {results}=await db.prepare("SELECT payload FROM entries WHERE json_extract(payload,'$.kind')='practice'").all()
    const sessions=results.map(row=>JSON.parse(row.payload)).filter(item=>!item.removed)
    return json({warmups,voaiQuizSets,sessions,uid:account.uid,expires:account.expires})

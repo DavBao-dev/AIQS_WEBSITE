@@ -272,7 +272,7 @@ function render(){
  const topPage=program?'cool':Object.hasOwn(pages,page)?page:'home'
  document.querySelectorAll('.nav-menu > a').forEach(a=>a.classList.toggle('active',a.hash==='#'+topPage))
  $('.program-tabs').hidden=!program
- const activeChild=program?'#'+page:page==='practice'?(hash.split('/')[1]==='VOAI'?'#practice/VOAI':'#practice/AP'):page==='news'?$('.news-tabs a[aria-current]')?.hash:location.hash
+ const activeChild=program?'#'+page:page==='practice'?(hash.split('/')[1]==='VEO'?'#practice/VEO':hash.split('/')[1]==='VOAI'?'#practice/VOAI':'#practice/AP'):page==='news'?$('.news-tabs a[aria-current]')?.hash:location.hash
  document.querySelectorAll('.program-tabs a, .nav-panel a').forEach(a=>{
    if(a.hash&&a.hash===activeChild)a.setAttribute('aria-current','page')
    else a.removeAttribute('aria-current')
@@ -310,7 +310,7 @@ function render(){
 const menus={
  home:[['#about','AIQS Project là gì?'],['#compass-title','Kim chỉ nam'],['#missions-title','Ba sứ mệnh'],['#dau-an','Dấu ấn hoạt động'],['#album-title','Góc ảnh AIQS']],
  cool:Array.from(document.querySelectorAll('.program-tabs a'),a=>[a.hash,a.textContent]),
- practice:Object.entries(tracks).map(([key,label])=>['#practice/'+key,label]),
+ practice:Object.entries({...tracks,VEO:'VEO & IEO'}).map(([key,label])=>['#practice/'+key,label]),
  news:[['#news','Bảng tin'],['#news/share','Góc chia sẻ'],['#news/saved','Đã lưu'],[portalURL+'/noi-bo','Tin nội bộ']]
 }
 let currentMenu=null
