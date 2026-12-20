@@ -72,7 +72,7 @@ async function add(item,folder){
 
 await mkdir(join(out,'uploads'),{recursive:true})
 for(const f of await readdir(src,{withFileTypes:true})){
-  if(f.isFile() && /^(index\.html|LICENSE|(?:advisor|team)-[a-z]+\.(png|jpg)|ai-quiz\.png|post-cool-2026\.png|impact-[a-z]+\.png|[a-z0-9-]+\.(css|svg|woff2|js))$/.test(f.name) && f.name!=='content.js')
+  if(f.isFile() && /^(index\.html|LICENSE|(?:advisor|team)-[a-z]+\.(png|jpg)|ai-quiz\.png|aiqs-share\.png|post-cool-2026\.png|impact-[a-z]+\.png|[a-z0-9-]+\.(css|svg|woff2|js))$/.test(f.name) && f.name!=='content.js')
     await copyFile(join(src,f.name),join(out,f.name))
 }
 // Preserve earlier entries authored in the optional local editor.
