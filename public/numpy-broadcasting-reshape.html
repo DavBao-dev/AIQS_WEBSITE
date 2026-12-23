@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data: blob:;base-uri 'none';form-action 'none'">
+<title>Broadcasting &amp; Reshape · NumPy · Buổi 1 · AIQS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f0f0;color:#141414;font:15px/1.45 Arial,sans-serif;--lime:#8af45f;--violet:#b199ff}
+main{width:min(1440px,100%);padding:clamp(12px,2.25vw,36px);margin:auto}
+header,.row,.tools,.legend,.tabs,.head,.stats{display:flex;align-items:center}
+header{gap:16px;margin-bottom:22px}header .brand{width:62px;height:62px;display:grid;place-items:center;background:var(--lime);border:2px solid;border-radius:13px;box-shadow:3px 3px #141414;transform:rotate(-5deg)}
+.brand svg{width:39px;transform:rotate(5deg)}
+small,.eyebrow,output,.formula,.count{font-family:Consolas,'Courier New',monospace}
+.eyebrow{font-weight:700;font-size:12px;letter-spacing:1.2px}
+h1,h2,p{margin:0}h1{font-size:clamp(27px,3.15vw,48px);line-height:1.06;letter-spacing:-.065em;margin-top:4px}
+button,select,input{font:inherit;color:inherit;cursor:pointer}button{font-weight:bold;border:0;background:transparent;padding:0;transition:background .16s,transform .16s}
+button:active{transform:translateY(2px)}button:focus-visible,input:focus-visible,canvas:focus-visible,select:focus-visible{outline:3px solid #547bff;outline-offset:3px}
+#reset{margin-left:auto;display:flex;gap:8px;align-items:center;padding:9px 14px;border:1.7px solid;border-radius:9px;background:white;box-shadow:2px 2px #141414;font-size:14px}
+#reset:hover{background:var(--lime)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(307px,26vw,355px);gap:20px;align-items:stretch}
+.view,.controls{border:2px solid #141414;border-radius:17px;box-shadow:4px 4px #141414;overflow:hidden}
+.view{background:#151516;color:white;display:flex;flex-direction:column;position:relative;min-width:0}
+.tools,.legend,.row,.head{justify-content:space-between}
+.tools{padding:17px 18px 0;gap:8px;z-index:1}
+.tabs{background:#28282b;border-radius:9px;padding:4px;gap:3px}
+.tabs button{color:#c8c8cc;padding:8px 13px;line-height:1.25;font-size:14px;border-radius:6px;white-space:nowrap}
+.tabs button:hover{color:white;background:#414145}
+.tabs button[aria-pressed=true]{background:#f5f5f5;color:#151515}
+#dims button[aria-pressed=true]{background:var(--lime)}
+.stage{position:relative;flex:1;min-height:clamp(340px,48vh,630px);isolation:isolate;background:radial-gradient(ellipse,#25232b,transparent 70%)}
+canvas{display:block;width:100%;height:100%;position:absolute;inset:0;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+#tip{position:absolute;top:0;left:0;pointer-events:none;font:13px/1.6 Consolas,monospace;white-space:pre;background:#fff;color:#131314;padding:8px 12px;border:1px solid #111;border-radius:7px;box-shadow:2px 3px #141414}
+.legend{font-size:13px;padding:0 20px 16px;color:#eee;justify-content:center;gap:22px;flex-wrap:wrap}
+.legend span,.hint,.support{display:flex;gap:8px;align-items:center}
+.legend i{display:inline-block;width:11px;height:11px;background:var(--lime);border-radius:50%}
+.legend i.b{background:var(--violet);border-radius:1px;transform:rotate(45deg);width:10px;height:10px}
+.legend i.edge{border-radius:0;height:2.5px;width:19px;background:#fff}
+.legend i.anchor{background:transparent;border:1.5px solid #fff;outline:1px solid #fff;outline-offset:2px}
+.hint{font-size:13px;color:#c6c6cc;justify-content:center;padding:12px;border-top:1px solid #363638;background:#202023;min-height:46px}
+.controls{background:#fff;padding:21px;display:flex;flex-direction:column;justify-content:space-between;gap:17px}
+.head{font-weight:700;font-size:16px;margin-bottom:9px;gap:4px}
+.options{display:flex;gap:6px}
+.options button{flex:1;min-width:0;font-size:13px;border:1.5px solid #ccc;background:white;border-radius:9px;padding:8px 1px}
+.options button:hover{background:#f2f2f2;border-color:#555}
+.options button[aria-pressed=true]{border-color:#141414;background:var(--lime);box-shadow:inset 0 0 0 .5px #141414}
+#sets svg{height:39px;width:100%;display:block;margin-bottom:4px}
+#sets button[aria-pressed=true]{background:#f1ffea}
+output{font-size:14px;border:1px solid #ccc;background:#f4f4f4;padding:2px 8px;border-radius:5px;min-width:47px;text-align:center}
+input[type=range]{appearance:none;width:100%;height:6px;background:linear-gradient(to right,#141414 var(--pos),#e5e5e5 var(--pos));border-radius:5px;margin:11px 0 8px;display:block}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:18px;height:18px;border:2px solid #141414;border-radius:50%;background:var(--lime)}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border:2px solid #141414;border-radius:50%;background:var(--lime)}
+.scale{display:flex;justify-content:space-between;color:#636363;font-size:12px;margin-top:8px}
+.support{font-weight:bold;font-size:14px;cursor:pointer}
+input[type=checkbox]{appearance:none;width:32px;height:19px;border-radius:12px;background:#dadada;margin:0;position:relative}
+input[type=checkbox]:checked{background:var(--lime)}input[type=checkbox]:before{content:'';position:absolute;top:3px;left:3px;width:13px;height:13px;border-radius:50%;background:black;transition:transform .2s}input[type=checkbox]:checked:before{transform:translateX(13px)}
+.stats{border-top:1px solid #d2d2d2;padding-top:14px;justify-content:space-between;font-size:13px;gap:8px}
+.count{font-weight:bold;font-size:23px;letter-spacing:-1px}
+#exp{display:flex;gap:18px;align-items:center;border:2px solid #141414;margin-top:21px;border-radius:13px;background:white;padding:18px 22px}
+#exp .formula{font-size:clamp(15px,1.5vw,20px);letter-spacing:-.5px;white-space:nowrap;font-weight:bold;padding:8px 11px;background:var(--lime);border-radius:5px}
+#exp p{line-height:1.55;max-width:78ch}
+details{padding:18px 0 4px;line-height:1.55}summary{font-weight:bold;cursor:pointer;width:fit-content}details p{margin-top:10px;max-width:90ch}
+[hidden]{display:none!important}
+@media(min-width:901px) and (max-height:730px){main{padding:15px 20px}header{margin-bottom:14px}header .brand{width:50px;height:50px}.brand svg{width:30px}h1{font-size:32px}.controls{gap:12px;padding:15px 18px}.stage{min-height:305px}#exp{padding:12px 16px;margin-top:16px}}
+@media(max-width:1000px){.layout{gap:14px;grid-template-columns:minmax(0,1fr) 289px}.controls{padding:16px}.tools{padding:12px 12px 0}.tabs button{padding:8px 9px;font-size:13px}.legend{gap:13px}}
+@media(max-width:830px){.layout{display:flex;flex-direction:column}.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:18px}.stage{min-height:clamp(280px,55vw,430px)}.stats{padding:0;border:0}.count{font-size:18px}#exp{display:block;padding:16px}#exp .formula{display:inline-block;margin-bottom:10px}header .brand{width:45px;height:45px}.brand svg{width:28px}header{gap:12px;margin-bottom:16px}}
+@media(max-width:530px){.controls{display:flex;align-items:stretch}.eyebrow{font-size:10px;letter-spacing:.6px}#reset{padding:9px}#reset span{display:none}.tools{padding:10px 8px 0;gap:3px}.tabs{padding:3px;gap:1px}.tabs button{padding:8px 7px;font-size:12px}.legend{font-size:12px;gap:13px;padding:0 6px 12px}.hint{font-size:12px;text-align:center;padding:10px}.hint svg{flex-shrink:0}.stage{min-height:clamp(255px,72vw,350px)}.stats{border-top:1px solid #ddd;padding-top:12px}.count{font-size:22px}.opts{order:-1}#sets svg{height:34px}header{gap:10px}h1{font-size:25px}}
+@media(max-width:365px){.tabs button{font-size:11px;padding:8px 4px}header .brand{width:36px;height:36px}h1{font-size:22px}.eyebrow{font-size:9px}.legend{gap:10px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+details{max-width:820px;margin:auto;font-size:16px;line-height:1.65}details h3{font-size:19px;margin:24px 0 5px}details p{margin:6px 0}math{font-family:'Cambria Math','STIX Two Math',math;font-size:1.15em;font-weight:400}.eq{background:white;border-left:4px solid var(--lime);border-radius:6px;padding:16px 5px;margin:14px 0;overflow-x:auto}.eq math{font-size:clamp(17px,3.2vw,24px);margin:0 auto;width:max-content}#exp .formula{max-width:100%;overflow:auto;letter-spacing:0;flex-shrink:0;font-size:clamp(14px,1.65vw,18px)}@media(max-width:380px){.eq math{font-size:16px}}
+canvas{touch-action:pan-y;cursor:crosshair}canvas:active{cursor:crosshair}
+.tools{flex-wrap:wrap}.tools small{color:#ddd;font-size:13px}
+.legend i{height:3px;width:20px;border-radius:0}.legend i.b{transform:none;background:none;border-top:3px dashed var(--violet);width:20px;height:0}
+.controls{gap:24px;justify-content:center}.count{font-size:24px}.controls p{font-size:14px}
+input[type=range]{height:26px;background-size:100% 6px;background-position:center;background-repeat:no-repeat;margin:0}
+.scale{margin-top:0}.support{min-height:36px}.tabs button{min-height:36px}
+body{--ink:#141414;--paper:#f0f0f0;--panel:#fff;--graph:#151516;--focus:#547bff;--secondary:#636363;color:var(--ink);background:var(--paper)}.view{background:var(--graph)}.controls{background:var(--panel)}.scale{color:var(--secondary)}#exp p{font:16px/1.55 Arial,sans-serif}#dims button{font-size:13px}output{font-weight:700}header .brand{flex-shrink:0}header>div:nth-child(2){min-width:0}#reset{flex-shrink:0}
+#exp{align-items:center}#exp p{min-width:0}.formula math{letter-spacing:normal}
+@media(max-width:830px){.controls{gap:16px}.controls p{grid-column:1/-1}}
+@media(max-width:530px){.controls{align-items:stretch}.tools small{display:none}}
+@media(prefers-reduced-motion:no-preference){.tabs button{transition:background .2s,color .2s}}
+
+summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.controls{gap:16px;justify-content:space-between}
+select{width:100%;background:white;border:1.5px solid #aaa;border-radius:8px;padding:9px 5px;font-size:14px}
+.controls label:not(.head){display:grid;grid-template-columns:74px 1fr 40px;align-items:center;font-size:13px;gap:8px}
+input[type=range]{min-width:0}
+.scale{margin:0 48px 1px 82px;line-height:1}
+output{min-width:0;padding:2px 5px}
+.view{container-type:inline-size}
+.stage{display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;gap:16px;padding:16px 10px;min-height:360px}
+#axes,.matrix small{font:13px/1.55 Arial;color:#ccc;text-align:center}
+#grids{display:flex;align-items:center;justify-content:center;gap:1.5cqw;width:100%;--cell:clamp(27px,4.35cqw,49px)}
+.matrix{text-align:center}
+.matrix h2{font-size:16px;line-height:1.4}
+.matrix code{display:block;font:700 15px/1.6 Consolas,monospace}
+.A{color:var(--lime)}.B{color:var(--violet)}
+.tiles{display:grid;grid-template-columns:15px repeat(var(--cols),var(--cell));gap:3px;place-items:center;margin:10px auto;width:max-content;font:12px Consolas,monospace}
+.tiles span:not(.tile){color:#ccc}
+.tile{width:var(--cell);height:var(--cell);display:grid;place-items:center;font:700 clamp(12px,1.8cqw,18px) Consolas,monospace;border:1.5px solid;border-radius:6px}
+.A .tile{background:#8af45f10}.B .tile{border-style:dashed;background:#b199ff12;border-radius:50%}
+.K .tile,.legend .res{border:3px double white;background:none}
+.K .tile:hover{background:#444}
+.tiles .tile.active{box-shadow:0 0 0 1px currentColor}
+.K .tile.long{font-size:clamp(11px,1.42cqw,16px);letter-spacing:-.05em}
+.A .tile.active{background:var(--lime);color:#141414}.B .tile.active{background:var(--violet);color:#141414}.K .tile.active{background:white;color:#141414}
+.symbol{font-size:24px}
+#probe,#match{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;text-align:center}
+#match span,.error{border:1px solid #777;padding:7px 10px;border-radius:8px;font-size:14px}
+#match .bad,.error{border:2px dashed white;font-weight:bold}
+#probe{font:15px Consolas,monospace;background:#303032;border-radius:8px;padding:10px 14px}
+#probe math{font-size:21px}
+.legend .res{height:12px}
+.tabs button:disabled{opacity:.5;cursor:default}
+pre{background:white;border-left:4px solid var(--lime);padding:14px;overflow:auto;font-size:14px}
+@container(max-width:695px){
+ #grids{display:grid;grid-template-columns:auto auto auto;justify-items:center;gap:8px;--cell:clamp(28px,7cqw,40px)}
+ #grids>:nth-child(n+4){grid-column:1/-1}
+ .tile{font-size:14px}
+ .K .tile.long{font-size:12px}
+}
+@container(max-width:405px){
+ #grids{display:flex;flex-direction:column;--cell:34px;gap:2px}
+ .matrix h2,.matrix code{display:inline}
+ .matrix small{display:block}
+ .tiles{margin:6px auto}
+ .symbol{line-height:1}
+}
+@media(max-width:530px){#dims button{font-size:12px}h1{overflow-wrap:anywhere}.controls{gap:15px}.brand{align-self:flex-start}}
+@media print{.view,.stage,.hint,.tabs,#probe{background:white;color:black}.view *{color:black!important;border-color:black!important}.tile.active{outline:2px solid black}.legend i{background:black}.legend .b,.legend .res{background:white}}
+</style></head>
+<body>
+<main>
+<header>
+<div class="brand" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="480 237 1041 1198">
+  <title>Sói AIQS</title>
+  <path fill="#141414" fill-rule="evenodd" d="
+    M1000.5 424.3 872.9 464.1 499.2 242.5 533.5 641.3 564.8 387.9
+    721.8 530.1 639.6 643.1 624.4 587.4 485.6 857.9 536.6 981.8
+    689.7 1113.5 718 978.8 817.3 1254 892.4 1068.6 869.8 1378.8
+    949.8 1428.7 902.9 1346 1098.1 1346 1051.2 1428.7 1131.2 1378.8
+    1108.6 1068.6 1183.7 1254 1283 978.8 1311.3 1113.5 1464.4 981.8
+    1515.4 857.9 1376.6 587.4 1361.4 643.1 1279.2 530.1 1436.2 387.9
+    1467.5 641.3 1501.8 242.5 1128.1 464.1 Z"/>
+  <path fill="#f0f0f0" d="
+    M716.7 807.9 871 885.1 893.8 984 842.5 939.1 752.5 907.4 Z
+    M1284.3 807.9 1130 885.1 1107.2 984 1158.5 939.1 1248.5 907.4 Z"/>
+</svg>
+</div>
+<div><div class="eyebrow">AIQS / VOAI &nbsp;·&nbsp; INTERACTIVE THEORY · BUỔI 1</div><h1>Broadcasting &amp; Reshape trong NumPy</h1></div>
+<button id="reset" title="Đặt lại" aria-label="Đặt lại"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M4 9a9 9 0 1 1 0 7"/></svg><span>Đặt lại</span></button>
+</header>
+<div class="layout">
+<section class="view" aria-label="Lưới dữ liệu NumPy">
+<div class="tools"><div class="tabs" id="dims" role="group" aria-label="Cách hiển thị mảng">
+<button aria-pressed="true">Mảng gốc</button><button aria-pressed="false">Sau khi mở rộng</button></div><small>Python cho dữ liệu · Buổi 1</small></div>
+<div class="stage">
+<div id="axes">↓ Hàng (axis 0) · → Cột (axis 1) · Đơn vị trục: chỉ số ô</div>
+<div id="grids"></div>
+<div id="match"></div>
+<div id="probe" role="status"></div>
+</div>
+<div class="legend"><span><i></i>A</span><span><i class="b"></i>B</span><span><i class="res"></i>Kết quả</span><span>Ô: đơn vị dữ liệu</span></div>
+<div class="hint">Chạm một ô kết quả hoặc dùng Tab và các phím mũi tên để tìm hai ô nguồn.</div>
+</section>
+<aside class="controls" aria-label="Tham số NumPy">
+<div><label class="head" for="example">Ví dụ</label><select id="example">
+<option>1 · Cộng theo cột</option><option>2 · Reshape để nhân theo hàng</option><option>3 · Xung đột chiều</option><option disabled>Tùy chỉnh</option></select></div>
+<div><div class="head">Mảng A <output id="sa"></output></div><div id="aInputs"></div></div>
+<div><div class="head">Mảng B ban đầu <output id="sb"></output></div><div id="bInputs"></div></div>
+<div><label class="head" for="reshape">Reshape B</label><select id="reshape"></select></div>
+<div><div class="head">Phép toán từng ô</div><div class="options" id="ops" role="group" aria-label="Phép toán từng phần tử"><button>＋ Cộng</button><button>× Nhân</button></div></div>
+<div class="stats" aria-live="polite">Shape kết quả <span class="count" id="result"></span></div>
+</aside></div>
+<section id="exp"><div class="formula" id="formula"></div><p id="explanation"></p></section>
+<details><summary>Vì sao reshape có thể sửa lỗi broadcasting?</summary>
+<h3>Đọc shape từ phải sang trái</h3>
+<p>So sánh chiều cuối trước. Nếu một mảng thiếu chiều ở bên trái, coi chiều ấy có độ dài 1. Hai độ dài phải bằng nhau hoặc một trong hai phải là 1. Khi khớp, độ dài đầu ra là số lớn hơn trong mô hình này. Nếu cả hai khác 1 và khác nhau, NumPy báo <code>ValueError</code>.</p>
+<p>Vector <code>(3,)</code> chỉ có một trục. Khi ghép với mảng 2D, ba giá trị chạy ngang như <code>(1, 3)</code>. Với <code>(3, 1)</code>, ba giá trị chạy dọc. Hãy mở ví dụ 3 rồi chọn <code>reshape(-1, 1)</code> để chuyển vector thành cột.</p>
+<h3>Giữ số phần tử khi đổi hình</h3>
+<p>Reshape đọc theo từng hàng (thứ tự C), rồi điền lại theo từng hàng. Ký hiệu <code>-1</code> yêu cầu NumPy suy ra một chiều. Danh sách chỉ chứa các cách xếp vừa lưới và giữ nguyên số phần tử.</p>
+<div class="eq"><math display="block"><semantics><mrow><msub><mi>R</mi><mn>0</mn></msub><mo>×</mo><msub><mi>C</mi><mn>0</mn></msub><mo>=</mo><msub><mi>R</mi><mn>1</mn></msub><mo>×</mo><msub><mi>C</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">R_0 \times C_0 = R_1 \times C_1</annotation></semantics></math></div>
+<p>R là số hàng, C là số cột. Chỉ số dưới 0 và 1 lần lượt chỉ trước và sau reshape. Khi đếm phần tử của vector, quy ước dùng một hàng.</p>
+<h3>Thử lại trong notebook</h3><pre id="python"></pre>
+<p>Kéo thanh kích thước để tạo dữ liệu mẫu mới. A đếm từ 1, B đếm từ 10 theo bước 10. Mỗi chiều có 1–5 phần tử. Chỉ B có thể là vector. Mô hình bỏ qua mảng rỗng, stride bộ nhớ, tràn số theo dtype và NaN của Pandas.</p>
+<p>Broadcasting dùng lại giá trị theo chiều có độ dài 1. Các ô lặp chỉ minh họa cách đọc dữ liệu. Trong NumPy, <code>*</code> nhân từng phần tử, còn <code>@</code> nhân ma trận.</p>
+</details></main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const tabs=[...$('dims').children], ops=[...$('ops').children]
+const presets=[[4,3,1,3,0,'keep'],[4,3,0,4,1,'4,1'],[4,3,0,4,1,'keep']]
+const sliders=['ar','ac','br','bc']
+let mul, expanded, selected, state
+const shape=s=>'('+s.join(', ')+(s.length===1?',':'')+')'
+const pad=s=>s.length===1?[1,...s]:s
+const size=s=>s.reduce((n,v)=>n*v,1)
+const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i))
+function calculate(a,original,target,multiply){
+ const b=target||original
+ if(size(original)!==size(b))throw new RangeError('Reshape phải giữ nguyên số phần tử.')
+ const A=seq(size(a),i=>i+1), B=seq(size(original),i=>10*(i+1))
+ const aligned=pad(b)
+ const checks=[1,0].map(d=>{
+   const x=a[d],y=aligned[d]
+   return {d,x,y,ok:x===y||x===1||y===1,name:d?'Cột':'Hàng'}
+ })
+ const out=checks.every(c=>c.ok)?a.map((x,d)=>Math.max(x,aligned[d])):null
+ function index(s,r,c){return (s[0]===1?0:r)*s[1]+(s[1]===1?0:c)}
+ const cells=out?seq(size(out),i=>{
+   const r=Math.floor(i/out[1]),c=i%out[1],p=index(a,r,c),q=index(aligned,r,c)
+   return {p,q,v:multiply?A[p]*B[q]:A[p]+B[q]}
+ }):[]
+ return {a,b,original,A,B,checks,out,cells,multiply}
+}
+function math(markup,tex){
+ return '<math><semantics><mrow>'+markup+'</mrow><annotation encoding="application/x-tex">'+tex+'</annotation></semantics></math>'
+}
+const num=n=>'<mn>'+n+'</mn>'
+const coord=(s,i)=>s.length===1?'['+i+']':'['+Math.floor(i/s[1])+', '+i%s[1]+']'
+function grid(id,s,values,source){
+ const [rows,cols]=pad(s)
+ const label=id==='K'?'Kết quả':id
+ let html='<section class="matrix '+id+'"><h2>'+label+' <code>'+shape(s)+'</code></h2>'
+ if(source)html+='<small>'+source+'</small>'
+ html+='<div class="tiles" style="--cols:'+cols+'"><span></span>'+seq(cols,i=>'<span>'+i+'</span>').join('')
+ values.forEach((v,i)=>{
+   if(i%cols===0)html+='<span>'+(s.length===1?'–':Math.floor(i/cols))+'</span>'
+   const desc=label+coord(s,i)+' = '+v+' đơn vị dữ liệu'
+   html+=id==='K'?'<button class="tile'+(v>=1000?' long':'')+'" tabindex="'+(selected===i?0:-1)+'" aria-label="'+desc+'" data-i="'+i+'">'+v+'</button>':'<span class="tile" title="'+desc+'">'+v+'</span>'
+ })
+ return html+'</div></section>'
+}
+function inspect(i,focus=false){
+ const {A,B,a,b,cells,out,multiply}=state
+ selected=i
+ const {p,q,v}=cells[i]
+ const group=document.querySelectorAll('.K .tile')
+ group.forEach((el,k)=>el.tabIndex=k===i?0:-1)
+ for(const [id,k] of [['A',expanded?i:p],['B',expanded?i:q],['K',i]]){
+   document.querySelector('.'+id+' .active')?.classList.remove('active')
+   document.querySelectorAll('.'+id+' .tile')[k].classList.add('active')
+ }
+ const op=multiply?'×':'+'
+ $('probe').innerHTML='<span>Nguồn A'+coord(a,p)+' · B'+coord(b,q)+' → K'+coord(out,i)+'</span>'+
+ math(num(A[p])+'<mo>'+op+'</mo>'+num(B[q])+'<mo>=</mo>'+num(v),A[p]+(multiply?'\\times ':'+')+B[q]+'='+v)
+ if(focus)group[i].focus()
+}
+function draw(){
+ const {A,B,a,b,original,out,cells,checks}=state
+ const problem=checks.find(t=>!t.ok)
+ tabs[1].disabled=!out
+ tabs.forEach((el,i)=>el.setAttribute('aria-pressed',String(i===Number(expanded))))
+ const symbol=t=>'<span class="symbol" aria-hidden="true">'+t+'</span>'
+ $('grids').innerHTML=grid('A',expanded?out:a,expanded?cells.map(t=>A[t.p]):A,expanded?'Gốc '+shape(a):'')+
+ symbol(mul?'×':'+')+grid('B',expanded?out:b,expanded?cells.map(t=>B[t.q]):B,expanded?'Từ '+shape(b):b!==original?'Từ '+shape(original):b.length===1?'Vector · axis 0':'')+
+ symbol(out?'=':'≠')+(out?grid('K',out,cells.map(t=>t.v)):'<strong class="error">⚠ ValueError<br>'+problem.name+' không khớp</strong>')
+ $('match').innerHTML=checks.map(({x,y,name,ok},i)=>'<span class="'+(ok?'':'bad')+'">'+(i+1)+'. '+name+' · '+x+' và '+y+(ok?' → '+Math.max(x,y)+' ✓':' ✕')+'</span>').join('')
+ $('result').textContent=out?shape(out):'ValueError'
+ if(out)inspect(selected)
+ else $('probe').textContent='Không thể ghép các ô. Hãy đổi kích thước hoặc reshape B.'
+ document.querySelector('.hint').textContent=out?'Chạm một ô kết quả hoặc dùng Tab và các phím mũi tên để tìm hai ô nguồn.':'Đọc từ phải sang trái. Dấu ✕ chỉ chiều gây lỗi.'
+}
+function updateExplanation(){
+ const {a,b,original,checks,out}=state
+ const fail=checks.find(t=>!t.ok)
+ const prefix=b.length===1?'Khi căn phải, B được xét như '+shape(pad(b))+'. ':b!==original?'B đổi từ '+shape(original)+' sang '+shape(b)+', giữ nguyên '+size(b)+' phần tử. ':''
+ let reason
+ if(fail){
+   reason=fail.name+' có độ dài '+fail.x+' và '+fail.y+', khác nhau và đều khác 1.'
+   if(b.length===1&&b[0]===a[0])reason+=' Chọn reshape(-1, 1) để ghép theo hàng.'
+   $('formula').innerHTML=math(num(fail.x)+'<mo>≠</mo>'+num(fail.y),fail.x+'\\ne '+fail.y)
+ }else{
+   const repeated=checks.filter(t=>t.x!==t.y).map(t=>'Mảng '+(t.x===1?'A':'B')+' dùng lại một '+t.name.toLowerCase()+' cho cả '+out[t.d]+' '+t.name.toLowerCase()+'.')
+   reason=(repeated.join(' ')||'Hai chiều đều khớp, mỗi ô nguồn chỉ dùng một lần.')+' Kết quả có '+out[0]+' hàng và '+out[1]+' cột.'
+   $('formula').innerHTML=math('<mi>K</mi><mo>=</mo><mi>A</mi><mo>'+(mul?'⊙':'+')+'</mo><mi>B</mi>','K=A'+(mul?'\\odot ':'+')+'B')
+ }
+ $('explanation').textContent=prefix+reason
+ $('python').textContent='import numpy as np\nA = np.arange(1, '+(size(a)+1)+').reshape'+shape(a)+'\nB = np.arange(10, '+(10*(size(original)+1))+', 10)'+(original.length===2?'.reshape'+shape(original):'')+(b!==original?'\nB = B.'+$('reshape').selectedOptions[0].text.split(' →')[0]:'')+'\nK = A '+(mul?'*':'+')+' B\nprint(K.shape, K)'
+}
+function refresh(rebuild=false,target='keep'){
+ const [r,c,h,w]=sliders.map(id=>+$(id).value)
+ const original=h?[h,w]:[w], n=size(original)
+ if(rebuild){
+   const menu=$('reshape')
+   menu.replaceChildren(new Option('Giữ nguyên '+shape(original),'keep'))
+   function add(s,code){
+     if(shape(s)!==shape(original))menu.add(new Option('reshape('+code+') → '+shape(s),s.join(',')))
+   }
+   if(n<=5)add([n],'-1')
+   for(let i=1;i<=5;i++)if(n%i===0&&n/i<=5)add([i,n/i],n===i?'-1, 1':i+', -1')
+   menu.value=target
+ }
+ const value=$('reshape').value
+ state=calculate([r,c],original,value==='keep'?null:value.split(',').map(Number),mul)
+ if(!state.out)expanded=false
+ selected=0
+ $('sa').textContent=shape(state.a)
+ $('sb').textContent=shape(original)
+ $('bcLabel').textContent=h?'Cột':'Số phần tử'
+ sliders.forEach(id=>{
+   const el=$(id),v=+el.value
+   el.style.setProperty('--pos',100*(v-el.min)/(5-el.min)+'%')
+   $(id+'Value').textContent=v||'1D'
+   el.setAttribute('aria-valuetext',v?String(v):'Vector một chiều')
+ })
+ ops.forEach((el,i)=>el.setAttribute('aria-pressed',String(i===mul)))
+ draw()
+ updateExplanation()
+}
+function preset(i){
+ const p=presets[i]
+ sliders.forEach((id,k)=>$(id).value=p[k])
+ mul=p[4]
+ expanded=false
+ $('example').selectedIndex=i
+ refresh(true,p[5])
+}
+function reset(){
+ document.querySelector('details').open=false
+ preset(0)
+}
+sliders.forEach((id,i)=>{
+ const vector=id==='br'
+ $(id[0]+'Inputs').insertAdjacentHTML('beforeend','<label for="'+id+'"><span id="'+id+'Label">'+(i%2?'Cột':'Hàng')+'</span><input id="'+id+'" min="'+(vector?0:1)+'" max="5" type="range"><output id="'+id+'Value"></output></label><div class="scale"><span>'+(vector?'1D':'1')+'</span><span>5</span></div>')
+ $(id).setAttribute('aria-label',(i<2?'A':'B')+' · '+(vector?'Vector hoặc số hàng':i===3?'Số cột hoặc độ dài vector':i?'Số cột':'Số hàng'))
+ $(id).oninput=()=>{$('example').selectedIndex=3;refresh(i>=2)}
+})
+$('example').onchange=e=>preset(e.target.selectedIndex)
+$('reshape').onchange=()=>{$('example').selectedIndex=3;refresh()}
+ops.forEach((el,i)=>el.onclick=()=>{mul=i;$('example').selectedIndex=3;refresh()})
+tabs.forEach((el,i)=>el.onclick=()=>{expanded=!!i;draw()})
+const grids=$('grids')
+function point(e){
+ if(e.target.matches('button.tile'))inspect(+e.target.dataset.i)
+}
+grids.onclick=grids.onfocusin=point
+grids.onpointerover=e=>{if(e.pointerType==='mouse'&&!grids.contains(document.activeElement))point(e)}
+grids.onkeydown=e=>{
+ if(!e.target.matches('button.tile'))return
+ const i=+e.target.dataset.i,w=state.out[1]
+ const next={ArrowLeft:i%w?i-1:i,ArrowRight:(i+1)%w?i+1:i,ArrowDown:i+w,ArrowUp:i-w,Home:0,End:state.cells.length-1}[e.key]
+ if(next===undefined)return
+ e.preventDefault()
+ if(state.cells[next])inspect(next,true)
+}
+$('reset').onclick=reset
+reset()
+</script></body></html>
