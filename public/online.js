@@ -28,7 +28,11 @@ async function syncPublicContent(){
      if(item.kind==='news'&&item.audience==='public')articles.push({...item,image:fileURL(item.image),photos:item.photos?.map(photo=>({...photo,src:fileURL(photo.src)}))})
      else if(item.kind==='story')stories.push({...item,image:fileURL(item.image)})
      else if(item.kind==='library')sessions.push({...item,cover:fileURL(item.cover),links:item.links.map(x=>({...x,url:fileURL(x.url)}))})
-     else if(item.kind==='visual')sessions.push({...item,file:fileURL(item.file)})
+     else if(item.kind==='visual'){
+       // An online edit replaces the default simulation only.
+       const local=originalLessons.find(x=>x.kind==='visual'&&x.track===item.track&&x.session===item.session)
+       sessions.push({...item,file:fileURL(item.file),additional:local?.additional})
+     }
    }
    // Online edits take precedence for the same track and session.
    window.lessons=sessions.concat(originalLessons.filter(x=>!sessions.some(y=>x.kind===y.kind&&x.track===y.track&&x.session===y.session)))

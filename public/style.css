@@ -130,6 +130,8 @@ footer .bar{height:auto;padding:26px 0;gap:18px;flex-wrap:wrap}.lesson{flex-basi
 .tracks a,.sessions a{padding:11px clamp(10px,2vw,20px)}
 .tracks a+a{border-left:var(--line)}
 .sessions a{border:var(--line);border-radius:6px;background:white}
+.theory .simulations{margin-bottom:18px}
+.simulations a{max-width:100%;overflow-wrap:anywhere;font-weight:700}
 .theory a[aria-current]{background:var(--green)}
 .theory h2{font-size:clamp(24px,3vw,38px);margin:32px 0 18px;overflow-wrap:anywhere}
 .theory iframe{width:100%;height:75vh;min-height:480px;border:var(--line);background:white;border-radius:10px}

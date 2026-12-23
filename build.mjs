@@ -53,6 +53,16 @@ async function add(item,folder){
   const entry={track,session,kind,title:title(item.title)}
   if(kind==='visual'){
     entry.file=await asset(folder,item.file,['html'])
+    if(item.additional){
+      assert(Array.isArray(item.additional),'Danh sách mô phỏng không hợp lệ: '+key)
+      entry.additional=[]
+      for(const lesson of item.additional){
+        const {slug}=lesson
+        assert(typeof slug==='string' && /^[a-z0-9-]+$/.test(slug) &&
+          !entry.additional.some(x=>x.slug===slug),'Mã mô phỏng không hợp lệ hoặc trùng: '+key)
+        entry.additional.push({slug,title:title(lesson.title),file:await asset(folder,lesson.file,['html'])})
+      }
+    }
   }else{
     assert(kind==='library' && Array.isArray(item.links) && item.links.length,'Thiếu tài liệu: '+key)
     entry.cover=await asset(folder,item.cover,['jpg','png','webp'])
