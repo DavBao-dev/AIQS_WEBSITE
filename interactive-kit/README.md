@@ -23,7 +23,7 @@ Trên GitHub, mở từng liên kết và chọn **Download raw file**. Nếu tr
 
 | Muốn xem | Tài liệu |
 |---|---|
-| Cách dùng 3D và chuyển về 2D | [Phân tích Kernel SVM](examples/voai-svm.md) · [Bản đang chạy](https://aiqs-portal.davidtuber710.workers.dev/#theory/VOAI/1) |
+| Cách dùng 3D và chuyển về 2D | [Phân tích Kernel SVM](examples/voai-svm.md) · [HTML gốc](https://github.com/DavBao-dev/AIQS_WEBSITE/blob/5b3d416a0093e339234f5253dd172b974c34dc41/materials/VOAI/01/svm-kernel.html) |
 | Cách đổi template sang môn khác | [Phiếu cung cầu](examples/ap-supply-demand.md) · [Tải mã bài AP](examples/ap-supply-demand.html) |
 
 ## Nộp đúng một bản cho mỗi buổi

@@ -1,13 +1,6 @@
 {
   "visual": {
-    "title": "Kernel trong SVM",
-    "file": "svm-kernel.html",
-    "additional": [
-      {
-        "slug": "numpy",
-        "title": "Broadcasting & Reshape trong NumPy",
-        "file": "numpy-broadcasting-reshape.html"
-      }
-    ]
+    "title": "Broadcasting & Reshape trong NumPy",
+    "file": "numpy-broadcasting-reshape.html"
   }
 }
